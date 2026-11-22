@@ -16,7 +16,7 @@ def make(src,out,title,sub,tags,accent):
     im=Image.alpha_composite(im.convert("RGBA"),ov); d=ImageDraw.Draw(im)
     # header
     d.text((W//2,95),"PUERTO SHOP",font=font("Inter-Black.otf",64),fill="white",anchor="mm")
-    d.text((W//2,150),"S A N   F R A N C I S C O",font=font("Inter-Medium.otf",24),fill=(220,220,220),anchor="mm")
+    d.text((W//2,150),"S A N T A   F E   ·   A R G E N T I N A",font=font("Inter-Medium.otf",24),fill=(220,220,220),anchor="mm")
     d.rounded_rectangle([W//2-40,180,W//2+40,186],3,fill=accent)
     # bottom
     y=H-470
@@ -30,8 +30,12 @@ def make(src,out,title,sub,tags,accent):
     d.rounded_rectangle([70,H-200,W-70,H-90],55,fill=accent)
     d.text((W//2,H-145),"CONSULTÁ PRECIO POR DM",font=font("Inter-ExtraBold.otf",40),fill=(15,15,15),anchor="mm")
     im.convert("RGB").save(out,quality=95)
-U="/root/.claude/uploads/62a4d4ad-2a3d-569d-85d4-66aa40683b0b/"
-O="/home/user/Inteligencia-/puertoshop/ediciones/"
-make(U+"6caae0d4-image.jpg",O+"placa_14pro_negro.jpg","iPhone 14 Pro","Space Black",["Batería OK","Garantía","Liberado"],(240,240,240))
-make(U+"40509439-image.jpg",O+"placa_14pro_morado.jpg","iPhone 14 Pro","Deep Purple · Stock disponible",["Batería OK","Garantía","Liberado"],(196,170,255))
-make(U+"50e94c6d-image.jpg",O+"placa_15pro_blanco.jpg","iPhone 15 Pro","White Titanium",["Batería OK","Garantía","Liberado"],(235,225,205))
+if __name__=="__main__":
+    import argparse
+    a=argparse.ArgumentParser(description="Placa de historia Puerto Shop SF")
+    a.add_argument("foto"); a.add_argument("salida")
+    a.add_argument("--modelo",required=True); a.add_argument("--color",default="")
+    a.add_argument("--tags",default="Traído de Miami,Revisado,Garantía")
+    a.add_argument("--acento",default="240,240,240")
+    x=a.parse_args()
+    make(x.foto,x.salida,x.modelo,x.color,x.tags.split(","),tuple(int(v) for v in x.acento.split(",")))
