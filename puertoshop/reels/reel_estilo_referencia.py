@@ -61,17 +61,66 @@ for i, (a, b, sp, kind) in enumerate(SEGS):
          "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", o])
     parts.append((o, dur))
 
-# placa final
+# placa final ordenada, con íconos de WhatsApp e Instagram, entrando en cascada
 LOGO = Image.open(os.path.join(HERE, "..", "marca", "logo_circulo.png"))
+FA = os.path.join(HERE, "..", "marca", "fonts")
+fa_b = lambda s: ImageFont.truetype(os.path.join(FA, "fa-brands-400.ttf"), s)
+fa_s = lambda s: ImageFont.truetype(os.path.join(FA, "fa-solid-900.ttf"), s)
+fi = lambda n, s: ImageFont.truetype(F + n, s)
+CREMA_RGB = (245, 232, 144)
 run(["ffmpeg","-v","error","-y","-ss","35","-i",SRC,"-frames:v","1",f"{WD}/bg.png"])
-bg = Image.open(f"{WD}/bg.png").convert("RGB").filter(ImageFilter.GaussianBlur(30))
-bg = ImageEnhance.Brightness(bg).enhance(0.28).convert("RGBA")
-bg.alpha_composite(LOGO.resize((460,460), Image.LANCZOS), (W//2-230, 300))
-bg.convert("RGB").save(f"{WD}/end.png")
-END = 3.4
-run(["ffmpeg","-v","error","-y","-loop","1","-t",str(END),"-i",f"{WD}/end.png","-vf",
-     "zoompan=z='1.0+0.001*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,format=yuv420p",
-     "-c:v","libx264","-crf","12","-preset","fast",f"{WD}/qend.mp4"])
+base = Image.open(f"{WD}/bg.png").convert("RGB").filter(ImageFilter.GaussianBlur(34))
+base = ImageEnhance.Brightness(base).enhance(0.26).convert("RGBA")
+base.alpha_composite(LOGO.resize((400,400), Image.LANCZOS), (W//2-200, 150))
+base.convert("RGB").save(f"{WD}/end_base.png")
+def layer(): return Image.new("RGBA", (W, H), (0,0,0,0))
+def icon_circle(img, cx, cy, r, fill, glyph, font, color):
+    if fill == "ig":  # degradé de Instagram
+        g = Image.new("RGBA", (2*r, 2*r)); gd = ImageDraw.Draw(g)
+        stops = [(254,218,117),(250,126,30),(214,41,118),(150,47,191),(79,91,213)]
+        for y in range(2*r):
+            t = y/(2*r-1)*(len(stops)-1); i = min(int(t), len(stops)-2); f = t-i
+            c = tuple(int(stops[i][k]*(1-f)+stops[i+1][k]*f) for k in range(3))
+            gd.line([(0,2*r-1-y),(2*r,2*r-1-y)], fill=c+(255,))
+        m = Image.new("L", (8*r, 8*r), 0); ImageDraw.Draw(m).ellipse([0,0,8*r-1,8*r-1], fill=255)
+        g.putalpha(m.resize((2*r,2*r), Image.LANCZOS)); img.alpha_composite(g, (cx-r, cy-r))
+    else:
+        ImageDraw.Draw(img).ellipse([cx-r, cy-r, cx+r, cy+r], fill=fill)
+    ImageDraw.Draw(img).text((cx, cy), glyph, font=font, fill=color, anchor="mm")
+L = []
+im = layer(); d = ImageDraw.Draw(im)
+d.text((W//2, 640), "iPhone traídos de Miami", font=fi("Inter-ExtraBold.otf", 68), fill="white", anchor="mm")
+L.append((im, 0.15))
+im = layer(); d = ImageDraw.Draw(im)
+d.text((W//2, 712), "sellados y usados · revisados uno por uno", font=fi("Inter-SemiBold.otf", 36), fill=CREMA_RGB, anchor="mm")
+L.append((im, 0.3))
+im = layer(); d = ImageDraw.Draw(im)
+d.rounded_rectangle([100, 800, W-100, 1290], 44, fill=(255,255,255,26), outline=(255,255,255,55), width=2)
+d.line([(150, 963), (W-150, 963)], fill=(255,255,255,45), width=2)
+d.line([(150, 1127), (W-150, 1127)], fill=(255,255,255,45), width=2)
+L.append((im, 0.4))
+ROWS = [(881, (37,211,102), "", fa_b(56), "white", "WhatsApp", "342 541 8274"),
+        (1045, "ig", "", fa_b(56), "white", "Instagram", "@puertoshopsf"),
+        (1209, CREMA_RGB, "", fa_s(46), (20,20,20), "Ubicación", "Santa Fe · envíos al país")]
+for k, (cy, fill, gl, fnt, col, cap, val) in enumerate(ROWS):
+    im = layer(); d = ImageDraw.Draw(im)
+    icon_circle(im, 205, cy, 50, fill, gl, fnt, col)
+    d.text((290, cy-24), cap, font=fi("Inter-Medium.otf", 30), fill=(200,200,200), anchor="lm")
+    d.text((290, cy+20), val, font=fi("Inter-ExtraBold.otf", 50), fill="white", anchor="lm")
+    L.append((im, 0.55 + 0.17*k))
+im = layer(); d = ImageDraw.Draw(im)
+d.rounded_rectangle([140, 1390, W-140, 1510], 60, fill=CREMA_RGB)
+d.text((W//2, 1450), "escribinos y reservá el tuyo", font=fi("Inter-ExtraBold.otf", 46), fill=(18,18,18), anchor="mm")
+L.append((im, 1.15))
+END = 4.2
+cmd = ["ffmpeg","-v","error","-y","-loop","1","-t",str(END),"-i",f"{WD}/end_base.png"]
+fc = "[0:v]zoompan=z='1.0+0.0008*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30[b0];"
+for k, (im, t0) in enumerate(L):
+    p = f"{WD}/end_l{k}.png"; im.save(p); cmd += ["-loop","1","-t",str(END),"-i",p]
+    fc += (f"[{k+1}:v]format=rgba,fade=in:st={t0}:d=0.35:alpha=1[l{k}];"
+           f"[b{k}][l{k}]overlay=x=0:y='42*max(0,1-(t-{t0})/0.35)':eval=frame[b{k+1}];")
+fc += f"[b{len(L)}]format=yuv420p[v]"
+run(cmd + ["-filter_complex", fc, "-map", "[v]", "-r", "30", "-c:v","libx264","-crf","12","-preset","fast",f"{WD}/qend.mp4"])
 parts.append((f"{WD}/qend.mp4", END))
 
 # unir: cortes zoom-through
@@ -99,9 +148,10 @@ Style: LSmall,Inter ExtraBold,60,{BLANCO},&H00FFFFFF,&H70000000,&H90000000,0,0,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 def tc(s): s=max(0,s); return f"0:{int(s//60):02d}:{s%60:05.2f}"
-POP = r"{\fad(40,90)\fscx70\fscy70\t(0,140,\fscx104\fscy104)\t(140,220,\fscx100\fscy100)}"
 ev = []
-def add(st, a, b, txt, x, y): ev.append(f"Dialogue: 0,{tc(a)},{tc(b)},{st},,0,0,0,,{{\\pos({x},{y})}}{POP}{txt}")
+def add(st, a, b, txt, x, y):
+    anim = f"{{\\move({x},{y+45},{x},{y},0,260)\\fad(70,120)\\blur8\\t(0,260,\\blur0)}}"
+    ev.append(f"Dialogue: 0,{tc(a)},{tc(b)},{st},,0,0,0,,{anim}{txt}")
 endv = starts[-1]
 add("TBig", 0.05, endv, "llegó stock", 540, 300)
 add("TSmall", 0.35, endv, "desde miami", 540, 405)
@@ -113,15 +163,8 @@ for k,(num,sm,big) in LAB.items():
     if k == 2: a = starts[1] + 0.05  # misma etiqueta sigue, no repetir pop
     if k == 1: b = starts[3]
     if k == 2: continue
-    if num: add("Num", a, b, num, 540, 1345)
     add("LSmall", a+0.05, b, sm, 540, 1435)
     add("LBig", a+0.3, b, big, 540, 1560)
-# placa final
-e0 = endv + 0.2
-add("LSmall", e0, total, "envíos a todo el país", 540, 960)
-add("LBig", e0+0.25, total, "escribinos", 540, 1110)
-add("TSmall", e0+0.5, total, "whatsapp 342 541 8274", 540, 1165)
-add("Num", e0+0.7, total, "o por dm  ·  santa fe", 540, 1330)
 open(f"{WD}/textos.ass","w").write(HEAD + "\n".join(ev) + "\n")
 
 # logo chico arriba durante el video (no en la placa final)
@@ -131,9 +174,9 @@ for p,_ in parts: cmd += ["-i", p]
 n = len(parts)
 cmd += ["-i", f"{WD}/logo150.png", "-f","lavfi","-i","anullsrc=r=48000:cl=stereo"]
 fc += (f"[{n}:v]format=rgba[lg];[{last}][lg]overlay=x=(W-w)/2:y=60:enable='lt(t,{endv:.2f})'[y];"
-       f"[y]ass={WD}/textos.ass:fontsdir={F}[out]")
+       f"[y]ass={WD}/textos.ass:fontsdir={F},noise=alls=3:allf=t,unsharp=3:3:0.35[out]")
 cmd += ["-filter_complex", fc, "-map","[out]","-map",f"{n+1}:a","-t",f"{total:.3f}",
-        "-c:v","libx264","-preset","slow","-crf","16","-profile:v","high","-pix_fmt","yuv420p",
+        "-c:v","libx264","-preset","slow","-crf","18","-maxrate","16M","-bufsize","32M","-profile:v","high","-pix_fmt","yuv420p",
         "-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
         "-c:a","aac","-b:a","128k","-movflags","+faststart", OUT]
 run(cmd)
