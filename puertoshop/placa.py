@@ -15,9 +15,9 @@ def make(src,out,title,sub,tags,accent):
     for y in range(700): d.line([(0,H-y),(W,H-y)],fill=(0,0,0,int(235*(1-y/700)**1.3)))
     im=Image.alpha_composite(im.convert("RGBA"),ov); d=ImageDraw.Draw(im)
     # header
-    d.text((W//2,95),"PUERTO SHOP",font=font("Inter-Black.otf",64),fill="white",anchor="mm")
-    d.text((W//2,150),"S A N T A   F E   ·   A R G E N T I N A",font=font("Inter-Medium.otf",24),fill=(220,220,220),anchor="mm")
-    d.rounded_rectangle([W//2-40,180,W//2+40,186],3,fill=accent)
+    import os
+    lg=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"marca","logo_circulo.png")).resize((220,220),Image.LANCZOS)
+    im.alpha_composite(lg,(W//2-110,40))
     # bottom
     y=H-470
     d.text((70,y),sub.upper(),font=font("Inter-SemiBold.otf",30),fill=accent)
@@ -36,6 +36,6 @@ if __name__=="__main__":
     a.add_argument("foto"); a.add_argument("salida")
     a.add_argument("--modelo",required=True); a.add_argument("--color",default="")
     a.add_argument("--tags",default="Traído de Miami,Revisado,Garantía")
-    a.add_argument("--acento",default="240,240,240")
+    a.add_argument("--acento",default="230,230,230")
     x=a.parse_args()
     make(x.foto,x.salida,x.modelo,x.color,x.tags.split(","),tuple(int(v) for v in x.acento.split(",")))

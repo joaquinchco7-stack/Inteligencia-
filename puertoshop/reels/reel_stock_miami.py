@@ -7,7 +7,7 @@ SRC, WD, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(WD, exist_ok=True)
 F = "/usr/share/fonts/opentype/inter/"
 W, H, FPS = 1080, 1920, 30
-LILA = "&HFFAAC4&"   # ASS BGR -> (196,170,255)
+LILA = "&HE6E6E6&"   # plateado de la marca
 def run(c): subprocess.run(c, check=True)
 
 HEAD = f"""[Script Info]
@@ -42,8 +42,8 @@ SEGS = [
 bug = Image.new("RGBA", (W, H), (0,0,0,0)); d = ImageDraw.Draw(bug)
 for y in range(260): d.line([(0,y),(W,y)], fill=(0,0,0,int(110*(1-y/260))))
 for y in range(800): d.line([(0,H-y),(W,H-y)], fill=(0,0,0,int(150*(1-y/800)**1.5)))
-d.text((W//2,118),"PUERTO SHOP",font=ImageFont.truetype(F+"Inter-Black.otf",50),fill="white",anchor="mm")
-d.text((W//2,162),"S A N T A   F E",font=ImageFont.truetype(F+"Inter-SemiBold.otf",22),fill=(230,230,230),anchor="mm")
+LOGO = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","marca","logo_circulo.png"))
+lg = LOGO.resize((180,180),Image.LANCZOS); bug.alpha_composite(lg,(W//2-90,50))
 bug.save(f"{WD}/bug.png")
 
 parts = []
@@ -63,10 +63,9 @@ run(["ffmpeg","-v","error","-y","-ss","35","-i",SRC,"-frames:v","1",f"{WD}/bg.pn
 bg = Image.open(f"{WD}/bg.png").convert("RGB").filter(ImageFilter.GaussianBlur(28))
 bg = ImageEnhance.Brightness(bg).enhance(0.35).convert("RGBA"); d = ImageDraw.Draw(bg)
 fb = lambda s: ImageFont.truetype(F+"Inter-Black.otf",s); fs = lambda s: ImageFont.truetype(F+"Inter-SemiBold.otf",s)
-d.text((W//2,640),"PUERTO SHOP",font=fb(110),fill="white",anchor="mm")
-d.text((W//2,730),"S A N T A   F E   ·   A R G E N T I N A",font=fs(30),fill=(225,225,225),anchor="mm")
-d.rounded_rectangle([W//2-50,780,W//2+50,788],4,fill=(196,170,255))
-y=900
+bg.alpha_composite(LOGO.resize((520,520),Image.LANCZOS),(W//2-260,250))
+d.text((W//2,830),"S A N T A   F E   ·   A R G E N T I N A",font=fs(30),fill=(225,225,225),anchor="mm")
+y=930
 for line in ["iPhone traídos de Miami","Sellados y usados revisados","Envíos a todo el país"]:
     d.text((W//2,y),line,font=fs(48),fill="white",anchor="mm"); y+=78
 d.rounded_rectangle([110,1250,W-110,1380],65,fill=(37,211,102))
