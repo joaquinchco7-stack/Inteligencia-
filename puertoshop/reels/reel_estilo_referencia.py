@@ -101,7 +101,7 @@ d.line([(150, 1127), (W-150, 1127)], fill=(255,255,255,45), width=2)
 L.append((im, 0.4))
 ROWS = [(881, (37,211,102), "", fa_b(56), "white", "WhatsApp", "342 541 8274"),
         (1045, "ig", "", fa_b(56), "white", "Instagram", "@puertoshopsf"),
-        (1209, CREMA_RGB, "", fa_s(46), (20,20,20), "Ubicación", "Santa Fe · envíos al país")]
+        (1209, CREMA_RGB, "", fa_s(46), (20,20,20), "Santa Fe, Argentina", "Envíos a todo el país")]
 for k, (cy, fill, gl, fnt, col, cap, val) in enumerate(ROWS):
     im = layer(); d = ImageDraw.Draw(im)
     icon_circle(im, 205, cy, 50, fill, gl, fnt, col)
