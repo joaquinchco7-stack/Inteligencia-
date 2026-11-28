@@ -17,6 +17,25 @@ Las velas de **2D, 3D, 4D y 5D** no se piden a TradingView, porque esas temporal
 - **Filtro:** con sesgo alcista solo aparecen CRT ▲ de H4/H1 (y al revés con sesgo bajista). Si el sesgo está neutral, no aparece ninguno; esto se puede cambiar.
 - **Avisos:** en TradingView, *Crear alerta → Condición: CRT MTF → "Cualquier llamada a la función alert()"*. El mensaje dice: TF, dirección, punto del sesgo, objetivo e invalidación.
 
+## Modelo KOL (Kiss of Life)
+Se activa en **"Modelo KOL (Kiss of Life)" → Activar**. Cuando está activo, la alineación que elijas reemplaza a la "Temporalidad del sesgo".
+
+| Alineación | CRT (sesgo) | Model-1 | MPS / KISS |
+|---|---|---|---|
+| Mensual → D → H4 | M | 1D | H4 |
+| Semanal → H4 → H1 | W | H4 | H1 |
+| Diario → H1 → 5m | 1D | H1 | 5m |
+| 4H → 15m → 1m | H4 | 15m | 1m |
+
+1. **CRT mayor:** marca la dirección y el punto al que va el precio.
+2. **Model-1:** un CRT de la temporalidad intermedia que va en la misma dirección. Barre el extremo de la vela anterior y cierra adentro.
+3. **Barrida:** la temporalidad baja pasa el extremo de la vela anterior de la temporalidad intermedia.
+4. **MPS (Market Profile Shift):** una vela de la temporalidad baja **cierra** por encima del máximo de la última vela bajista (o por debajo del mínimo de la última vela alcista, si el sesgo es bajista). Ese nivel se dibuja como una línea con la etiqueta `MPS`.
+5. **KISS:** el precio vuelve a tocar el nivel MPS sin cerrar más allá del extremo de la barrida. Se marca con la etiqueta `KISS`.
+   - Si cierra más allá del extremo de la barrida, queda `MPS ✗`.
+
+El MPS y el KISS se ven solo si el gráfico está en la temporalidad del MPS o en una menor (por ejemplo, en 5m para "Diario → H1 → 5m"). Son marcas informativas: no son señales de compra ni de venta.
+
 ## Qué es CRT
 Cada vela de una temporalidad mayor funciona como un rango: su máximo es el techo y su mínimo el piso. El patrón se arma con dos velas cerradas:
 

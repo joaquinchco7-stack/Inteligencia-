@@ -20,9 +20,20 @@ indicator("CRT Multi-Temporalidad + Sesgo", "CRT MTF", overlay = true, max_boxes
 // ───────────────────────── Sesgo ─────────────────────────
 string G_SB = "Sesgo (temporalidad mayor)"
 bool   useBias     = input.bool(true, "Filtrar CRT por sesgo", group = G_SB, tooltip = "Si está activo, solo se muestran y avisan los CRT que van en la misma dirección que el sesgo.", display = display.none)
-string biasOpt     = input.string("1D", "Temporalidad del sesgo", options = ["1D", "2D", "3D", "4D", "5D", "W", "M"], group = G_SB, tooltip = "2D, 3D, 4D y 5D se arman agrupando velas diarias (no requiere plan pago).", display = display.none)
+string biasOpt     = input.string("1D", "Temporalidad del sesgo", options = ["H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], group = G_SB, tooltip = "2D, 3D, 4D y 5D se arman agrupando velas diarias (no requiere plan pago).", display = display.none)
 string biasMode    = input.string("CRT de la TF de sesgo", "Cómo se define el sesgo", options = ["CRT de la TF de sesgo", "Estructura (cierre vs vela anterior)", "Manual alcista", "Manual bajista"], group = G_SB, tooltip = "CRT: el sesgo es la dirección del CRT activo de la TF de sesgo, hasta que llega al objetivo o se invalida.\nEstructura: alcista si la última vela cerró por encima del máximo anterior, bajista si cerró por debajo del mínimo anterior.\nManual: vos elegís la dirección.", display = display.none)
 bool   hideNeutral = input.bool(true, "Sin sesgo activo → no mostrar CRT menores", group = G_SB, display = display.none)
+
+// ───────────────────────── Modelo KOL (Kiss of Life) ─────────────────────────
+string G_K = "Modelo KOL (Kiss of Life)"
+bool   kolOn     = input.bool(false, "Activar modelo KOL", group = G_K, tooltip = "CRT mayor → Model-1 (CRT intermedio alineado) → MPS en temporalidad baja → KISS (retesteo del nivel MPS).\nAl activarlo, la alineación elegida reemplaza a la 'Temporalidad del sesgo'.", display = display.none)
+string kolPreset = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m"], group = G_K, tooltip = "El MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
+bool   kolAlert  = input.bool(true, "Avisar MPS y KISS", group = G_K, display = display.none)
+
+string kHTF = kolPreset == "Mensual → D → H4" ? "M"  : kolPreset == "Semanal → H4 → H1" ? "W"  : kolPreset == "Diario → H1 → 5m" ? "1D" : "H4"
+string kMID = kolPreset == "Mensual → D → H4" ? "1D" : kolPreset == "Semanal → H4 → H1" ? "H4" : kolPreset == "Diario → H1 → 5m" ? "H1" : "15m"
+string kLTF = kolPreset == "Mensual → D → H4" ? "H4" : kolPreset == "Semanal → H4 → H1" ? "H1" : kolPreset == "Diario → H1 → 5m" ? "5m" : "1m"
+string BIAS = kolOn ? kHTF : biasOpt
 
 // ───────────────────────── Temporalidades a buscar ─────────────────────────
 string G_TF = "CRT a buscar (solo ≥ al gráfico)"
@@ -76,10 +87,10 @@ diasDe(string o) =>
     o == "1D" ? 1 : o == "2D" ? 2 : o == "3D" ? 3 : o == "4D" ? 4 : o == "5D" ? 5 : 0
 
 nativo(string o) =>
-    o == "H1" ? "60" : o == "H2" ? "120" : o == "H3" ? "180" : o == "H4" ? "240" : o == "W" ? "W" : o == "M" ? "M" : "D"
+    o == "1m" ? "1" : o == "5m" ? "5" : o == "15m" ? "15" : o == "H1" ? "60" : o == "H2" ? "120" : o == "H3" ? "180" : o == "H4" ? "240" : o == "W" ? "W" : o == "M" ? "M" : "D"
 
 segs(string o) =>
-    o == "H1" ? 3600 : o == "H2" ? 7200 : o == "H3" ? 10800 : o == "H4" ? 14400 : o == "W" ? 604800 : o == "M" ? 2592000 : 86400 * diasDe(o)
+    o == "1m" ? 60 : o == "5m" ? 300 : o == "15m" ? 900 : o == "H1" ? 3600 : o == "H2" ? 7200 : o == "H3" ? 10800 : o == "H4" ? 14400 : o == "W" ? 604800 : o == "M" ? 2592000 : 86400 * diasDe(o)
 
 visible(string o) =>
     segs(o) >= timeframe.in_seconds(timeframe.period)
@@ -137,7 +148,7 @@ type CRT
     float  sw       // extremo de la mecha de la vela 2 (invalidación)
     int    state    // 0 activo, 1 objetivo alcanzado, 2 invalidado
     string tfn
-    bool   sesgo
+    string pre      // "SESGO ", "Model-1 " o ""
     box    bx
     line   lHi
     line   lLo
@@ -149,7 +160,7 @@ dirTxt(int d) =>
     d == 1 ? "▲" : d == -1 ? "▼" : "•"
 
 method etiqueta(CRT c) =>
-    (c.sesgo ? "SESGO " : "") + c.tfn + " " + dirTxt(c.dir)
+    c.pre + c.tfn + " " + dirTxt(c.dir)
 
 method objetivo(CRT c) =>
     c.dir == 1 ? c.hi : c.lo
@@ -183,7 +194,8 @@ method apagar(CRT c) =>
 
 // ───────────────────────── Motor por temporalidad ─────────────────────────
 // req: 2 = cualquier dirección, 1 = solo alcistas, -1 = solo bajistas, 0 = ninguno
-procesar(bool on, string o, array<CRT> lista, int req, bool esSesgo) =>
+procesar(bool on, string o, array<CRT> lista, int req, string pre) =>
+    bool esSesgo = pre == "SESGO "
     [h1, l1, t1, h2, l2, c2, t2] = velas(o)
     bool valido = on and visible(o)
     bool nueva  = t2 != t2[1]
@@ -202,7 +214,7 @@ procesar(bool on, string o, array<CRT> lista, int req, bool esSesgo) =>
         float sw  = dir == 1 ? l2 : h2
         float mid = (h1 + l1) / 2
         int   bw  = esSesgo ? 2 : 1
-        CRT c = CRT.new(dir, h1, l1, sw, 0, o, esSesgo)
+        CRT c = CRT.new(dir, h1, l1, sw, 0, o, pre)
         if showBox
             c.bx := box.new(t1, h1, time, l1, xloc = xloc.bar_time, border_color = color.new(col, esSesgo ? 20 : 60), border_width = bw, bgcolor = color.new(col, esSesgo ? 93 : 90))
         // Objetivo: línea sólida gruesa. Lado barrido: línea fina discontinua.
@@ -241,13 +253,13 @@ procesar(bool on, string o, array<CRT> lista, int req, bool esSesgo) =>
     [ult, nuevo]
 
 // ───────────────────────── 1) Sesgo ─────────────────────────
-bool biasOk = visible(biasOpt)
+bool biasOk = visible(BIAS)
 
 var array<CRT> aB = array.new<CRT>()
-[rB, nB] = procesar(true, biasOpt, aB, 2, true)
+[rB, nB] = procesar(true, BIAS, aB, 2, "SESGO ")
 
 // Sesgo por estructura: cierre de la última vela vs. máximo/mínimo de la anterior.
-[ph, pl, pt0, lh, ll, pc, pt] = velas(biasOpt)
+[ph, pl, pt0, lh, ll, pc, pt] = velas(BIAS)
 var int estDir = 0
 if pt != pt[1] and not na(ph)
     estDir := pc > ph ? 1 : pc < pl ? -1 : estDir
@@ -270,6 +282,9 @@ else
 int req = not useBias ? 2 : biasDir != 0 ? biasDir : hideNeutral ? 0 : 2
 
 // ───────────────────────── 2) CRT menores filtrados ─────────────────────────
+slot(bool on, string o) =>
+    on and o != BIAS and not (kolOn and o == kMID)
+
 var array<CRT> a1 = array.new<CRT>()
 var array<CRT> a2 = array.new<CRT>()
 var array<CRT> a3 = array.new<CRT>()
@@ -278,20 +293,117 @@ var array<CRT> a5 = array.new<CRT>()
 var array<CRT> a6 = array.new<CRT>()
 var array<CRT> a7 = array.new<CRT>()
 
-[r1, n1] = procesar(on1 and tf1 != biasOpt, tf1, a1, req, false)
-[r2, n2] = procesar(on2 and tf2 != biasOpt, tf2, a2, req, false)
-[r3, n3] = procesar(on3 and tf3 != biasOpt, tf3, a3, req, false)
-[r4, n4] = procesar(on4 and tf4 != biasOpt, tf4, a4, req, false)
-[r5, n5] = procesar(on5 and tf5 != biasOpt, tf5, a5, req, false)
-[r6, n6] = procesar(on6 and tf6 != biasOpt, tf6, a6, req, false)
-[r7, n7] = procesar(on7 and tf7 != biasOpt, tf7, a7, req, false)
+[r1, n1] = procesar(slot(on1, tf1), tf1, a1, req, "")
+[r2, n2] = procesar(slot(on2, tf2), tf2, a2, req, "")
+[r3, n3] = procesar(slot(on3, tf3), tf3, a3, req, "")
+[r4, n4] = procesar(slot(on4, tf4), tf4, a4, req, "")
+[r5, n5] = procesar(slot(on5, tf5), tf5, a5, req, "")
+[r6, n6] = procesar(slot(on6, tf6), tf6, a6, req, "")
+[r7, n7] = procesar(slot(on7, tf7), tf7, a7, req, "")
 
-// ───────────────────────── 3) Avisos ─────────────────────────
+// ───────────────────────── 3) KOL: Model-1 → MPS → KISS ─────────────────────────
+// Model-1: CRT de la temporalidad intermedia, alineado con el CRT mayor.
+var array<CRT> aM = array.new<CRT>()
+[rM, nM] = procesar(kolOn and kMID != BIAS, kMID, aM, req, "Model-1 ")
+
+// MPS (Market Profile Shift) en la temporalidad baja:
+//  1. Barrida: la TF baja pasa el extremo de la vela anterior de la TF intermedia (a favor del sesgo).
+//  2. Nivel MPS: máximo de la última vela contraria (bajista si el sesgo es alcista) desde la barrida.
+//  3. MPS: una vela de la TF baja CIERRA más allá de ese nivel → cambio de perfil.
+//  4. KISS: el precio vuelve a tocar el nivel MPS sin cerrar más allá del extremo de la barrida.
+bool kolVis = kolOn and timeframe.in_seconds(timeframe.period) <= segs(kLTF)
+[eO, eH, eL, eC, eT] = request.security(syminfo.tickerid, nativo(kLTF), [open[1], high[1], low[1], close[1], time[1]], lookahead = barmerge.lookahead_on)
+[fH, fL, fT]         = request.security(syminfo.tickerid, nativo(kMID), [high[1], low[1], time[1]], lookahead = barmerge.lookahead_on)
+
+var int   kSt    = 0       // 0 esperando barrida · 1 barrida, buscando MPS · 2 MPS, esperando KISS
+var bool  kDone  = false
+var int   kDir   = 0
+var float kExt   = na
+var float kLvl   = na
+var int   kLvlT  = na
+var int   kRefT  = na
+var float oppH   = na      // máximo de la última vela bajista de la TF baja
+var int   oppHT  = na
+var float oppL   = na      // mínimo de la última vela alcista de la TF baja
+var int   oppLT  = na
+var line  kLine  = na
+var label kLab   = na
+var label kKiss  = na
+string    kEvt   = ""
+
+if kolVis and not na(eT) and eT != eT[1]
+    color kc = kDir == 1 ? colBull : colBear
+    // Si el sesgo cambia, se cancela el setup en curso.
+    if kSt != 0 and biasDir != kDir
+        if kSt == 2
+            line.set_color(kLine, color.new(kc, 75))
+            label.set_text(kLab, "MPS ✗")
+        kSt := 0
+
+    if kSt == 0
+        if biasDir != 0 and not na(fL) and (na(kRefT) or fT != kRefT)
+            bool barre = biasDir == 1 ? eL < fL : eH > fH
+            if barre
+                kSt   := 1
+                kDone := false
+                kDir  := biasDir
+                kRefT := fT
+                kExt  := kDir == 1 ? eL : eH
+                kLvl  := kDir == 1 ? oppH : oppL
+                kLvlT := kDir == 1 ? oppHT : oppLT
+    else if kSt == 1
+        bool mps = not na(kLvl) and (kDir == 1 ? eC > kLvl : eC < kLvl)
+        if mps
+            kSt := 2
+            kEvt := "MPS"
+            color c = kDir == 1 ? colBull : colBear
+            line.delete(kLine)
+            label.delete(kLab)
+            label.delete(kKiss)
+            kLine := line.new(kLvlT, kLvl, time, kLvl, xloc = xloc.bar_time, color = c, width = 2)
+            kLab  := label.new(kLvlT, kLvl, "MPS", xloc = xloc.bar_time, style = label.style_label_right, color = color.new(color.white, 100), textcolor = c, size = size.small, tooltip = "Market Profile Shift " + kLTF + "\nNivel: " + str.tostring(kLvl, format.mintick) + "\nExtremo de la barrida: " + str.tostring(kExt, format.mintick))
+        else
+            kExt := kDir == 1 ? math.min(kExt, eL) : math.max(kExt, eH)
+    else if kSt == 2
+        bool inval = kDir == 1 ? eC < kExt : eC > kExt
+        bool beso  = kDir == 1 ? eL <= kLvl : eH >= kLvl
+        if inval
+            kSt := 0
+            line.set_color(kLine, color.new(kc, 75))
+            label.set_text(kLab, "MPS ✗")
+        else if beso
+            kSt   := 0
+            kDone := true
+            kEvt  := "KISS"
+            kKiss := label.new(eT, kLvl, "KISS", xloc = xloc.bar_time, style = kDir == 1 ? label.style_label_up : label.style_label_down, color = color.new(color.white, 100), textcolor = kc, size = size.small, tooltip = "Kiss of Life: retesteo del nivel MPS " + str.tostring(kLvl, format.mintick))
+
+    // Última vela contraria (se actualiza después de evaluar).
+    if eC < eO
+        oppH  := eH
+        oppHT := eT
+        if kSt == 1 and kDir == 1
+            kLvl  := eH
+            kLvlT := eT
+    if eC > eO
+        oppL  := eL
+        oppLT := eT
+        if kSt == 1 and kDir == -1
+            kLvl  := eL
+            kLvlT := eT
+
+if kSt == 2
+    line.set_x2(kLine, time)
+
+if kolOn and kolAlert and kEvt != ""
+    string kt = "KOL " + kolPreset + " · " + syminfo.ticker + " · " + (kEvt == "MPS" ? "MPS " + kLTF + (kDir == 1 ? " alcista" : " bajista") + " en " : "KISS: retesteo del MPS en ") + str.tostring(kLvl, format.mintick) + (na(biasTgt) ? "" : " · punto " + kHTF + " " + str.tostring(biasTgt, format.mintick))
+    alert(kt, alert.freq_once_per_bar)
+
+// ───────────────────────── 4) Avisos ─────────────────────────
 avisar(CRT n) =>
     if not na(n)
         string txt = "CRT " + n.tfn + (n.dir == 1 ? " alcista ▲" : " bajista ▼") + " en " + syminfo.ticker
-        if not n.sesgo and useBias and biasDir != 0
-            txt += " · alineado con sesgo " + biasOpt + (na(biasTgt) ? "" : " (punto " + str.tostring(biasTgt, format.mintick) + ")")
+        if n.pre != "SESGO " and useBias and biasDir != 0
+            txt += " · alineado con sesgo " + BIAS + (na(biasTgt) ? "" : " (punto " + str.tostring(biasTgt, format.mintick) + ")")
         txt += " · objetivo " + str.tostring(n.objetivo(), format.mintick) + " · invalidación " + str.tostring(n.sw, format.mintick)
         alert(txt, alert.freq_once_per_bar)
 
@@ -305,8 +417,9 @@ if alertAligned
     avisar(n5)
     avisar(n6)
     avisar(n7)
+    avisar(nM)
 
-// ───────────────────────── 4) Panel ─────────────────────────
+// ───────────────────────── 5) Panel ─────────────────────────
 pos() =>
     switch tablePos
         "Arriba izquierda" => position.top_left
@@ -314,11 +427,11 @@ pos() =>
         "Abajo izquierda"  => position.bottom_left
         => position.top_right
 
-var table tb = table.new(pos(), 4, 10, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+var table tb = table.new(pos(), 4, 12, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
 
-fila(int row, bool on, string o, CRT c, string ts) =>
+fila(int row, bool on, string o, CRT c, string ts, string nm) =>
     int next = row
-    if on and o != biasOpt
+    if on
         color  fg    = chart.fg_color
         color  dim   = color.new(fg, 60)
         bool   ok    = visible(o)
@@ -333,7 +446,7 @@ fila(int row, bool on, string o, CRT c, string ts) =>
             est   := c.state == 0 ? "Activo" : c.state == 1 ? "Objetivo ✓" : "Invalidado ✗"
             ce    := c.state == 0 ? fg : dim
             obj   := str.tostring(c.objetivo(), format.mintick)
-        table.cell(tb, 0, row, o, text_color = fg, text_size = ts, text_halign = text.align_left)
+        table.cell(tb, 0, row, nm, text_color = fg, text_size = ts, text_halign = text.align_left)
         table.cell(tb, 1, row, sesgo, text_color = cs, text_size = ts)
         table.cell(tb, 2, row, est, text_color = ce, text_size = ts)
         table.cell(tb, 3, row, obj, text_color = ce, text_size = ts)
@@ -347,15 +460,23 @@ if showTable and barstate.islast
     string bt = biasDir == 1 ? "▲ Alcista" : biasDir == -1 ? "▼ Bajista" : "Neutral"
     string bm = not biasOk ? "TF < gráfico" : biasMode == "CRT de la TF de sesgo" ? "por CRT" : biasMode == "Estructura (cierre vs vela anterior)" ? "por estructura" : "manual"
     table.clear(tb, 0, 0, 3, 9)
-    table.cell(tb, 0, 0, "SESGO " + biasOpt, text_color = fg, text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 0, 0, "SESGO " + BIAS, text_color = fg, text_size = ts, text_halign = text.align_left)
     table.cell(tb, 1, 0, bt, text_color = bc, text_size = ts)
     table.cell(tb, 2, 0, bm, text_color = color.new(fg, 40), text_size = ts)
     table.cell(tb, 3, 0, na(biasTgt) ? "—" : str.tostring(biasTgt, format.mintick), text_color = bc, text_size = ts)
     int r = 1
-    r := fila(r, on1, tf1, r1, ts)
-    r := fila(r, on2, tf2, r2, ts)
-    r := fila(r, on3, tf3, r3, ts)
-    r := fila(r, on4, tf4, r4, ts)
-    r := fila(r, on5, tf5, r5, ts)
-    r := fila(r, on6, tf6, r6, ts)
-    r := fila(r, on7, tf7, r7, ts)
+    r := fila(r, slot(on1, tf1), tf1, r1, ts, tf1)
+    r := fila(r, slot(on2, tf2), tf2, r2, ts, tf2)
+    r := fila(r, slot(on3, tf3), tf3, r3, ts, tf3)
+    r := fila(r, slot(on4, tf4), tf4, r4, ts, tf4)
+    r := fila(r, slot(on5, tf5), tf5, r5, ts, tf5)
+    r := fila(r, slot(on6, tf6), tf6, r6, ts, tf6)
+    r := fila(r, slot(on7, tf7), tf7, r7, ts, tf7)
+    r := fila(r, kolOn and kMID != BIAS, kMID, rM, ts, "Model-1 " + kMID)
+    if kolOn
+        color  kc = kDir == 1 ? colBull : kDir == -1 ? colBear : color.new(fg, 60)
+        string ks = not kolVis ? "Bajá a " + kLTF : kSt == 1 ? "Barrida ✓ · busca MPS" : kSt == 2 ? "MPS ✓ · espera KISS" : kDone ? "KISS ✓" : "Espera barrida"
+        table.cell(tb, 0, r, "MPS " + kLTF, text_color = fg, text_size = ts, text_halign = text.align_left)
+        table.cell(tb, 1, r, kSt == 0 and not kDone ? "—" : dirTxt(kDir), text_color = kc, text_size = ts)
+        table.cell(tb, 2, r, ks, text_color = kSt == 0 and not kDone ? color.new(fg, 60) : fg, text_size = ts)
+        table.cell(tb, 3, r, kSt == 2 or kDone ? str.tostring(kLvl, format.mintick) : "—", text_color = kc, text_size = ts)
