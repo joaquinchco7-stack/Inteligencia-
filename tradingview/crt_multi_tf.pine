@@ -17,21 +17,31 @@
 // ═══════════════════════════════════════════════════════════════════════
 indicator("CRT Multi-Temporalidad + Sesgo", "CRT MTF", overlay = true, max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500)
 
+// ───────────────────────── MODO ─────────────────────────
+string modo = input.string("Simple · Swing", "Modo", options = ["Simple · Swing", "Simple · Daily trading", "Avanzado (mis ajustes)"], group = "MODO (empezá acá)", tooltip = "Simple · Swing: Semanal → H4 → H1. Operás en el gráfico de H1.\nSimple · Daily trading: Diario → H1 → 5m. Operás en el gráfico de 5m.\nEn modo Simple todo se configura solo y se ignoran los demás ajustes (salvo Estilo y Panel).\nAvanzado: usa todos tus ajustes de abajo.", display = display.none)
+bool SIMPLE = modo != "Avanzado (mis ajustes)"
+
 // ───────────────────────── Sesgo ─────────────────────────
 string G_SB = "Sesgo (temporalidad mayor)"
-bool   useBias     = input.bool(true, "Filtrar CRT por sesgo", group = G_SB, tooltip = "Si está activo, solo se muestran y avisan los CRT que van en la misma dirección que el sesgo.", display = display.none)
+bool   useBiasIn   = input.bool(true, "Filtrar CRT por sesgo", group = G_SB, tooltip = "Si está activo, solo se muestran y avisan los CRT que van en la misma dirección que el sesgo.", display = display.none)
 string biasOpt     = input.string("1D", "Temporalidad del sesgo", options = ["H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], group = G_SB, tooltip = "2D, 3D, 4D y 5D se arman agrupando velas diarias (no requiere plan pago).", display = display.none)
-string biasMode    = input.string("CRT de la TF de sesgo", "Cómo se define el sesgo", options = ["CRT de la TF de sesgo", "Estructura (cierre vs vela anterior)", "Manual alcista", "Manual bajista"], group = G_SB, tooltip = "CRT: el sesgo es la dirección del CRT activo de la TF de sesgo, hasta que llega al objetivo o se invalida.\nEstructura: alcista si la última vela cerró por encima del máximo anterior, bajista si cerró por debajo del mínimo anterior.\nManual: vos elegís la dirección.", display = display.none)
-bool   hideNeutral = input.bool(true, "Sin sesgo activo → no mostrar CRT menores", group = G_SB, display = display.none)
+string biasModeIn  = input.string("CRT de la TF de sesgo", "Cómo se define el sesgo", options = ["CRT de la TF de sesgo", "Estructura (cierre vs vela anterior)", "Manual alcista", "Manual bajista"], group = G_SB, tooltip = "CRT: el sesgo es la dirección del CRT activo de la TF de sesgo, hasta que llega al objetivo o se invalida.\nEstructura: alcista si la última vela cerró por encima del máximo anterior, bajista si cerró por debajo del mínimo anterior.\nManual: vos elegís la dirección.", display = display.none)
+bool   hideNeutIn  = input.bool(true, "Sin sesgo activo → no mostrar CRT menores", group = G_SB, display = display.none)
+
+bool   useBias     = SIMPLE or useBiasIn
+string biasMode    = SIMPLE ? "CRT de la TF de sesgo" : biasModeIn
+bool   hideNeutral = SIMPLE or hideNeutIn
 
 // ───────────────────────── Modelo KOL (Kiss of Life) ─────────────────────────
 string G_K = "Modelo KOL (Kiss of Life)"
-bool   kolOn     = input.bool(false, "Activar modelo KOL", group = G_K, tooltip = "CRT mayor → Model-1 (CRT intermedio alineado) → MPS en temporalidad baja → KISS (retesteo del nivel MPS).\nAl activarlo, la alineación elegida reemplaza a la 'Temporalidad del sesgo'.", display = display.none)
-string kolPreset = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m", "Personalizada"], group = G_K, tooltip = "Personalizada: el CRT mayor es la 'Temporalidad del sesgo' de arriba (ej. 2D, 3D) y elegís abajo el Model-1 y el MPS.\nEl MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
+bool   kolOnIn   = input.bool(false, "Activar modelo KOL", group = G_K, tooltip = "CRT mayor → Model-1 (CRT intermedio alineado) → MPS en temporalidad baja → KISS (retesteo del nivel MPS).\nAl activarlo, la alineación elegida reemplaza a la 'Temporalidad del sesgo'.", display = display.none)
+string kolPresetIn = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m", "Personalizada"], group = G_K, tooltip = "Personalizada: el CRT mayor es la 'Temporalidad del sesgo' de arriba (ej. 2D, 3D) y elegís abajo el Model-1 y el MPS.\nEl MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
 string kMidOpt   = input.string("H4", "Personalizada → Model-1", options = ["15m", "H1", "H2", "H4", "1D"], group = G_K, display = display.none)
 string kLtfOpt   = input.string("15m", "Personalizada → MPS", options = ["1m", "5m", "15m", "H1", "H4"], group = G_K, display = display.none)
 bool   kolAlert  = input.bool(true, "Avisar MPS y KISS", group = G_K, display = display.none)
 
+bool   kolOn     = SIMPLE or kolOnIn
+string kolPreset = modo == "Simple · Swing" ? "Semanal → H4 → H1" : modo == "Simple · Daily trading" ? "Diario → H1 → 5m" : kolPresetIn
 bool   kCustom = kolPreset == "Personalizada"
 string kHTF = kCustom ? biasOpt : kolPreset == "Mensual → D → H4" ? "M"  : kolPreset == "Semanal → H4 → H1" ? "W"  : kolPreset == "Diario → H1 → 5m" ? "1D" : "H4"
 string kMID = kCustom ? kMidOpt : kolPreset == "Mensual → D → H4" ? "1D" : kolPreset == "Semanal → H4 → H1" ? "H4" : kolPreset == "Diario → H1 → 5m" ? "H1" : "15m"
@@ -40,20 +50,28 @@ string BIAS = kolOn ? kHTF : biasOpt
 
 // ───────────────────────── Temporalidades a buscar ─────────────────────────
 string G_TF = "CRT a buscar (solo ≥ al gráfico)"
-bool   on1 = input.bool(true,  "", inline = "1", group = G_TF, display = display.none)
+bool   on1In = input.bool(true,  "", inline = "1", group = G_TF, display = display.none)
 string tf1 = input.string("H1", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "1", group = G_TF, display = display.none)
-bool   on2 = input.bool(true,  "", inline = "2", group = G_TF, display = display.none)
+bool   on2In = input.bool(true,  "", inline = "2", group = G_TF, display = display.none)
 string tf2 = input.string("H4", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "2", group = G_TF, display = display.none)
-bool   on3 = input.bool(false, "", inline = "3", group = G_TF, display = display.none)
+bool   on3In = input.bool(false, "", inline = "3", group = G_TF, display = display.none)
 string tf3 = input.string("1D", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "3", group = G_TF, display = display.none)
-bool   on4 = input.bool(false, "", inline = "4", group = G_TF, display = display.none)
+bool   on4In = input.bool(false, "", inline = "4", group = G_TF, display = display.none)
 string tf4 = input.string("2D", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "4", group = G_TF, display = display.none)
-bool   on5 = input.bool(false, "", inline = "5", group = G_TF, display = display.none)
+bool   on5In = input.bool(false, "", inline = "5", group = G_TF, display = display.none)
 string tf5 = input.string("3D", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "5", group = G_TF, display = display.none)
-bool   on6 = input.bool(false, "", inline = "6", group = G_TF, display = display.none)
+bool   on6In = input.bool(false, "", inline = "6", group = G_TF, display = display.none)
 string tf6 = input.string("4D", "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "6", group = G_TF, display = display.none)
-bool   on7 = input.bool(false, "", inline = "7", group = G_TF, display = display.none)
+bool   on7In = input.bool(false, "", inline = "7", group = G_TF, display = display.none)
 string tf7 = input.string("W",  "", options = ["H1", "H2", "H3", "H4", "1D", "2D", "3D", "4D", "5D", "W", "M"], inline = "7", group = G_TF, display = display.none)
+
+bool on1 = on1In and not SIMPLE
+bool on2 = on2In and not SIMPLE
+bool on3 = on3In and not SIMPLE
+bool on4 = on4In and not SIMPLE
+bool on5 = on5In and not SIMPLE
+bool on6 = on6In and not SIMPLE
+bool on7 = on7In and not SIMPLE
 
 // ───────────────────────── Velas de varios días ─────────────────────────
 string G_ND = "Velas de 2D / 3D / 4D / 5D (armadas con velas diarias)"
@@ -63,12 +81,16 @@ int    anclaje  = input.int(0, "Desfase de anclaje (días)", minval = 0, maxval 
 // ───────────────────────── Comportamiento ─────────────────────────
 string G_B = "Comportamiento"
 int  maxN     = input.int(1, "CRT visibles por temporalidad", minval = 1, maxval = 10, group = G_B, tooltip = "Cuántos CRT recientes se dibujan por cada temporalidad. 1 = el más limpio.", display = display.none)
-bool hideDone = input.bool(false, "Ocultar CRT terminados", group = G_B, tooltip = "Borra los CRT que ya llegaron al objetivo o quedaron invalidados. Si está apagado, quedan atenuados.", display = display.none)
+bool hideDoneIn = input.bool(false, "Ocultar CRT terminados", group = G_B, tooltip = "Borra los CRT que ya llegaron al objetivo o quedaron invalidados. Si está apagado, quedan atenuados.", display = display.none)
+
+bool hideDone = SIMPLE or hideDoneIn
 
 // ───────────────────────── Avisos ─────────────────────────
 string G_A = "Avisos"
 bool alertAligned = input.bool(true,  "Avisar CRT alineado con el sesgo", group = G_A, tooltip = "Para recibirlo: Crear alerta → Condición: este indicador → 'Cualquier llamada a la función alert()'.", display = display.none)
-bool alertBias    = input.bool(false, "Avisar también cuando se forma un CRT de sesgo", group = G_A, display = display.none)
+bool alertBiasIn  = input.bool(false, "Avisar también cuando se forma un CRT de sesgo", group = G_A, display = display.none)
+
+bool alertBias = alertBiasIn and not SIMPLE
 
 // ───────────────────────── Estilo ─────────────────────────
 string G_S = "Estilo"
@@ -430,6 +452,7 @@ pos() =>
         "Abajo izquierda"  => position.bottom_left
         => position.top_right
 
+var bool merged = false
 var table tb = table.new(pos(), 4, 12, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
 
 fila(int row, bool on, string o, CRT c, string ts, string nm) =>
@@ -462,7 +485,8 @@ if showTable and barstate.islast
     color  bc = biasDir == 1 ? colBull : biasDir == -1 ? colBear : color.new(fg, 60)
     string bt = biasDir == 1 ? "▲ Alcista" : biasDir == -1 ? "▼ Bajista" : "Neutral"
     string bm = not biasOk ? "TF < gráfico" : biasMode == "CRT de la TF de sesgo" ? "por CRT" : biasMode == "Estructura (cierre vs vela anterior)" ? "por estructura" : "manual"
-    table.clear(tb, 0, 0, 3, 11)
+    if not SIMPLE
+        table.clear(tb, 0, 0, 3, 11)
     table.cell(tb, 0, 0, "SESGO " + BIAS, text_color = fg, text_size = ts, text_halign = text.align_left)
     table.cell(tb, 1, 0, bt, text_color = bc, text_size = ts)
     table.cell(tb, 2, 0, bm, text_color = color.new(fg, 40), text_size = ts)
@@ -483,3 +507,12 @@ if showTable and barstate.islast
         table.cell(tb, 1, r, kSt == 0 and not kDone ? "—" : dirTxt(kDir), text_color = kc, text_size = ts)
         table.cell(tb, 2, r, ks, text_color = kSt == 0 and not kDone ? color.new(fg, 60) : fg, text_size = ts)
         table.cell(tb, 3, r, kSt == 2 or kDone ? str.tostring(kLvl, format.mintick) : "—", text_color = kc, text_size = ts)
+        r += 1
+    if SIMPLE
+        bool   m1ok = not na(rM) and rM.state == 0 and rM.dir == biasDir
+        string paso = biasDir == 0 ? "Sin sesgo → hoy no se opera" : not kolVis ? "Poné el gráfico en " + kLTF : kDone ? "KISS ✓ → zona lista (tus reglas)" : kSt == 2 ? "MPS ✓ → esperá el KISS" : kSt == 1 ? "Barrida ✓ → esperá el MPS" : m1ok ? "Model-1 ✓ → esperá barrida en " + kLTF : "Esperá Model-1 en " + kMID
+        color  pc2  = biasDir == 0 ? color.new(fg, 50) : kDone ? (biasDir == 1 ? colBull : colBear) : fg
+        if not merged
+            table.merge_cells(tb, 0, r, 3, r)
+            merged := true
+        table.cell(tb, 0, r, "PASO: " + paso, text_color = pc2, text_size = ts, text_halign = text.align_left, bgcolor = color.new(chart.fg_color, 92))

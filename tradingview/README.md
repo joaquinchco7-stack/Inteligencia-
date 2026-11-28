@@ -2,6 +2,13 @@
 
 Este indicador marca los rangos CRT (Candle Range Theory) y te **avisa solo cuando un CRT de menor temporalidad (H4, H1...) va en la misma dirección que el sesgo** de la temporalidad mayor (D, 2D, 3D, 4D, W). No da entradas ni gatillos.
 
+## Modo (empezá acá)
+- **Simple · Swing** (por defecto): Semanal → H4 → H1. Operás en el gráfico de **H1**.
+- **Simple · Daily trading**: Diario → H1 → 5m. Operás en el gráfico de **5m**.
+- **Avanzado**: usa todos los ajustes manuales.
+
+En modo Simple todo se configura solo y en el gráfico queda únicamente la cadena del KOL: SESGO → Model-1 → MPS → KISS. Además, el panel muestra una fila **PASO** que te dice qué esperar ahora.
+
 ## Funciona con TradingView gratis
 Las velas de **2D, 3D, 4D y 5D** no se piden a TradingView, porque esas temporalidades requieren plan pago. El script las **arma agrupando velas diarias**, que son gratis. H1–H4, 1D, W y M se usan directo.
 - **Conteo de días:** en *Auto*, cripto cuenta días corridos (24/7) y forex, índices y acciones cuentan días hábiles (Lun–Vie).
