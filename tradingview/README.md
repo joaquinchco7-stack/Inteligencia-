@@ -2,6 +2,12 @@
 
 Este indicador marca los rangos CRT (Candle Range Theory) y te **avisa solo cuando un CRT de menor temporalidad (H4, H1...) va en la misma dirección que el sesgo** de la temporalidad mayor (D, 2D, 3D, 4D, W). No da entradas ni gatillos.
 
+## Funciona con TradingView gratis
+Las velas de **2D, 3D, 4D y 5D** no se piden a TradingView, porque esas temporalidades requieren plan pago. El script las **arma agrupando velas diarias**, que son gratis. H1–H4, 1D, W y M se usan directo.
+- **Conteo de días:** en *Auto*, cripto cuenta días corridos (24/7) y forex, índices y acciones cuentan días hábiles (Lun–Vie).
+- **Desfase de anclaje:** corre el día en que arranca cada vela de varios días. Sirve para hacerlas coincidir con las de otra plataforma o con las de un amigo que tenga el plan pago.
+- Es una **estimación muy cercana**. El máximo, el mínimo y el cierre son exactos para el grupo de días que se elige; lo único que puede cambiar respecto de TradingView pago es en qué día empieza cada vela.
+
 ## Sesgo
 - **Temporalidad del sesgo:** D, 2D, 3D, 4D, W... Su CRT se dibuja con borde grueso y la etiqueta `SESGO D ▲`. Ese es el "punto" al que vas.
 - **Cómo se define el sesgo:**
