@@ -27,12 +27,15 @@ bool   hideNeutral = input.bool(true, "Sin sesgo activo → no mostrar CRT menor
 // ───────────────────────── Modelo KOL (Kiss of Life) ─────────────────────────
 string G_K = "Modelo KOL (Kiss of Life)"
 bool   kolOn     = input.bool(false, "Activar modelo KOL", group = G_K, tooltip = "CRT mayor → Model-1 (CRT intermedio alineado) → MPS en temporalidad baja → KISS (retesteo del nivel MPS).\nAl activarlo, la alineación elegida reemplaza a la 'Temporalidad del sesgo'.", display = display.none)
-string kolPreset = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m"], group = G_K, tooltip = "El MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
+string kolPreset = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m", "Personalizada"], group = G_K, tooltip = "Personalizada: el CRT mayor es la 'Temporalidad del sesgo' de arriba (ej. 2D, 3D) y elegís abajo el Model-1 y el MPS.\nEl MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
+string kMidOpt   = input.string("H4", "Personalizada → Model-1", options = ["15m", "H1", "H2", "H4", "1D"], group = G_K, display = display.none)
+string kLtfOpt   = input.string("15m", "Personalizada → MPS", options = ["1m", "5m", "15m", "H1", "H4"], group = G_K, display = display.none)
 bool   kolAlert  = input.bool(true, "Avisar MPS y KISS", group = G_K, display = display.none)
 
-string kHTF = kolPreset == "Mensual → D → H4" ? "M"  : kolPreset == "Semanal → H4 → H1" ? "W"  : kolPreset == "Diario → H1 → 5m" ? "1D" : "H4"
-string kMID = kolPreset == "Mensual → D → H4" ? "1D" : kolPreset == "Semanal → H4 → H1" ? "H4" : kolPreset == "Diario → H1 → 5m" ? "H1" : "15m"
-string kLTF = kolPreset == "Mensual → D → H4" ? "H4" : kolPreset == "Semanal → H4 → H1" ? "H1" : kolPreset == "Diario → H1 → 5m" ? "5m" : "1m"
+bool   kCustom = kolPreset == "Personalizada"
+string kHTF = kCustom ? biasOpt : kolPreset == "Mensual → D → H4" ? "M"  : kolPreset == "Semanal → H4 → H1" ? "W"  : kolPreset == "Diario → H1 → 5m" ? "1D" : "H4"
+string kMID = kCustom ? kMidOpt : kolPreset == "Mensual → D → H4" ? "1D" : kolPreset == "Semanal → H4 → H1" ? "H4" : kolPreset == "Diario → H1 → 5m" ? "H1" : "15m"
+string kLTF = kCustom ? kLtfOpt : kolPreset == "Mensual → D → H4" ? "H4" : kolPreset == "Semanal → H4 → H1" ? "H1" : kolPreset == "Diario → H1 → 5m" ? "5m" : "1m"
 string BIAS = kolOn ? kHTF : biasOpt
 
 // ───────────────────────── Temporalidades a buscar ─────────────────────────
