@@ -1,6 +1,15 @@
-# CRT Multi-Temporalidad (TradingView)
+# CRT Multi-Temporalidad + Sesgo (TradingView)
 
-Este indicador marca los rangos CRT (Candle Range Theory) de H1, H4, 1D, 2D, 3D, 4D y W en un solo gráfico. Es solo visual: no da entradas, ni gatillos, ni alertas.
+Este indicador marca los rangos CRT (Candle Range Theory) y te **avisa solo cuando un CRT de menor temporalidad (H4, H1...) va en la misma dirección que el sesgo** de la temporalidad mayor (D, 2D, 3D, 4D, W). No da entradas ni gatillos.
+
+## Sesgo
+- **Temporalidad del sesgo:** D, 2D, 3D, 4D, W... Su CRT se dibuja con borde grueso y la etiqueta `SESGO D ▲`. Ese es el "punto" al que vas.
+- **Cómo se define el sesgo:**
+  - *CRT de la TF de sesgo* (por defecto): la dirección del CRT activo de esa temporalidad. Cuando llega al objetivo o se invalida, el sesgo queda **neutral** hasta que se forme otro.
+  - *Estructura*: es alcista si la última vela cerró por encima del máximo de la anterior, y bajista si cerró por debajo del mínimo.
+  - *Manual*: vos elegís alcista o bajista.
+- **Filtro:** con sesgo alcista solo aparecen CRT ▲ de H4/H1 (y al revés con sesgo bajista). Si el sesgo está neutral, no aparece ninguno; esto se puede cambiar.
+- **Avisos:** en TradingView, *Crear alerta → Condición: CRT MTF → "Cualquier llamada a la función alert()"*. El mensaje dice: TF, dirección, punto del sesgo, objetivo e invalidación.
 
 ## Qué es CRT
 Cada vela de una temporalidad mayor funciona como un rango: su máximo es el techo y su mínimo el piso. El patrón se arma con dos velas cerradas:
@@ -24,7 +33,7 @@ Si la vela 2 barre los dos extremos (vela envolvente), el indicador no la toma c
 - **Línea punteada fina:** la mecha de la vela 2, que es la invalidación.
 - **Etiqueta** (`H4 ▲`): pasá el mouse por encima para ver los precios.
 - Cuando el precio llega al objetivo (✓) o invalida el CRT (✗), el dibujo deja de extenderse y queda atenuado. Si preferís que se borre, activá "Ocultar CRT terminados".
-- **Panel:** muestra el estado de cada temporalidad (Activo / Objetivo ✓ / Invalidado ✗) y el precio objetivo.
+- **Panel:** arriba muestra el sesgo (dirección y punto objetivo). Debajo, el último CRT alineado de cada temporalidad, con su estado y su objetivo.
 
 ## Instalación
 1. En TradingView abrí el **Editor Pine** (abajo).
