@@ -459,7 +459,7 @@ if showTable and barstate.islast
     color  bc = biasDir == 1 ? colBull : biasDir == -1 ? colBear : color.new(fg, 60)
     string bt = biasDir == 1 ? "▲ Alcista" : biasDir == -1 ? "▼ Bajista" : "Neutral"
     string bm = not biasOk ? "TF < gráfico" : biasMode == "CRT de la TF de sesgo" ? "por CRT" : biasMode == "Estructura (cierre vs vela anterior)" ? "por estructura" : "manual"
-    table.clear(tb, 0, 0, 3, 9)
+    table.clear(tb, 0, 0, 3, 11)
     table.cell(tb, 0, 0, "SESGO " + BIAS, text_color = fg, text_size = ts, text_halign = text.align_left)
     table.cell(tb, 1, 0, bt, text_color = bc, text_size = ts)
     table.cell(tb, 2, 0, bm, text_color = color.new(fg, 40), text_size = ts)
