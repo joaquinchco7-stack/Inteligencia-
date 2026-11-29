@@ -193,7 +193,7 @@ if posP != "Oculto" and barstate.islast
     color aCol = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(chart.fg_color, 40)
     if not merged
         table.merge_cells(tb, 0, 3, 3, 3)
-            merged := true
+        table.merge_cells(tb, 0, 4, 3, 4)
+        merged := true
     table.cell(tb, 0, 3, "ALINEACIÓN: " + aTxt, text_color = aCol, text_size = ts, text_halign = text.align_left, bgcolor = color.new(chart.fg_color, 92))
-    table.merge_cells(tb, 0, 4, 3, 4)
     table.cell(tb, 0, 4, "Operá a favor: buscá el KOL en la dirección alineada", text_color = color.new(chart.fg_color, 50), text_size = ts, text_halign = text.align_left)
