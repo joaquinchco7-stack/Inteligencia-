@@ -137,6 +137,8 @@ analizar(string tf, int nd, bool on) =>
         cH := high
         cL := low
         bIni := bar_index
+    if na(bIni)
+        bIni := bar_index
     else
         cH := math.max(nz(cH, high), high)
         cL := math.min(nz(cL, low), low)
