@@ -35,10 +35,13 @@ bool   hideNeutral = SIMPLE or hideNeutIn
 // ───────────────────────── Modelo KOL (Kiss of Life) ─────────────────────────
 string G_K = "Modelo KOL (Kiss of Life)"
 bool   kolOnIn   = input.bool(false, "Activar modelo KOL", group = G_K, tooltip = "CRT mayor → Model-1 (CRT intermedio alineado) → MPS en temporalidad baja → KISS (retesteo del nivel MPS).\nAl activarlo, la alineación elegida reemplaza a la 'Temporalidad del sesgo'.", display = display.none)
-string kolPresetIn = input.string("Diario → H1 → 5m", "Alineación (CRT → Model-1 → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m", "Personalizada"], group = G_K, tooltip = "Personalizada: el CRT mayor es la 'Temporalidad del sesgo' de arriba (ej. 2D, 3D) y elegís abajo el Model-1 y el MPS.\nEl MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
+string kolPresetIn = input.string("Diario → H1 → 5m", "Alineación (CRT → [Model-1] → MPS)", options = ["Mensual → D → H4", "Semanal → H4 → H1", "Diario → H1 → 5m", "4H → 15m → 1m", "Personalizada"], group = G_K, tooltip = "Personalizada: el CRT mayor es la 'Temporalidad del sesgo' de arriba (ej. 2D, 3D) y elegís abajo el Model-1 y el MPS.\nEl MPS y el KISS se dibujan solo si el gráfico está en la temporalidad del MPS o menor.", display = display.none)
 string kMidOpt   = input.string("H4", "Personalizada → Model-1", options = ["15m", "H1", "H2", "H4", "1D"], group = G_K, display = display.none)
 string kLtfOpt   = input.string("15m", "Personalizada → MPS", options = ["1m", "5m", "15m", "H1", "H4"], group = G_K, display = display.none)
 bool   kolAlert  = input.bool(true, "Avisar MPS y KISS", group = G_K, display = display.none)
+int    kSwing    = input.int(2, "Fuerza del swing (MPS)", minval = 1, maxval = 5, group = G_K, tooltip = "Velas a cada lado para considerar un máximo/mínimo como swing en la TF del MPS. Más alto = swings más grandes y menos señales.", display = display.none)
+bool   kReqM1    = input.bool(false, "Exigir Model-1 alineado", group = G_K, tooltip = "Solo arma el setup si hay un CRT activo en la TF intermedia en la misma dirección.", display = display.none)
+bool   kReqBias  = input.bool(false, "Exigir sesgo del CRT confirmado", group = G_K, tooltip = "Solo arma el setup si el último CRT CERRADO de la TF mayor va en la misma dirección.", display = display.none)
 
 bool   kolOn     = SIMPLE or kolOnIn
 string kolPreset = modo == "Simple · Swing" ? "Semanal → H4 → H1" : modo == "Simple · Daily trading" ? "Diario → H1 → 5m" : kolPresetIn
@@ -281,7 +284,7 @@ procesar(bool on, string o, array<CRT> lista, int req, string pre) =>
 bool biasOk = visible(BIAS)
 
 var array<CRT> aB = array.new<CRT>()
-[rB, nB] = procesar(true, BIAS, aB, 2, "SESGO ")
+[rB, nB] = procesar(not SIMPLE or kReqBias, BIAS, aB, 2, "SESGO ")
 
 // Sesgo por estructura: cierre de la última vela vs. máximo/mínimo de la anterior.
 [ph, pl, pt0, lh, ll, pc, pt] = velas(BIAS)
@@ -326,72 +329,148 @@ var array<CRT> a7 = array.new<CRT>()
 [r6, n6] = procesar(slot(on6, tf6), tf6, a6, req, "")
 [r7, n7] = procesar(slot(on7, tf7), tf7, a7, req, "")
 
-// ───────────────────────── 3) KOL: Model-1 → MPS → KISS ─────────────────────────
-// Model-1: CRT de la temporalidad intermedia, alineado con el CRT mayor.
+// ───────────────────────── 3) KOL: vela anterior de la TF mayor → barrida → MPS → KISS ─────────────────────────
+// Model-1 (opcional): CRT de la temporalidad intermedia.
 var array<CRT> aM = array.new<CRT>()
-[rM, nM] = procesar(kolOn and kMID != BIAS, kMID, aM, req, "Model-1 ")
+[rM, nM] = procesar(kolOn and kMID != BIAS and (not SIMPLE or kReqM1), kMID, aM, kReqBias ? req : 2, "Model-1 ")
 
-// MPS (Market Profile Shift) en la temporalidad baja:
-//  1. Barrida: la TF baja pasa el extremo de la vela anterior de la TF intermedia (a favor del sesgo).
-//  2. Nivel MPS: máximo de la última vela contraria (bajista si el sesgo es alcista) desde la barrida.
-//  3. MPS: una vela de la TF baja CIERRA más allá de ese nivel → cambio de perfil.
-//  4. KISS: el precio vuelve a tocar el nivel MPS sin cerrar más allá del extremo de la barrida.
+// La vela ANTERIOR (cerrada) de la TF mayor define el rango: CRH / CRL.
+// Mientras se forma la vela actual (vela 2), se busca en la TF baja:
+//  1. Barrida: el precio pasa el CRH (setup bajista) o el CRL (setup alcista).
+//  2. MPS: cierre más allá del swing donde ARRANCÓ la pierna que hizo la barrida
+//     (el "2" del patrón 1-2-3). No es un cambio de estructura cualquiera.
+//  3. KISS: el precio vuelve a tocar el nivel MPS.
+//  Objetivo: el extremo opuesto del rango. Invalidación: cierre más allá del extremo de la barrida.
 bool kolVis = kolOn and timeframe.in_seconds(timeframe.period) <= segs(kLTF)
 [eO, eH, eL, eC, eT] = request.security(syminfo.tickerid, nativo(kLTF), [open[1], high[1], low[1], close[1], time[1]], lookahead = barmerge.lookahead_on)
-[fH, fL, fT]         = request.security(syminfo.tickerid, nativo(kMID), [high[1], low[1], time[1]], lookahead = barmerge.lookahead_on)
+float crH = lh
+float crL = ll
+int   crT = pt
 
-var int   kSt    = 0       // 0 esperando barrida · 1 barrida, buscando MPS · 2 MPS, esperando KISS
+// Líneas CRH / CRL de la vela anterior
+var line  lCRH = na
+var line  lCRL = na
+var label bCRH = na
+var label bCRL = na
+if kolOn and visible(kHTF) and not na(crH) and crT != crT[1]
+    line.delete(lCRH)
+    line.delete(lCRL)
+    label.delete(bCRH)
+    label.delete(bCRL)
+    color cg = color.new(chart.fg_color, 35)
+    lCRH := line.new(crT, crH, time, crH, xloc = xloc.bar_time, color = cg, width = 1)
+    lCRL := line.new(crT, crL, time, crL, xloc = xloc.bar_time, color = cg, width = 1)
+    bCRH := label.new(time, crH, "CRH " + kHTF, xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.white, 100), textcolor = cg, size = size.small)
+    bCRL := label.new(time, crL, "CRL " + kHTF, xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.white, 100), textcolor = cg, size = size.small)
+if kolOn
+    line.set_x2(lCRH, time)
+    line.set_x2(lCRL, time)
+    label.set_x(bCRH, time)
+    label.set_x(bCRL, time)
+
+bool okUp = (not kReqBias or biasDir == 1) and (not kReqM1 or (not na(rM) and rM.state == 0 and rM.dir == 1))
+bool okDn = (not kReqBias or biasDir == -1) and (not kReqM1 or (not na(rM) and rM.state == 0 and rM.dir == -1))
+
+var array<float> bH = array.new<float>()
+var array<float> bL = array.new<float>()
+var array<int>   bT = array.new<int>()
+var float pvH   = na     // último swing alto confirmado (TF baja)
+var int   pvHT  = na
+var float pvL   = na     // último swing bajo confirmado (TF baja)
+var int   pvLT  = na
+
+var int   kSt    = 0     // 0 esperando barrida · 1 barrida, buscando MPS · 2 MPS, esperando KISS
 var bool  kDone  = false
 var int   kDir   = 0
 var float kExt   = na
+var int   kExtT  = na
 var float kLvl   = na
 var int   kLvlT  = na
+var float kTgt   = na
 var int   kRefT  = na
-var float oppH   = na      // máximo de la última vela bajista de la TF baja
-var int   oppHT  = na
-var float oppL   = na      // mínimo de la última vela alcista de la TF baja
-var int   oppLT  = na
 var line  kLine  = na
 var label kLab   = na
 var label kKiss  = na
 string    kEvt   = ""
 
+if kolOn and crT != crT[1] and kSt == 0
+    kDone := false
+
 if kolVis and not na(eT) and eT != eT[1]
+    // Swings de la TF baja
+    bH.push(eH)
+    bL.push(eL)
+    bT.push(eT)
+    if bH.size() > 2 * kSwing + 1
+        bH.shift()
+        bL.shift()
+        bT.shift()
+    if bH.size() == 2 * kSwing + 1
+        float cHv  = bH.get(kSwing)
+        float cLv  = bL.get(kSwing)
+        bool  isPH = true
+        bool  isPL = true
+        for i = 0 to 2 * kSwing
+            if i != kSwing
+                if bH.get(i) >= cHv
+                    isPH := false
+                if bL.get(i) <= cLv
+                    isPL := false
+        if isPH
+            pvH  := cHv
+            pvHT := bT.get(kSwing)
+        if isPL
+            pvL  := cLv
+            pvLT := bT.get(kSwing)
+
     color kc = kDir == 1 ? colBull : colBear
-    // Si el sesgo cambia, se cancela el setup en curso.
-    if kSt != 0 and biasDir != kDir
+    // Una barrida que no dio MPS se descarta cuando empieza otra vela de la TF mayor.
+    if kSt == 1 and crT != kRefT
+        kSt := 0
+    // Si deja de cumplir los filtros, se cancela.
+    if kSt != 0 and not (kDir == 1 ? okUp : okDn)
         if kSt == 2
             line.set_color(kLine, color.new(kc, 75))
             label.set_text(kLab, "MPS ✗")
         kSt := 0
 
     if kSt == 0
-        if biasDir != 0 and not na(fL) and (na(kRefT) or fT != kRefT)
-            bool barre = biasDir == 1 ? eL < fL : eH > fH
-            if barre
+        if not na(crH) and (na(kRefT) or crT != kRefT)
+            int d = eH > crH and eL >= crL ? -1 : eL < crL and eH <= crH ? 1 : 0
+            if (d == 1 and okUp) or (d == -1 and okDn)
                 kSt   := 1
                 kDone := false
-                kDir  := biasDir
-                kRefT := fT
-                kExt  := kDir == 1 ? eL : eH
-                kLvl  := kDir == 1 ? oppH : oppL
-                kLvlT := kDir == 1 ? oppHT : oppLT
+                kDir  := d
+                kRefT := crT
+                kExt  := d == 1 ? eL : eH
+                kExtT := eT
+                kTgt  := d == 1 ? crH : crL
+                kLvl  := d == 1 ? pvH : pvL
+                kLvlT := d == 1 ? pvHT : pvLT
     else if kSt == 1
+        if kDir == 1 ? eL < kExt : eH > kExt
+            kExt  := kDir == 1 ? eL : eH
+            kExtT := eT
+        // Nivel MPS = último swing ANTES del extremo de la barrida (origen de la pierna).
+        float sp = kDir == 1 ? pvH : pvL
+        int   st = kDir == 1 ? pvHT : pvLT
+        if not na(st) and st < kExtT and (na(kLvlT) or st > kLvlT)
+            kLvl  := sp
+            kLvlT := st
         bool mps = not na(kLvl) and (kDir == 1 ? eC > kLvl : eC < kLvl)
         if mps
-            kSt := 2
+            kSt  := 2
             kEvt := "MPS"
             color c = kDir == 1 ? colBull : colBear
             line.delete(kLine)
             label.delete(kLab)
             label.delete(kKiss)
             kLine := line.new(kLvlT, kLvl, time, kLvl, xloc = xloc.bar_time, color = c, width = 2)
-            kLab  := label.new(kLvlT, kLvl, "MPS", xloc = xloc.bar_time, style = label.style_label_right, color = color.new(color.white, 100), textcolor = c, size = size.small, tooltip = "Market Profile Shift " + kLTF + "\nNivel: " + str.tostring(kLvl, format.mintick) + "\nExtremo de la barrida: " + str.tostring(kExt, format.mintick))
-        else
-            kExt := kDir == 1 ? math.min(kExt, eL) : math.max(kExt, eH)
+            kLab  := label.new(kLvlT, kLvl, "MPS", xloc = xloc.bar_time, style = label.style_label_right, color = color.new(color.white, 100), textcolor = c, size = size.small, tooltip = "Market Profile Shift " + kLTF + "\nNivel: " + str.tostring(kLvl, format.mintick) + "\nExtremo de la barrida: " + str.tostring(kExt, format.mintick) + "\nObjetivo: " + str.tostring(kTgt, format.mintick))
     else if kSt == 2
         bool inval = kDir == 1 ? eC < kExt : eC > kExt
         bool beso  = kDir == 1 ? eL <= kLvl : eH >= kLvl
+        bool tgt   = kDir == 1 ? eH >= kTgt : eL <= kTgt
         if inval
             kSt := 0
             line.set_color(kLine, color.new(kc, 75))
@@ -400,27 +479,16 @@ if kolVis and not na(eT) and eT != eT[1]
             kSt   := 0
             kDone := true
             kEvt  := "KISS"
-            kKiss := label.new(eT, kLvl, "KISS", xloc = xloc.bar_time, style = kDir == 1 ? label.style_label_up : label.style_label_down, color = color.new(color.white, 100), textcolor = kc, size = size.small, tooltip = "Kiss of Life: retesteo del nivel MPS " + str.tostring(kLvl, format.mintick))
-
-    // Última vela contraria (se actualiza después de evaluar).
-    if eC < eO
-        oppH  := eH
-        oppHT := eT
-        if kSt == 1 and kDir == 1
-            kLvl  := eH
-            kLvlT := eT
-    if eC > eO
-        oppL  := eL
-        oppLT := eT
-        if kSt == 1 and kDir == -1
-            kLvl  := eL
-            kLvlT := eT
+            kKiss := label.new(eT, kLvl, "KISS", xloc = xloc.bar_time, style = kDir == 1 ? label.style_label_up : label.style_label_down, color = color.new(color.white, 100), textcolor = kc, size = size.small, tooltip = "Kiss of Life: retesteo del nivel MPS " + str.tostring(kLvl, format.mintick) + "\nObjetivo: " + str.tostring(kTgt, format.mintick))
+        else if tgt
+            kSt := 0
+            label.set_text(kLab, "MPS → objetivo ✓ (sin KISS)")
 
 if kSt == 2
     line.set_x2(kLine, time)
 
 if kolOn and kolAlert and kEvt != ""
-    string kt = "KOL " + kolPreset + " · " + syminfo.ticker + " · " + (kEvt == "MPS" ? "MPS " + kLTF + (kDir == 1 ? " alcista" : " bajista") + " en " : "KISS: retesteo del MPS en ") + str.tostring(kLvl, format.mintick) + (na(biasTgt) ? "" : " · punto " + kHTF + " " + str.tostring(biasTgt, format.mintick))
+    string kt = "KOL " + kHTF + "→" + kLTF + " · " + syminfo.ticker + " · " + (kEvt == "MPS" ? "MPS " + (kDir == 1 ? "alcista" : "bajista") + " en " : "KISS: retesteo del MPS en ") + str.tostring(kLvl, format.mintick) + " · objetivo " + str.tostring(kTgt, format.mintick) + " · invalidación " + str.tostring(kExt, format.mintick)
     alert(kt, alert.freq_once_per_bar)
 
 // ───────────────────────── 4) Avisos ─────────────────────────
@@ -482,16 +550,19 @@ fila(int row, bool on, string o, CRT c, string ts, string nm) =>
 if showTable and barstate.islast
     string ts = tableSize == "Muy chico" ? size.tiny : tableSize == "Chico" ? size.small : size.normal
     color  fg = chart.fg_color
-    color  bc = biasDir == 1 ? colBull : biasDir == -1 ? colBear : color.new(fg, 60)
-    string bt = biasDir == 1 ? "▲ Alcista" : biasDir == -1 ? "▼ Bajista" : "Neutral"
-    string bm = not biasOk ? "TF < gráfico" : biasMode == "CRT de la TF de sesgo" ? "por CRT" : biasMode == "Estructura (cierre vs vela anterior)" ? "por estructura" : "manual"
+    color  dm = color.new(fg, 60)
     if not SIMPLE
         table.clear(tb, 0, 0, 3, 11)
-    table.cell(tb, 0, 0, "SESGO " + BIAS, text_color = fg, text_size = ts, text_halign = text.align_left)
-    table.cell(tb, 1, 0, bt, text_color = bc, text_size = ts)
-    table.cell(tb, 2, 0, bm, text_color = color.new(fg, 40), text_size = ts)
-    table.cell(tb, 3, 0, na(biasTgt) ? "—" : str.tostring(biasTgt, format.mintick), text_color = bc, text_size = ts)
-    int r = 1
+    int r = 0
+    if not SIMPLE or kReqBias
+        color  bc = biasDir == 1 ? colBull : biasDir == -1 ? colBear : dm
+        string bt = biasDir == 1 ? "▲ Alcista" : biasDir == -1 ? "▼ Bajista" : "Neutral"
+        string bm = not biasOk ? "TF < gráfico" : biasMode == "CRT de la TF de sesgo" ? "por CRT" : biasMode == "Estructura (cierre vs vela anterior)" ? "por estructura" : "manual"
+        table.cell(tb, 0, r, "SESGO " + BIAS, text_color = fg, text_size = ts, text_halign = text.align_left)
+        table.cell(tb, 1, r, bt, text_color = bc, text_size = ts)
+        table.cell(tb, 2, r, bm, text_color = color.new(fg, 40), text_size = ts)
+        table.cell(tb, 3, r, na(biasTgt) ? "—" : str.tostring(biasTgt, format.mintick), text_color = bc, text_size = ts)
+        r += 1
     r := fila(r, slot(on1, tf1), tf1, r1, ts, tf1)
     r := fila(r, slot(on2, tf2), tf2, r2, ts, tf2)
     r := fila(r, slot(on3, tf3), tf3, r3, ts, tf3)
@@ -499,19 +570,25 @@ if showTable and barstate.islast
     r := fila(r, slot(on5, tf5), tf5, r5, ts, tf5)
     r := fila(r, slot(on6, tf6), tf6, r6, ts, tf6)
     r := fila(r, slot(on7, tf7), tf7, r7, ts, tf7)
-    r := fila(r, kolOn and kMID != BIAS, kMID, rM, ts, "Model-1 " + kMID)
+    r := fila(r, kolOn and kMID != BIAS and (not SIMPLE or kReqM1), kMID, rM, ts, "Model-1 " + kMID)
     if kolOn
-        color  kc = kDir == 1 ? colBull : kDir == -1 ? colBear : color.new(fg, 60)
-        string ks = not kolVis ? "Bajá a " + kLTF : kSt == 1 ? "Barrida ✓ · busca MPS" : kSt == 2 ? "MPS ✓ · espera KISS" : kDone ? "KISS ✓" : "Espera barrida"
+        bool   act = kSt != 0 or kDone
+        color  kc  = not act ? dm : kDir == 1 ? colBull : colBear
+        string cst = not act ? "Esperando barrida" : kDir == -1 ? "Barrió CRH ✓" : "Barrió CRL ✓"
+        table.cell(tb, 0, r, "CRT " + kHTF, text_color = fg, text_size = ts, text_halign = text.align_left)
+        table.cell(tb, 1, r, act ? dirTxt(kDir) : "—", text_color = kc, text_size = ts)
+        table.cell(tb, 2, r, cst, text_color = act ? fg : dm, text_size = ts)
+        table.cell(tb, 3, r, act ? str.tostring(kTgt, format.mintick) : (na(crH) ? "—" : str.tostring(crL, format.mintick) + " – " + str.tostring(crH, format.mintick)), text_color = act ? kc : dm, text_size = ts)
+        r += 1
+        string ks = not kolVis ? "Bajá a " + kLTF : kSt == 1 ? "Busca MPS" : kSt == 2 ? "MPS ✓ · espera KISS" : kDone ? "KISS ✓" : "—"
         table.cell(tb, 0, r, "MPS " + kLTF, text_color = fg, text_size = ts, text_halign = text.align_left)
-        table.cell(tb, 1, r, kSt == 0 and not kDone ? "—" : dirTxt(kDir), text_color = kc, text_size = ts)
-        table.cell(tb, 2, r, ks, text_color = kSt == 0 and not kDone ? color.new(fg, 60) : fg, text_size = ts)
+        table.cell(tb, 1, r, kSt == 2 or kDone ? dirTxt(kDir) : "—", text_color = kc, text_size = ts)
+        table.cell(tb, 2, r, ks, text_color = kSt == 0 and not kDone ? dm : fg, text_size = ts)
         table.cell(tb, 3, r, kSt == 2 or kDone ? str.tostring(kLvl, format.mintick) : "—", text_color = kc, text_size = ts)
         r += 1
     if SIMPLE
-        bool   m1ok = not na(rM) and rM.state == 0 and rM.dir == biasDir
-        string paso = biasDir == 0 ? "Sin sesgo → hoy no se opera" : not kolVis ? "Poné el gráfico en " + kLTF : kDone ? "KISS ✓ → zona lista (tus reglas)" : kSt == 2 ? "MPS ✓ → esperá el KISS" : kSt == 1 ? "Barrida ✓ → esperá el MPS" : m1ok ? "Model-1 ✓ → esperá barrida en " + kLTF : "Esperá Model-1 en " + kMID
-        color  pc2  = biasDir == 0 ? color.new(fg, 50) : kDone ? (biasDir == 1 ? colBull : colBear) : fg
+        string paso = not kolVis ? "Poné el gráfico en " + kLTF : kDone ? "KISS ✓ → zona lista (tus reglas) · objetivo " + str.tostring(kTgt, format.mintick) : kSt == 2 ? "MPS ✓ → esperá el KISS" : kSt == 1 ? (kDir == -1 ? "Barrió el CRH ✓ → esperá MPS bajista" : "Barrió el CRL ✓ → esperá MPS alcista") : (not na(kRefT) and kRefT == crT) ? "Setup de esta vela terminado → esperá la próxima vela " + kHTF : na(crH) ? "Cargando…" : "Esperá barrida del CRH " + str.tostring(crH, format.mintick) + " o del CRL " + str.tostring(crL, format.mintick)
+        color  pc2  = kDone ? (kDir == 1 ? colBull : colBear) : fg
         if not merged
             table.merge_cells(tb, 0, r, 3, r)
             merged := true
