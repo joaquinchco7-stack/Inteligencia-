@@ -1,0 +1,281 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════
+//  KOL · Kiss of Life (CRT)
+//  Indicador limpio del modelo Kiss of Life. Solo marca, no da entradas.
+//
+//  1. RANGO   → la vela ANTERIOR de la TF mayor: CRH (máximo) y CRL (mínimo).
+//  2. BARRIDA → mientras se forma la vela actual, el precio pasa el CRH
+//               (setup bajista) o el CRL (setup alcista).
+//               TS  = solo mecha · TBS = un cuerpo cerró más allá del nivel.
+//  3. MPS     → Market Profile Shift (no Market Structure Shift).
+//               Patrón 1-2-3: el 3 barre al 1 y el precio CIERRA más allá
+//               del 2 (el swing donde arrancó la pierna de la barrida).
+//  4. KISS    → el precio vuelve a tocar el nivel MPS.
+//  5. KOD     → Kiss of Death: barrida de un swing menor (sin pasar el extremo
+//               de la barrida principal) y cierre de vuelta, antes del objetivo.
+//  Objetivo     → el extremo opuesto del rango.
+//  Invalidación → cierre más allá del extremo de la barrida.
+//
+//  Alineación: Mensual → 4H · Semanal → 1H · Diario → 5m · 4H → 1m
+//  Funciona con TradingView gratis. Sin repintado (velas cerradas).
+// ═══════════════════════════════════════════════════════════════════════
+indicator("KOL · Kiss of Life (CRT)", "KOL", overlay = true, max_lines_count = 300, max_labels_count = 300)
+
+// ───────────────────────── Ajustes ─────────────────────────
+string G1 = "Modelo"
+string estilo = input.string("Daily trading · Diario → 5m", "Alineación", options = ["Posición · Mensual → 4H", "Swing · Semanal → 1H", "Daily trading · Diario → 5m", "Scalping · 4H → 1m"], group = G1, tooltip = "CRT de la temporalidad mayor → MPS en la temporalidad baja.\nPoné el gráfico en la temporalidad baja (4H, 1H, 5m o 1m).", display = display.none)
+string filtro = input.string("Ninguno", "Filtro de dirección", options = ["Ninguno", "Estructura de la vela mayor", "CRT confirmado (vela 3)"], group = G1, tooltip = "Ninguno: la dirección la da la barrida.\nEstructura: solo a favor del último cierre de la TF mayor por fuera del rango anterior.\nCRT confirmado: solo si las dos velas anteriores formaron un CRT (la vela actual es la 3).", display = display.none)
+int    fuerza = input.int(2, "Fuerza del swing", minval = 1, maxval = 5, group = G1, tooltip = "Velas a cada lado para que un máximo/mínimo cuente como swing (MPS y KOD). Más alto = swings más grandes, menos señales.", display = display.none)
+bool   verKOD = input.bool(true, "Marcar KOD", group = G1, display = display.none)
+
+string G2 = "Vista"
+int    nHist = input.int(3, "Rangos y setups visibles", minval = 1, maxval = 10, group = G2, display = display.none)
+bool   verEQ = input.bool(true, "Nivel 50% del rango (EQ)", group = G2, display = display.none)
+color  cUp   = input.color(#26A69A, "Alcista", inline = "c", group = G2, display = display.none)
+color  cDn   = input.color(#EF5350, "Bajista", inline = "c", group = G2, display = display.none)
+string posP  = input.string("Arriba derecha", "Panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda", "Oculto"], group = G2, display = display.none)
+string tamP  = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
+
+string G3 = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')"
+bool aMPS  = input.bool(true, "MPS",  inline = "a", group = G3, display = display.none)
+bool aKISS = input.bool(true, "KISS", inline = "a", group = G3, display = display.none)
+bool aKOD  = input.bool(true, "KOD",  inline = "a", group = G3, display = display.none)
+
+// ───────────────────────── Temporalidades ─────────────────────────
+string HTF  = estilo == "Posición · Mensual → 4H" ? "M"  : estilo == "Swing · Semanal → 1H" ? "W"  : estilo == "Daily trading · Diario → 5m" ? "D"  : "240"
+string LTF  = estilo == "Posición · Mensual → 4H" ? "240" : estilo == "Swing · Semanal → 1H" ? "60" : estilo == "Daily trading · Diario → 5m" ? "5" : "1"
+string nHTF = estilo == "Posición · Mensual → 4H" ? "M"  : estilo == "Swing · Semanal → 1H" ? "W"  : estilo == "Daily trading · Diario → 5m" ? "1D" : "4H"
+string nLTF = estilo == "Posición · Mensual → 4H" ? "4H" : estilo == "Swing · Semanal → 1H" ? "1H" : estilo == "Daily trading · Diario → 5m" ? "5m" : "1m"
+bool   enTF = timeframe.in_seconds() == timeframe.in_seconds(LTF)
+
+f(float x) =>
+    str.tostring(x, format.mintick)
+
+// ───────────────────────── Vela anterior de la TF mayor ─────────────────────────
+[pH, pL, pT, qH, qL, pC] = request.security(syminfo.tickerid, HTF, [high[1], low[1], time[1], high[2], low[2], close[1]], lookahead = barmerge.lookahead_on)
+bool nuevaHTF = not na(pT) and pT != pT[1]
+
+// Filtro de dirección
+var int est = 0
+if nuevaHTF and not na(qH)
+    est := pC > qH ? 1 : pC < qL ? -1 : est
+int crt3 = na(qH) ? 0 : pL < qL and pH <= qH and pC > qL and pC < qH ? 1 : pH > qH and pL >= qL and pC < qH and pC > qL ? -1 : 0
+int dirF = filtro == "Ninguno" ? 2 : filtro == "Estructura de la vela mayor" ? est : crt3
+bool okUp = dirF == 2 or dirF == 1
+bool okDn = dirF == 2 or dirF == -1
+
+// ───────────────────────── Rangos CRH / CRL ─────────────────────────
+type Rango
+    line  h
+    line  l
+    line  m
+    label th
+    label tl
+
+method borrar(Rango r) =>
+    line.delete(r.h)
+    line.delete(r.l)
+    line.delete(r.m)
+    label.delete(r.th)
+    label.delete(r.tl)
+
+var array<Rango> rangos = array.new<Rango>()
+color cN = color.new(chart.fg_color, 35)
+color cT = color.new(color.white, 100)
+
+if nuevaHTF and not na(pH)
+    Rango r = Rango.new()
+    r.h  := line.new(time, pH, time, pH, xloc = xloc.bar_time, color = cN)
+    r.l  := line.new(time, pL, time, pL, xloc = xloc.bar_time, color = cN)
+    if verEQ
+        r.m := line.new(time, (pH + pL) / 2, time, (pH + pL) / 2, xloc = xloc.bar_time, color = color.new(chart.fg_color, 65), style = line.style_dotted)
+    r.th := label.new(time, pH, "CRH " + nHTF, xloc = xloc.bar_time, style = label.style_label_left, color = cT, textcolor = cN, size = size.small)
+    r.tl := label.new(time, pL, "CRL " + nHTF, xloc = xloc.bar_time, style = label.style_label_left, color = cT, textcolor = cN, size = size.small)
+    rangos.push(r)
+    if rangos.size() > nHist
+        rangos.shift().borrar()
+
+if rangos.size() > 0
+    Rango r = rangos.last()
+    line.set_x2(r.h, time)
+    line.set_x2(r.l, time)
+    line.set_x2(r.m, time)
+    label.set_x(r.th, time)
+    label.set_x(r.tl, time)
+
+// ───────────────────────── Swings de la TF baja ─────────────────────────
+float ph = ta.pivothigh(high, fuerza, fuerza)
+float pl = ta.pivotlow(low, fuerza, fuerza)
+var float sH  = na
+var int   sHT = na
+var float sL  = na
+var int   sLT = na
+if not na(ph)
+    sH  := ph
+    sHT := time[fuerza]
+if not na(pl)
+    sL  := pl
+    sLT := time[fuerza]
+
+// ───────────────────────── Setup KOL ─────────────────────────
+type Setup
+    int   dir      // 1 alcista · -1 bajista
+    float swept    // nivel barrido (CRH o CRL)
+    float ext      // extremo de la barrida (invalidación)
+    int   extT
+    float lvl      // nivel MPS (el "2")
+    int   lvlT
+    int   mpsT
+    float tgt      // objetivo (extremo opuesto)
+    int   st       // 1 busca MPS · 2 espera KISS · 3 KISS hecho · 4 objetivo ✓ · 5 invalidado · 6 sin MPS
+    bool  body     // TBS
+    int   kods
+    int   kodT
+    line  lMps
+    label tMps
+    label tSw
+    label tKiss
+    line  lTgt
+    array<label> tKod
+
+method borrar(Setup s) =>
+    line.delete(s.lMps)
+    label.delete(s.tMps)
+    label.delete(s.tSw)
+    label.delete(s.tKiss)
+    line.delete(s.lTgt)
+    if not na(s.tKod)
+        for lb in s.tKod
+            label.delete(lb)
+
+method col(Setup s) =>
+    s.dir == 1 ? cUp : cDn
+
+var array<Setup> hist = array.new<Setup>()
+var Setup cur  = na
+var int   refT = na
+bool evMPS  = false
+bool evKISS = false
+bool evKOD  = false
+
+if enTF and barstate.isconfirmed and not na(pH)
+    bool act = not na(cur) and cur.st <= 3
+    // Una barrida que no dio MPS vence cuando empieza otra vela mayor.
+    if act and cur.st == 1 and pT != refT
+        cur.st := 6
+        act    := false
+
+    if not act
+        if na(refT) or pT != refT
+            int d = high > pH and low >= pL ? -1 : low < pL and high <= pH ? 1 : 0
+            if (d == 1 and okUp) or (d == -1 and okDn)
+                refT := pT
+                cur  := Setup.new(dir = d, swept = d == 1 ? pL : pH, ext = d == 1 ? low : high, extT = time, lvl = d == 1 ? sH : sL, lvlT = d == 1 ? sHT : sLT, tgt = d == 1 ? pH : pL, st = 1, body = d == 1 ? close < pL : close > pH, kods = 0, tKod = array.new<label>())
+    else if cur.st == 1
+        // Seguir el extremo de la barrida
+        if cur.dir == 1 ? low < cur.ext : high > cur.ext
+            cur.ext  := cur.dir == 1 ? low : high
+            cur.extT := time
+        if cur.dir == 1 ? close < cur.swept : close > cur.swept
+            cur.body := true
+        // Nivel MPS = último swing ANTES del extremo (origen de la pierna de la barrida)
+        float sp = cur.dir == 1 ? sH : sL
+        int   st = cur.dir == 1 ? sHT : sLT
+        if not na(st) and st < cur.extT and (na(cur.lvlT) or st > cur.lvlT)
+            cur.lvl  := sp
+            cur.lvlT := st
+        // MPS: cierre más allá del nivel
+        if not na(cur.lvl) and (cur.dir == 1 ? close > cur.lvl : close < cur.lvl)
+            color c = cur.col()
+            cur.st   := 2
+            cur.mpsT := time
+            evMPS    := true
+            cur.lMps := line.new(cur.lvlT, cur.lvl, time, cur.lvl, xloc = xloc.bar_time, color = c, width = 2)
+            cur.tMps := label.new(cur.lvlT, cur.lvl, "MPS", xloc = xloc.bar_time, style = label.style_label_right, color = cT, textcolor = c, size = size.small, tooltip = "Market Profile Shift " + nLTF + "\nNivel: " + f(cur.lvl) + "\nObjetivo: " + f(cur.tgt) + "\nInvalidación: " + f(cur.ext))
+            cur.tSw  := label.new(cur.extT, cur.ext, cur.body ? "TBS" : "TS", xloc = xloc.bar_time, style = cur.dir == 1 ? label.style_label_up : label.style_label_down, color = cT, textcolor = c, size = size.tiny, tooltip = cur.body ? "Turtle Body Soup: un cuerpo cerró más allá del nivel barrido" : "Turtle Soup: barrida solo con mecha")
+            cur.lTgt := line.new(time, cur.tgt, time, cur.tgt, xloc = xloc.bar_time, color = color.new(c, 30), style = line.style_dashed)
+            hist.push(cur)
+            if hist.size() > nHist
+                hist.shift().borrar()
+    else
+        // st 2 (espera KISS) o 3 (KISS hecho, en curso)
+        color c     = cur.col()
+        bool  inval = cur.dir == 1 ? close < cur.ext : close > cur.ext
+        bool  meta  = cur.dir == 1 ? high >= cur.tgt : low <= cur.tgt
+        if inval
+            cur.st := 5
+            line.set_color(cur.lMps, color.new(c, 75))
+            line.set_color(cur.lTgt, color.new(c, 85))
+            label.set_text(cur.tMps, "MPS ✗")
+        else if meta
+            label.set_text(cur.tMps, cur.st == 3 ? "MPS ✓" : "MPS ✓ (sin KISS)")
+            cur.st := 4
+        else
+            if cur.st == 2 and (cur.dir == 1 ? low <= cur.lvl : high >= cur.lvl)
+                cur.st    := 3
+                evKISS    := true
+                cur.tKiss := label.new(time, cur.lvl, "KISS", xloc = xloc.bar_time, style = cur.dir == 1 ? label.style_label_up : label.style_label_down, color = cT, textcolor = c, size = size.small, tooltip = "Kiss of Life: retesteo del MPS " + f(cur.lvl))
+            // KOD: barrida de un swing menor posterior al MPS, sin pasar el extremo
+            if verKOD and cur.kods < 2
+                float kl = cur.dir == 1 ? sL : sH
+                int   kt = cur.dir == 1 ? sLT : sHT
+                if not na(kt) and kt > cur.mpsT and (na(cur.kodT) or kt > cur.kodT) and (cur.dir == 1 ? kl > cur.ext : kl < cur.ext)
+                    if cur.dir == 1 ? (low < kl and close > kl) : (high > kl and close < kl)
+                        cur.kods += 1
+                        cur.kodT := kt
+                        evKOD    := true
+                        cur.tKod.push(label.new(time, kl, "KOD", xloc = xloc.bar_time, style = cur.dir == 1 ? label.style_label_up : label.style_label_down, color = cT, textcolor = c, size = size.small, tooltip = "Kiss of Death: barrida de " + f(kl) + " y cierre de vuelta"))
+
+// Extender líneas del setup en curso
+if not na(cur) and (cur.st == 2 or cur.st == 3)
+    line.set_x2(cur.lMps, time)
+    line.set_x2(cur.lTgt, time)
+
+// ───────────────────────── Avisos ─────────────────────────
+string base = "KOL " + nHTF + "→" + nLTF + " · " + syminfo.ticker
+if not na(cur)
+    string dt = cur.dir == 1 ? "alcista" : "bajista"
+    string nv = " · objetivo " + f(cur.tgt) + " · invalidación " + f(cur.ext)
+    if aMPS and evMPS
+        alert(base + " · MPS " + dt + " en " + f(cur.lvl) + nv, alert.freq_once_per_bar_close)
+    if aKISS and evKISS
+        alert(base + " · KISS " + dt + " en " + f(cur.lvl) + nv, alert.freq_once_per_bar_close)
+    if aKOD and evKOD
+        alert(base + " · KOD " + dt + nv, alert.freq_once_per_bar_close)
+
+// ───────────────────────── Panel ─────────────────────────
+pos() =>
+    switch posP
+        "Abajo derecha"    => position.bottom_right
+        "Abajo izquierda"  => position.bottom_left
+        "Arriba izquierda" => position.top_left
+        => position.top_right
+
+var table tb = table.new(pos(), 2, 5, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+
+celda(int r, string k, string v, color cv, string ts) =>
+    table.cell(tb, 0, r, k, text_color = color.new(chart.fg_color, 40), text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 1, r, v, text_color = cv, text_size = ts, text_halign = text.align_left)
+
+if posP != "Oculto" and barstate.islast
+    string ts  = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
+    color  fg  = chart.fg_color
+    color  dm  = color.new(fg, 55)
+    bool   act = not na(cur) and cur.st <= 3
+    bool   hoy = not na(refT) and refT == pT
+    color  cs  = na(cur) ? dm : cur.col()
+    string dtx = na(cur) ? "" : cur.dir == 1 ? "▲ " : "▼ "
+
+    string fTxt = filtro == "Ninguno" ? "Sin filtro" : dirF == 1 ? "▲ Solo alcistas" : dirF == -1 ? "▼ Solo bajistas" : "Sin dirección"
+    color  fCol = dirF == 1 ? cUp : dirF == -1 ? cDn : dirF == 0 ? dm : fg
+
+    string sTxt = na(cur) or not (act or hoy) ? "—" : cur.st == 1 ? "Barrió " + (cur.dir == 1 ? "CRL" : "CRH") + " ✓ · busca MPS" : cur.st == 2 ? "MPS ✓ · espera KISS" : cur.st == 3 ? "KISS ✓ · en curso" + (cur.kods > 0 ? " · KOD ✓" : "") : cur.st == 4 ? "Objetivo ✓" : cur.st == 5 ? "Invalidado ✗" : "Sin MPS"
+    string nTxt = na(cur) or cur.st < 2 or not (act or hoy) ? "—" : "MPS " + f(cur.lvl) + " · Obj " + f(cur.tgt) + " · Inv " + f(cur.ext)
+
+    string paso = not enTF ? "Poné el gráfico en " + nLTF : dirF == 0 ? "Sin dirección en " + nHTF + " → hoy no se opera" : act and cur.st == 1 ? (na(cur.lvl) ? "Esperá el MPS" : "Esperá un cierre " + (cur.dir == 1 ? "por encima" : "por debajo") + " de " + f(cur.lvl) + " (MPS)") : act and cur.st == 2 ? "Esperá el KISS en " + f(cur.lvl) : act and cur.st == 3 ? "Zona lista (tus reglas) · stop más allá de " + f(cur.ext) : hoy ? "Setup de esta vela terminado → esperá la próxima vela " + nHTF : na(pH) ? "Cargando…" : "Esperá barrida" + (okDn ? " del CRH " + f(pH) : "") + (okUp and okDn ? " o" : "") + (okUp ? " del CRL " + f(pL) : "")
+
+    celda(0, "Rango " + nHTF, na(pH) ? "—" : f(pL) + " – " + f(pH), fg, ts)
+    celda(1, "Filtro", fTxt, fCol, ts)
+    celda(2, "Setup", (sTxt == "—" ? "" : dtx) + sTxt, sTxt == "—" ? dm : cs, ts)
+    celda(3, "Niveles", nTxt, nTxt == "—" ? dm : fg, ts)
+    celda(4, "PASO", paso, act and cur.st == 3 ? cs : fg, ts)

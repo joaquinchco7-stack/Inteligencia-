@@ -1,0 +1,34 @@
+# KOL · Kiss of Life (CRT) — indicador limpio
+
+Archivo: `kol_crt.pine`. Es un indicador independiente del `crt_multi_tf.pine` y se puede usar sin el otro.
+
+## Alineación (elegí una)
+| Opción | Rango (vela anterior) | Gráfico / MPS |
+|---|---|---|
+| Posición | Mensual | 4H |
+| Swing | Semanal | 1H |
+| Daily trading | Diario | 5m |
+| Scalping | 4H | 1m |
+
+El gráfico tiene que estar en la temporalidad baja de la opción que elegiste.
+
+## Qué marca
+1. **CRH / CRL** (y el **EQ** al 50%): el máximo y el mínimo de la vela anterior de la temporalidad mayor.
+2. **Barrida**: el precio pasa el CRH (setup bajista) o el CRL (setup alcista).
+   - **TS**: la barrida fue solo con mecha.
+   - **TBS**: un cuerpo cerró más allá del nivel barrido.
+3. **MPS (Market Profile Shift)**: con el patrón 1-2-3, el punto 3 barre al 1 y el precio **cierra** más allá del **2**, que es el swing donde arrancó la pierna de la barrida.
+4. **KISS**: el precio vuelve a tocar el nivel MPS.
+5. **KOD (Kiss of Death)**: después del MPS, el precio barre un swing menor sin pasar el extremo de la barrida principal y cierra de vuelta adentro. Se marcan hasta 2 por setup.
+6. **Objetivo**: el extremo opuesto del rango (línea discontinua).
+7. **Invalidación**: un cierre más allá del extremo de la barrida. La línea queda marcada como `MPS ✗`.
+
+Se arma un setup por cada vela de la temporalidad mayor. El panel muestra el rango, el filtro, el estado del setup, los niveles y la fila **PASO** con lo que hay que esperar.
+
+## Filtro de dirección
+- **Ninguno**: la dirección la da la barrida.
+- **Estructura de la vela mayor**: solo opera a favor del último cierre de la temporalidad mayor que haya quedado fuera del rango anterior.
+- **CRT confirmado (vela 3)**: solo opera si las dos velas anteriores formaron un CRT, es decir, si la vela actual es la vela 3.
+
+## Avisos
+En TradingView: Crear alerta → Condición: **KOL** → "Cualquier llamada a la función alert()". Avisa del MPS, el KISS y el KOD, con el objetivo y la invalidación.
