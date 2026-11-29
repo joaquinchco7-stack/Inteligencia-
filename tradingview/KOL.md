@@ -40,13 +40,21 @@ En TradingView: Crear alerta → Condición: **KOL** → "Cualquier llamada a la
 
 ---
 
-# CRT · Alineación HTF (D · W · M)
-Archivo: `crt_alineacion_htf.pine`. Muestra si los CRT diario, semanal y mensual apuntan al mismo lado.
+# CRT · Alineación HTF + Cascada (M · W · D · H4)
+Archivo: `crt_alineacion_htf.pine`.
 
-- **CRT confirmado**: las dos velas anteriores formaron un CRT. Sigue activo hasta que el precio toca el objetivo, se invalida o cierra la vela 3.
-- **En formación**: la vela actual barrió el CRH o el CRL de la vela anterior y el precio volvió adentro del rango.
-- **Zona**: indica si el precio está en prima o en descuento respecto del 50% del rango anterior.
-- **Alineación**: puede ser total (todas las temporalidades activas para el mismo lado), parcial, en conflicto o sin dirección. Avisa cuando la alineación es total.
-- **Velas proyectadas** a la derecha del gráfico, como en las diapositivas, y líneas de CRH/CRL de cada temporalidad.
+- **Estado de cada temporalidad** (M, W, D y H4):
+  - **CRT confirmado**: activo durante la vela 3, hasta que el precio toca el objetivo o se invalida.
+  - **En formación**: la vela actual barrió un extremo de la anterior y el precio volvió adentro.
+  - **Zona**: indica si el precio está en prima o en descuento.
+- **Cascada**: cuando una temporalidad mayor confirma un CRT, el indicador espera a que la temporalidad de abajo confirme un CRT en la misma dirección **después** del de la mayor.
+  - Mensual → Semanal
+  - Mensual → Diario
+  - Semanal → Diario
+  - Diario → H4
 
-Para que se vean las tres temporalidades, el gráfico tiene que estar en H4 o en una menor.
+  Cuando eso pasa, aparece una etiqueta en el gráfico (por ejemplo "D→H4 ▲") y llega un aviso.
+- **Alineación M·W·D**: puede ser total, parcial, en conflicto o sin dirección.
+- **Velas proyectadas** a la derecha del gráfico para M, W, D y H4, con su CRH y su CRL.
+
+Para que se vea H4, el gráfico tiene que estar en H1 o en una temporalidad menor.
