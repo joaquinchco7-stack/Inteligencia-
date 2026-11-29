@@ -28,6 +28,14 @@ string filtro = input.string("Ninguno", "Filtro de dirección", options = ["Ning
 int    fuerza = input.int(2, "Fuerza del swing", minval = 1, maxval = 5, group = G1, tooltip = "Velas a cada lado para que un máximo/mínimo cuente como swing (MPS y KOD). Más alto = swings más grandes, menos señales.", display = display.none)
 bool   verKOD = input.bool(true, "Marcar KOD", group = G1, display = display.none)
 
+string G4 = "Filtros de confluencia"
+string fSup  = input.string("Apagado", "Sesgo de la TF superior", options = ["Apagado", "Estructura", "CRT confirmado (vela 3)"], group = G4, tooltip = "TF superior: Daily trading → Semanal · Swing → Mensual · Scalping → Diario · Posición: no aplica.\nEstructura: a favor del último cierre de la TF superior fuera del rango anterior.\nCRT confirmado: solo si las dos velas anteriores de la TF superior formaron un CRT.", display = display.none)
+bool   fPD   = input.bool(false, "Descuento / prima (EQ de la TF superior)", group = G4, tooltip = "Compras solo si el CRL barrido está por debajo del 50% de la vela anterior de la TF superior. Ventas solo si el CRH barrido está por encima.", display = display.none)
+bool   fKZ   = input.bool(false, "Solo barridas en killzones", group = G4, tooltip = "La barrida tiene que pasar dentro de una de estas ventanas (hora de Nueva York). Podés cambiarlas, por ejemplo a 0100-0200, 0500-0600 y 0900-1000 para las velas H4 de 1/5/9.", display = display.none)
+string kz1   = input.session("0200-0500", "Killzone 1 · Londres (hora NY)", group = G4, display = display.none)
+string kz2   = input.session("0700-1100", "Killzone 2 · Nueva York (hora NY)", group = G4, display = display.none)
+bool   verKZ = input.bool(true, "Sombrear killzones", group = G4, display = display.none)
+
 string G2 = "Vista"
 int    nHist = input.int(3, "Rangos y setups visibles", minval = 1, maxval = 10, group = G2, display = display.none)
 bool   verEQ = input.bool(true, "Nivel 50% del rango (EQ)", group = G2, display = display.none)
@@ -63,6 +71,30 @@ int crt3 = na(qH) ? 0 : pL < qL and pH <= qH and pC > qL and pC < qH ? 1 : pH > 
 int dirF = filtro == "Ninguno" ? 2 : filtro == "Estructura de la vela mayor" ? est : crt3
 bool okUp = dirF == 2 or dirF == 1
 bool okDn = dirF == 2 or dirF == -1
+
+// ───────────────────────── TF superior (sesgo y descuento/prima) ─────────────────────────
+string SUP    = HTF == "D" ? "W" : HTF == "W" ? "M" : HTF == "240" ? "D" : ""
+string nSUP   = HTF == "D" ? "W" : HTF == "W" ? "M" : HTF == "240" ? "1D" : "—"
+bool   hasSup = SUP != ""
+[uH, uL, uT, vH, vL, uC] = request.security(syminfo.tickerid, hasSup ? SUP : HTF, [high[1], low[1], time[1], high[2], low[2], close[1]], lookahead = barmerge.lookahead_on)
+var int supEst = 0
+if hasSup and not na(uT) and uT != uT[1] and not na(vH)
+    supEst := uC > vH ? 1 : uC < vL ? -1 : supEst
+int   supCrt = na(vH) ? 0 : uL < vL and uH <= vH and uC > vL and uC < vH ? 1 : uH > vH and uL >= vL and uC < vH and uC > vL ? -1 : 0
+int   supDir = not hasSup or fSup == "Apagado" ? 2 : fSup == "Estructura" ? supEst : supCrt
+float supEQ  = (uH + uL) / 2
+bool  pdUp   = not fPD or not hasSup or na(supEQ) or pL < supEQ
+bool  pdDn   = not fPD or not hasSup or na(supEQ) or pH > supEQ
+
+// ───────────────────────── Killzones ─────────────────────────
+bool enKZ = not na(time(timeframe.period, kz1, "America/New_York")) or not na(time(timeframe.period, kz2, "America/New_York"))
+bgcolor(fKZ and verKZ and enKZ and enTF ? color.new(chart.fg_color, 94) : na, title = "Killzones")
+
+// Dirección permitida (sin contar la hora) y con hora
+bool dirUp = okUp and (supDir == 2 or supDir == 1) and pdUp
+bool dirDn = okDn and (supDir == 2 or supDir == -1) and pdDn
+bool upOK  = dirUp and (not fKZ or enKZ)
+bool dnOK  = dirDn and (not fKZ or enKZ)
 
 // ───────────────────────── Rangos CRH / CRL ─────────────────────────
 type Rango
@@ -168,7 +200,7 @@ if enTF and barstate.isconfirmed and not na(pH)
     if not act
         if na(refT) or pT != refT
             int d = high > pH and low >= pL ? -1 : low < pL and high <= pH ? 1 : 0
-            if (d == 1 and okUp) or (d == -1 and okDn)
+            if (d == 1 and upOK) or (d == -1 and dnOK)
                 refT := pT
                 cur  := Setup.new(dir = d, swept = d == 1 ? pL : pH, ext = d == 1 ? low : high, extT = time, lvl = d == 1 ? sH : sL, lvlT = d == 1 ? sHT : sLT, tgt = d == 1 ? pH : pL, st = 1, body = d == 1 ? close < pL : close > pH, kods = 0, tKod = array.new<label>())
     else if cur.st == 1
@@ -251,7 +283,7 @@ pos() =>
         "Arriba izquierda" => position.top_left
         => position.top_right
 
-var table tb = table.new(pos(), 2, 5, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+var table tb = table.new(pos(), 2, 7, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
 
 celda(int r, string k, string v, color cv, string ts) =>
     table.cell(tb, 0, r, k, text_color = color.new(chart.fg_color, 40), text_size = ts, text_halign = text.align_left)
@@ -272,10 +304,19 @@ if posP != "Oculto" and barstate.islast
     string sTxt = na(cur) or not (act or hoy) ? "—" : cur.st == 1 ? "Barrió " + (cur.dir == 1 ? "CRL" : "CRH") + " ✓ · busca MPS" : cur.st == 2 ? "MPS ✓ · espera KISS" : cur.st == 3 ? "KISS ✓ · en curso" + (cur.kods > 0 ? " · KOD ✓" : "") : cur.st == 4 ? "Objetivo ✓" : cur.st == 5 ? "Invalidado ✗" : "Sin MPS"
     string nTxt = na(cur) or cur.st < 2 or not (act or hoy) ? "—" : "MPS " + f(cur.lvl) + " · Obj " + f(cur.tgt) + " · Inv " + f(cur.ext)
 
-    string paso = not enTF ? "Poné el gráfico en " + nLTF : dirF == 0 ? "Sin dirección en " + nHTF + " → hoy no se opera" : act and cur.st == 1 ? (na(cur.lvl) ? "Esperá el MPS" : "Esperá un cierre " + (cur.dir == 1 ? "por encima" : "por debajo") + " de " + f(cur.lvl) + " (MPS)") : act and cur.st == 2 ? "Esperá el KISS en " + f(cur.lvl) : act and cur.st == 3 ? "Zona lista (tus reglas) · stop más allá de " + f(cur.ext) : hoy ? "Setup de esta vela terminado → esperá la próxima vela " + nHTF : na(pH) ? "Cargando…" : "Esperá barrida" + (okDn ? " del CRH " + f(pH) : "") + (okUp and okDn ? " o" : "") + (okUp ? " del CRL " + f(pL) : "")
+    string paso = not enTF ? "Poné el gráfico en " + nLTF : dirF == 0 ? "Sin dirección en " + nHTF + " → hoy no se opera" : supDir == 0 ? "Sin dirección en " + nSUP + " → hoy no se opera" : not dirUp and not dirDn and not act and not hoy ? "Filtros en contra → hoy no se opera" : act and cur.st == 1 ? (na(cur.lvl) ? "Esperá el MPS" : "Esperá un cierre " + (cur.dir == 1 ? "por encima" : "por debajo") + " de " + f(cur.lvl) + " (MPS)") : act and cur.st == 2 ? "Esperá el KISS en " + f(cur.lvl) : act and cur.st == 3 ? "Zona lista (tus reglas) · stop más allá de " + f(cur.ext) : hoy ? "Setup de esta vela terminado → esperá la próxima vela " + nHTF : na(pH) ? "Cargando…" : "Esperá barrida" + (dirDn ? " del CRH " + f(pH) : "") + (dirUp and dirDn ? " o" : "") + (dirUp ? " del CRL " + f(pL) : "") + (fKZ ? (enKZ ? " (killzone ✓)" : " en killzone") : "")
 
     celda(0, "Rango " + nHTF, na(pH) ? "—" : f(pL) + " – " + f(pH), fg, ts)
     celda(1, "Filtro", fTxt, fCol, ts)
     celda(2, "Setup", (sTxt == "—" ? "" : dtx) + sTxt, sTxt == "—" ? dm : cs, ts)
     celda(3, "Niveles", nTxt, nTxt == "—" ? dm : fg, ts)
-    celda(4, "PASO", paso, act and cur.st == 3 ? cs : fg, ts)
+    int r = 4
+    if fSup != "Apagado" or fPD
+        string uTxt = not hasSup ? "No aplica" : (fSup == "Apagado" ? "" : supDir == 1 ? "▲ " : supDir == -1 ? "▼ " : "Sin dirección · ") + (fPD and not na(supEQ) ? "EQ " + f(supEQ) + (close < supEQ ? " (descuento)" : " (prima)") : "")
+        color  uCol = supDir == 1 ? cUp : supDir == -1 ? cDn : supDir == 0 ? dm : fg
+        celda(r, "TF sup. " + nSUP, uTxt, uCol, ts)
+        r += 1
+    if fKZ
+        celda(r, "Killzone", enKZ ? "Dentro ✓" : "Fuera", enKZ ? fg : dm, ts)
+        r += 1
+    celda(r, "PASO", paso, act and cur.st == 3 ? cs : fg, ts)
