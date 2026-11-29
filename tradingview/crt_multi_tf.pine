@@ -130,7 +130,7 @@ bool HABILES = modoDias == "Días hábiles (Lun-Vie)" or (modoDias == "Auto" and
 velasND(int n, int off, bool habiles) =>
     int d   = int(math.floor(time_tradingday / 86400000))
     int dow = (d + 3) % 7                                   // 0 = lunes
-    int idx = habiles ? int(math.floor((d + 3) / 7)) * 5 + math.min(dow, 4) : d
+    int idx = habiles ? (dow == 6 ? (int(math.floor((d + 3) / 7)) + 1) * 5 : int(math.floor((d + 3) / 7)) * 5 + math.min(dow, 4)) : d
     int g   = int(math.floor((idx + off) / n))
     var float cH = na
     var float cL = na

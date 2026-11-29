@@ -17,6 +17,8 @@
 //
 //  4D: se arma agrupando velas diarias (gratis). "Anclaje 4D" define qué día
 //  empieza cada vela, para que coincida con tu broker / plataforma.
+//  Apto para BTC (cripto, días corridos) y XAUUSD (oro, días hábiles): cada uno
+//  tiene su propio anclaje y el conteo se elige solo según el activo.
 // ═══════════════════════════════════════════════════════════════════════
 indicator("CRT · Alineación HTF + Cascada", "CRT HTF", overlay = true, max_lines_count = 300, max_labels_count = 200, max_boxes_count = 120)
 
@@ -30,7 +32,8 @@ bool sH4 = input.bool(true, "H4",      inline = "t2", group = G1, display = disp
 string vig = input.string("Hasta objetivo o invalidación", "Vigencia del CRT", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Hasta objetivo o invalidación: el CRT sigue activo aunque pase la vela 3, mientras no toque el objetivo ni cierre más allá de la mecha de la vela 2 (o se forme otro CRT).", display = display.none)
 
 string G4 = "4D (armado con velas diarias)"
-int    anc4    = input.int(2, "Anclaje 4D (días)", minval = 0, maxval = 3, group = G4, tooltip = "Corre el día en que empieza cada vela de 4D. Con 2, las velas empiezan el 17, 21, 25 y 29 de noviembre de 2026 (como en tu broker). Probá 0–3 hasta que coincida con tu plataforma.", display = display.none)
+int    ancCr   = input.int(2, "Anclaje 4D · Cripto (BTC)", minval = 0, maxval = 3, group = G4, tooltip = "Corre el día en que empieza cada vela de 4D en cripto (días corridos). Con 2, las velas empiezan el 17, 21, 25 y 29 de noviembre de 2026, como en tu broker.", display = display.none)
+int    ancFx   = input.int(0, "Anclaje 4D · Oro / Forex (XAUUSD)", minval = 0, maxval = 3, group = G4, tooltip = "Corre el día en que empieza cada vela de 4D en oro/forex (cuenta solo días hábiles, el fin de semana no suma). Probá 0–3 hasta que coincida con tu plataforma.", display = display.none)
 string conteo  = input.string("Auto", "Conteo de días", options = ["Auto", "Días corridos (24/7)", "Días hábiles (Lun-Vie)"], group = G4, tooltip = "Auto: días corridos en cripto, hábiles en el resto.", display = display.none)
 
 string G5 = "Cascada"
@@ -61,13 +64,15 @@ f(float x) =>
 
 bool SOLO3   = vig == "Solo durante la vela 3"
 bool HABILES = conteo == "Días hábiles (Lun-Vie)" or (conteo == "Auto" and syminfo.type != "crypto")
+int  anc4    = HABILES ? ancFx : ancCr
 
 // ───────────────────────── Velas de N días (contexto diario) ─────────────────────────
 // Devuelve solo datos ya conocidos: [vela1 O,H,L,C · vela2 O,H,L,C,T · apertura y tiempo de la actual]
 velasN(int n, int off, bool habiles) =>
     int d   = int(math.floor(time_tradingday / 86400000))
     int dow = (d + 3) % 7
-    int idx = habiles ? int(math.floor((d + 3) / 7)) * 5 + math.min(dow, 4) : d
+    // Días hábiles: sábado cuenta como viernes y la sesión del domingo (oro/forex) como el lunes siguiente
+    int idx = habiles ? (dow == 6 ? (int(math.floor((d + 3) / 7)) + 1) * 5 : int(math.floor((d + 3) / 7)) * 5 + math.min(dow, 4)) : d
     int g   = int(math.floor((idx + off) / n))
     var float cO = na
     var float cH = na

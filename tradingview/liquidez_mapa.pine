@@ -27,7 +27,8 @@ int    maxPool = input.int(15, "Máximo por lado", minval = 1, maxval = 50, grou
 bool   verHTF  = input.bool(true, "PDH / PDL / PWH / PWL", group = G1, display = display.none)
 
 string G2 = "Liquidaciones estimadas (cripto)"
-bool   verLiq = input.bool(true, "Mostrar niveles de liquidación", group = G2, display = display.none)
+string liqModo = input.string("Auto (solo cripto)", "Niveles de liquidación", options = ["Auto (solo cripto)", "Siempre", "Nunca"], group = G2, tooltip = "Las liquidaciones por apalancamiento (25x/50x/100x) tienen sentido en futuros de cripto. En oro (XAUUSD) quedan apagadas en Auto; las piscinas BSL/SSL y PDH/PDL sí aplican.", display = display.none)
+bool   verLiq  = liqModo == "Siempre" or (liqModo == "Auto (solo cripto)" and syminfo.type == "crypto")
 bool   l25    = input.bool(true, "25x",  inline = "lv", group = G2, display = display.none)
 bool   l50    = input.bool(true, "50x",  inline = "lv", group = G2, display = display.none)
 bool   l100   = input.bool(true, "100x", inline = "lv", group = G2, display = display.none)
