@@ -250,7 +250,7 @@ grupo(int x0, string nm, bool ok, int d, int tipo, float o1, float h1, float l1,
 lineas(string nm, bool ok, int d, float h2, float l2, int bIni, float obj, int w) =>
     if ok and not na(h2) and not na(bIni)
         color cg = color.new(chart.fg_color, 45)
-        int   x1 = math.min(bIni, bar_index)
+        int   x1 = math.max(math.min(bIni, bar_index), bar_index - 4999)
         gl.push(line.new(x1, h2, bar_index + 1, h2, extend = extend.right, color = cg, width = w))
         gl.push(line.new(x1, l2, bar_index + 1, l2, extend = extend.right, color = cg, width = w))
         gt.push(label.new(x1, h2, "CRH " + nm, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
