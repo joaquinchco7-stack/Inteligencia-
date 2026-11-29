@@ -37,3 +37,16 @@ En TradingView: Crear alerta → Condición: **KOL** → "Cualquier llamada a la
 - **Sesgo de la TF superior**: solo opera a favor de la temporalidad superior. Para Daily trading es la semanal, para Swing la mensual y para Scalping la diaria. Se puede definir por **Estructura** o por **CRT confirmado**.
 - **Descuento / prima**: las compras solo valen si el CRL barrido está por debajo del 50% (EQ) de la vela anterior de la temporalidad superior. Las ventas, solo si el CRH barrido está por encima.
 - **Killzones**: la barrida tiene que pasar dentro de las ventanas horarias. Por defecto son Londres 02:00–05:00 y Nueva York 07:00–11:00, hora de NY, y se pueden editar.
+
+---
+
+# CRT · Alineación HTF (D · W · M)
+Archivo: `crt_alineacion_htf.pine`. Muestra si los CRT diario, semanal y mensual apuntan al mismo lado.
+
+- **CRT confirmado**: las dos velas anteriores formaron un CRT. Sigue activo hasta que el precio toca el objetivo, se invalida o cierra la vela 3.
+- **En formación**: la vela actual barrió el CRH o el CRL de la vela anterior y el precio volvió adentro del rango.
+- **Zona**: indica si el precio está en prima o en descuento respecto del 50% del rango anterior.
+- **Alineación**: puede ser total (todas las temporalidades activas para el mismo lado), parcial, en conflicto o sin dirección. Avisa cuando la alineación es total.
+- **Velas proyectadas** a la derecha del gráfico, como en las diapositivas, y líneas de CRH/CRL de cada temporalidad.
+
+Para que se vean las tres temporalidades, el gráfico tiene que estar en H4 o en una menor.

@@ -1,0 +1,199 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════
+//  CRT · Alineación HTF (Diario · Semanal · Mensual)
+//  Solo indicador. Muestra si los CRT de D, W y M apuntan al mismo lado.
+//
+//  Para cada temporalidad:
+//   · CRT confirmado: la vela anterior (2) barrió UN extremo de la vela 1 y
+//     cerró dentro → dirección hacia el extremo opuesto (vela 3 = la actual).
+//     Se mantiene activo hasta tocar el objetivo, invalidarse o cerrar la vela 3.
+//   · En formación: la vela actual barrió el CRH o CRL de la vela anterior y
+//     el precio volvió adentro del rango (todavía sin cerrar).
+//   · Zona: prima (arriba del 50%) o descuento (abajo del 50%) del rango anterior.
+//  Alineación: cuántas temporalidades activas apuntan al mismo lado.
+//
+//  Dibuja las velas de cada TF proyectadas a la derecha (como las diapositivas
+//  de CRT/KOL) con su CRH/CRL. Funciona con TradingView gratis.
+// ═══════════════════════════════════════════════════════════════════════
+indicator("CRT · Alineación HTF (D · W · M)", "CRT HTF", overlay = true, max_lines_count = 200, max_labels_count = 100, max_boxes_count = 100)
+
+// ───────────────────────── Ajustes ─────────────────────────
+string G1 = "Temporalidades"
+bool sM = input.bool(true, "Mensual", inline = "t", group = G1, display = display.none)
+bool sW = input.bool(true, "Semanal", inline = "t", group = G1, display = display.none)
+bool sD = input.bool(true, "Diario",  inline = "t", group = G1, display = display.none)
+
+string G2 = "Vista"
+bool  verVelas = input.bool(true, "Velas proyectadas a la derecha", group = G2, display = display.none)
+int   despl    = input.int(6, "Distancia de las velas (barras)", minval = 2, maxval = 60, group = G2, display = display.none)
+int   anchoV   = input.int(2, "Ancho de cada vela (barras)", minval = 1, maxval = 6, group = G2, display = display.none)
+bool  verLin   = input.bool(true, "Líneas CRH / CRL en el gráfico", group = G2, display = display.none)
+bool  verObj   = input.bool(true, "Objetivo de cada TF con dirección", group = G2, display = display.none)
+color cUp      = input.color(#26A69A, "Alcista", inline = "c", group = G2, display = display.none)
+color cDn      = input.color(#EF5350, "Bajista", inline = "c", group = G2, display = display.none)
+string posP    = input.string("Arriba derecha", "Panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda", "Oculto"], group = G2, display = display.none)
+string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
+
+bool aAlin = input.bool(true, "Avisar cuando todas las TF activas se alinean", group = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')", display = display.none)
+
+f(float x) =>
+    str.tostring(x, format.mintick)
+
+// ───────────────────────── Motor por temporalidad ─────────────────────────
+// Devuelve: [ok, dir, tipo, objetivo, h2, l2, tCur, o1, h1, l1, c1, o2, c2, o0, cH, cL]
+//  tipo: 1 = CRT confirmado activo · 2 = en formación · 0 = sin dirección
+analizar(string tf, bool on) =>
+    [o1, h1, l1, c1, o2, h2, l2, c2, t2, o0] = request.security(syminfo.tickerid, tf, [open[2], high[2], low[2], close[2], open[1], high[1], low[1], close[1], time[1], open], lookahead = barmerge.lookahead_on)
+    bool ok   = on and timeframe.in_seconds() < timeframe.in_seconds(tf)
+    int  tCur = time(tf)
+
+    // Máximo / mínimo de la vela actual (seguido con las velas del gráfico)
+    var float cH = na
+    var float cL = na
+    if tCur != tCur[1]
+        cH := high
+        cL := low
+    else
+        cH := math.max(nz(cH, high), high)
+        cL := math.min(nz(cL, low), low)
+
+    // CRT confirmado: vela 1 = [2], vela 2 = [1]
+    int crt = na(h1) or na(h2) ? 0 : l2 < l1 and h2 <= h1 and c2 > l1 and c2 < h1 ? 1 : h2 > h1 and l2 >= l1 and c2 < h1 and c2 > l1 ? -1 : 0
+    var int   kDir = 0
+    var float kTgt = na
+    var float kInv = na
+    var int   kSt  = 0     // 1 activo · 2 objetivo ✓ · 3 invalidado · 4 venció
+    if not na(t2) and t2 != t2[1]
+        if crt != 0
+            kDir := crt
+            kTgt := crt == 1 ? h1 : l1
+            kInv := crt == 1 ? l2 : h2
+            kSt  := 1
+        else if kSt == 1
+            kSt := 4
+    if kSt == 1
+        if kDir == 1 ? high >= kTgt : low <= kTgt
+            kSt := 2
+        else if kDir == 1 ? close < kInv : close > kInv
+            kSt := 3
+
+    // En formación: la vela actual barrió un extremo de la anterior y volvió adentro
+    bool sH  = not na(h2) and cH > h2
+    bool sL  = not na(l2) and cL < l2
+    int  vivo = sH and not sL and close < h2 ? -1 : sL and not sH and close > l2 ? 1 : 0
+
+    int   dir  = not ok ? 0 : kSt == 1 ? kDir : vivo
+    int   tipo = not ok ? 0 : kSt == 1 ? 1 : vivo != 0 ? 2 : 0
+    float obj  = tipo == 1 ? kTgt : tipo == 2 ? (vivo == 1 ? h2 : l2) : na
+    [ok, dir, tipo, obj, h2, l2, tCur, o1, h1, l1, c1, o2, c2, o0, cH, cL]
+
+[okM, dM, tM, gM, hM, lM, tcM, o1M, h1M, l1M, c1M, o2M, c2M, o0M, cHM, cLM] = analizar("M", sM)
+[okW, dW, tW, gW, hW, lW, tcW, o1W, h1W, l1W, c1W, o2W, c2W, o0W, cHW, cLW] = analizar("W", sW)
+[okD, dD, tD, gD, hD, lD, tcD, o1D, h1D, l1D, c1D, o2D, c2D, o0D, cHD, cLD] = analizar("D", sD)
+
+// ───────────────────────── Alineación ─────────────────────────
+int nAct = (okM ? 1 : 0) + (okW ? 1 : 0) + (okD ? 1 : 0)
+int nUp  = (dM == 1 ? 1 : 0) + (dW == 1 ? 1 : 0) + (dD == 1 ? 1 : 0)
+int nDn  = (dM == -1 ? 1 : 0) + (dW == -1 ? 1 : 0) + (dD == -1 ? 1 : 0)
+int aDir = nUp > 0 and nDn == 0 ? 1 : nDn > 0 and nUp == 0 ? -1 : 0
+int aCnt = math.max(nUp, nDn)
+bool total = nAct > 0 and aDir != 0 and aCnt == nAct
+
+if aAlin and total and not total[1] and barstate.isconfirmed
+    alert("CRT HTF · " + syminfo.ticker + " · Alineación total " + (aDir == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " (" + str.tostring(aCnt) + "/" + str.tostring(nAct) + ")", alert.freq_once_per_bar_close)
+
+// ───────────────────────── Dibujo (solo en la última vela) ─────────────────────────
+var array<box>   gb = array.new<box>()
+var array<line>  gl = array.new<line>()
+var array<label> gt = array.new<label>()
+
+colDir(int d) =>
+    d == 1 ? cUp : d == -1 ? cDn : color.new(chart.fg_color, 50)
+
+vela(int x, float o, float h, float l, float c, bool marcar) =>
+    if not na(o) and not na(c)
+        color col = c >= o ? cUp : cDn
+        int xm = x + int(math.floor(anchoV / 2.0))
+        gl.push(line.new(xm, h, xm, l, color = col, width = 1))
+        gb.push(box.new(x, math.max(o, c), x + anchoV, math.min(o, c), border_color = marcar ? chart.fg_color : col, border_width = marcar ? 2 : 1, bgcolor = color.new(col, c >= o ? 75 : 25)))
+
+grupo(int x0, string nm, bool ok, int d, int tipo, float o1, float h1, float l1, float c1, float o2, float h2, float l2, float c2, float o0, float cH, float cL) =>
+    if ok
+        int paso = anchoV + 2
+        vela(x0, o1, h1, l1, c1, false)
+        vela(x0 + paso, o2, h2, l2, c2, tipo == 1)
+        vela(x0 + 2 * paso, o0, cH, cL, close, tipo == 2)
+        int xf = x0 + 3 * paso
+        color cg = color.new(chart.fg_color, 40)
+        gl.push(line.new(x0 + paso, h2, xf, h2, color = cg, style = line.style_dotted))
+        gl.push(line.new(x0 + paso, l2, xf, l2, color = cg, style = line.style_dotted))
+        float top = math.max(nz(h1, h2), nz(h2, h1), nz(cH, h2))
+        string tx = nm + (d == 1 ? " ▲" : d == -1 ? " ▼" : " •") + (tipo == 1 ? " CRT" : tipo == 2 ? " en formación" : "")
+        gt.push(label.new(x0 + paso, top, tx, style = label.style_label_down, color = color.new(color.white, 100), textcolor = colDir(d), size = size.small))
+
+lineas(string nm, bool ok, int d, float h2, float l2, int tCur, float obj, int w) =>
+    if ok and not na(h2) and not na(tCur)
+        color cg = color.new(chart.fg_color, 45)
+        gl.push(line.new(tCur, h2, time, h2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
+        gl.push(line.new(tCur, l2, time, l2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
+        gt.push(label.new(tCur, h2, "CRH " + nm, xloc = xloc.bar_time, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
+        gt.push(label.new(tCur, l2, "CRL " + nm, xloc = xloc.bar_time, style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
+        if verObj and d != 0 and not na(obj)
+            gl.push(line.new(time, obj, time + 1, obj, xloc = xloc.bar_time, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
+
+if barstate.islast
+    while gb.size() > 0
+        box.delete(gb.pop())
+    while gl.size() > 0
+        line.delete(gl.pop())
+    while gt.size() > 0
+        label.delete(gt.pop())
+
+    if verVelas
+        int ancho = 3 * (anchoV + 2) + 4
+        int x = bar_index + despl
+        grupo(x, "M", okM, dM, tM, o1M, h1M, l1M, c1M, o2M, hM, lM, c2M, o0M, cHM, cLM)
+        x += okM ? ancho : 0
+        grupo(x, "W", okW, dW, tW, o1W, h1W, l1W, c1W, o2W, hW, lW, c2W, o0W, cHW, cLW)
+        x += okW ? ancho : 0
+        grupo(x, "D", okD, dD, tD, o1D, h1D, l1D, c1D, o2D, hD, lD, c2D, o0D, cHD, cLD)
+
+    if verLin
+        lineas("M", okM, dM, hM, lM, tcM, gM, 3)
+        lineas("W", okW, dW, hW, lW, tcW, gW, 2)
+        lineas("D", okD, dD, hD, lD, tcD, gD, 1)
+
+// ───────────────────────── Panel ─────────────────────────
+pos() =>
+    switch posP
+        "Abajo derecha"    => position.bottom_right
+        "Abajo izquierda"  => position.bottom_left
+        "Arriba izquierda" => position.top_left
+        => position.top_right
+
+var bool merged = false
+var table tb = table.new(pos(), 4, 5, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+
+fila(int r, string nm, bool ok, int d, int tipo, float obj, float h2, float l2, string ts) =>
+    color fg = chart.fg_color
+    color dm = color.new(fg, 55)
+    float eq = (h2 + l2) / 2
+    string est = not ok ? "TF ≤ gráfico" : tipo == 1 ? "CRT confirmado" : tipo == 2 ? "En formación" : "Sin dirección"
+    table.cell(tb, 0, r, nm, text_color = fg, text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 1, r, (d == 1 ? "▲ " : d == -1 ? "▼ " : "") + est, text_color = d != 0 ? colDir(d) : dm, text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 2, r, na(obj) ? "—" : "Obj " + f(obj), text_color = d != 0 ? fg : dm, text_size = ts)
+    table.cell(tb, 3, r, not ok or na(eq) ? "—" : close > eq ? "Prima" : "Descuento", text_color = dm, text_size = ts)
+
+if posP != "Oculto" and barstate.islast
+    string ts = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
+    fila(0, "Mensual", okM, dM, tM, gM, hM, lM, ts)
+    fila(1, "Semanal", okW, dW, tW, gW, hW, lW, ts)
+    fila(2, "Diario",  okD, dD, tD, gD, hD, lD, ts)
+    string aTxt = nAct == 0 ? "Bajá el gráfico a H4 o menos" : aDir == 0 and nUp > 0 and nDn > 0 ? "Conflicto (" + str.tostring(nUp) + "▲ / " + str.tostring(nDn) + "▼) → esperar" : aDir == 0 ? "Sin dirección → esperar" : total ? (aDir == 1 ? "▲ ALINEACIÓN TOTAL " : "▼ ALINEACIÓN TOTAL ") + str.tostring(aCnt) + "/" + str.tostring(nAct) : (aDir == 1 ? "▲ Parcial " : "▼ Parcial ") + str.tostring(aCnt) + "/" + str.tostring(nAct)
+    color aCol = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(chart.fg_color, 40)
+    if not merged
+        table.merge_cells(tb, 0, 3, 3, 3)
+            merged := true
+    table.cell(tb, 0, 3, "ALINEACIÓN: " + aTxt, text_color = aCol, text_size = ts, text_halign = text.align_left, bgcolor = color.new(chart.fg_color, 92))
+    table.merge_cells(tb, 0, 4, 3, 4)
+    table.cell(tb, 0, 4, "Operá a favor: buscá el KOL en la dirección alineada", text_color = color.new(chart.fg_color, 50), text_size = ts, text_halign = text.align_left)
