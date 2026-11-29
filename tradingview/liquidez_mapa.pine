@@ -145,7 +145,7 @@ method actualizar(Nivel n, float p, string txt) =>
     n.ok  := false
     n.txt := txt
     color c = color.new(heat(0.85), 15)
-    n.ln := line.new(time, p, time + 1, p, xloc = xloc.bar_time, extend = extend.right, color = c, width = 1)
+    n.ln := line.new(time, p, time + timeframe.in_seconds() * 1000, p, xloc = xloc.bar_time, extend = extend.right, color = c, width = 1)
     n.lb := label.new(time, p, txt, xloc = xloc.bar_time, style = label.style_label_lower_left, color = cT, textcolor = c, size = size.tiny)
 
 method revisar(Nivel n, int side) =>

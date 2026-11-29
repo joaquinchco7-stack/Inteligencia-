@@ -173,12 +173,13 @@ grupo(int x0, string nm, bool ok, int d, int tipo, float o1, float h1, float l1,
 lineas(string nm, bool ok, int d, float h2, float l2, int tCur, float obj, int w) =>
     if ok and not na(h2) and not na(tCur)
         color cg = color.new(chart.fg_color, 45)
-        gl.push(line.new(tCur, h2, time, h2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
-        gl.push(line.new(tCur, l2, time, l2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
+        int x2 = tCur + timeframe.in_seconds() * 1000
+        gl.push(line.new(tCur, h2, x2, h2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
+        gl.push(line.new(tCur, l2, x2, l2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
         gt.push(label.new(tCur, h2, "CRH " + nm, xloc = xloc.bar_time, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
         gt.push(label.new(tCur, l2, "CRL " + nm, xloc = xloc.bar_time, style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
         if verObj and d != 0 and not na(obj)
-            gl.push(line.new(time, obj, time + 1, obj, xloc = xloc.bar_time, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
+            gl.push(line.new(time, obj, time + timeframe.in_seconds() * 1000, obj, xloc = xloc.bar_time, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
 
 if barstate.islast
     while gb.size() > 0
