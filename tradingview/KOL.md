@@ -32,3 +32,8 @@ Se arma un setup por cada vela de la temporalidad mayor. El panel muestra el ran
 
 ## Avisos
 En TradingView: Crear alerta → Condición: **KOL** → "Cualquier llamada a la función alert()". Avisa del MPS, el KISS y el KOD, con el objetivo y la invalidación.
+
+## Filtros de confluencia (opcionales)
+- **Sesgo de la TF superior**: solo opera a favor de la temporalidad superior. Para Daily trading es la semanal, para Swing la mensual y para Scalping la diaria. Se puede definir por **Estructura** o por **CRT confirmado**.
+- **Descuento / prima**: las compras solo valen si el CRL barrido está por debajo del 50% (EQ) de la vela anterior de la temporalidad superior. Las ventas, solo si el CRH barrido está por encima.
+- **Killzones**: la barrida tiene que pasar dentro de las ventanas horarias. Por defecto son Londres 02:00–05:00 y Nueva York 07:00–11:00, hora de NY, y se pueden editar.
