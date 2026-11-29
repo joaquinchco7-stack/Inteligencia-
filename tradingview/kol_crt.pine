@@ -312,7 +312,7 @@ if posP != "Oculto" and barstate.islast
     celda(3, "Niveles", nTxt, nTxt == "—" ? dm : fg, ts)
     int r = 4
     if fSup != "Apagado" or fPD
-        string uTxt = not hasSup ? "No aplica" : (fSup == "Apagado" ? "" : supDir == 1 ? "▲ " : supDir == -1 ? "▼ " : "Sin dirección · ") + (fPD and not na(supEQ) ? "EQ " + f(supEQ) + (close < supEQ ? " (descuento)" : " (prima)") : "")
+        string uTxt = not hasSup ? "No aplica" : (fSup == "Apagado" ? "" : supDir == 1 ? "▲ Alcista · " : supDir == -1 ? "▼ Bajista · " : "Sin dirección · ") + (fPD and not na(supEQ) ? "EQ " + f(supEQ) + (close < supEQ ? " (descuento)" : " (prima)") : "")
         color  uCol = supDir == 1 ? cUp : supDir == -1 ? cDn : supDir == 0 ? dm : fg
         celda(r, "TF sup. " + nSUP, uTxt, uCol, ts)
         r += 1
