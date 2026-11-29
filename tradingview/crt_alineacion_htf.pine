@@ -126,7 +126,7 @@ marcar(bool nuevo, string txt, int d) =>
             if marcas.size() > 60
                 label.delete(marcas.shift())
         if aCasc and barstate.isconfirmed
-            alert("CRT cascada · " + syminfo.ticker + " · " + txt + (d == 1 ? " ALCISTA ▲" : " BAJISTA ▼") + " → buscá el KOL a favor", alert.freq_once_per_bar_close)
+            alert("CRT cascada · " + syminfo.ticker + " · " + txt + (d == 1 ? " ALCISTA ▲" : " BAJISTA ▼"), alert.freq_once_per_bar_close)
 
 marcar(xMW and not xMW[1], "M→W", dM)
 marcar(xMD and not xMD[1], "M→D", dM)
@@ -227,7 +227,7 @@ fila(int r, string nm, bool ok, int d, int tipo, float obj, float h2, float l2, 
 
 // Texto de un par de la cascada
 cascTxt(bool on, string nA, int dA, int tA, string nB, bool alineado) =>
-    not on ? "Apagado" : tA != 1 ? "Sin CRT " + nA : alineado ? "✓ Alineado " + (dA == 1 ? "▲" : "▼") + " → buscá KOL a favor" : "CRT " + nA + (dA == 1 ? " ▲" : " ▼") + " · esperando CRT " + nB + (dA == 1 ? " ▲" : " ▼")
+    not on ? "Apagado" : tA != 1 ? "Sin CRT " + nA : alineado ? "✓ Alineado " + (dA == 1 ? "▲" : "▼") + " (" + nA + " + " + nB + ")" : "CRT " + nA + (dA == 1 ? " ▲" : " ▼") + " · esperando CRT " + nB + (dA == 1 ? " ▲" : " ▼")
 
 filaC(int r, string nm, string txt, int d, bool alineado, string ts) =>
     color fg = chart.fg_color
