@@ -146,8 +146,8 @@ method actualizar(Nivel n, float p, string txt) =>
     n.ok  := false
     n.txt := txt
     color c = color.new(heat(0.85), 15)
-    n.ln := line.new(time, p, time + timeframe.in_seconds() * 1000, p, xloc = xloc.bar_time, extend = extend.right, color = c, width = 1)
-    n.lb := label.new(time, p, txt, xloc = xloc.bar_time, style = label.style_label_lower_left, color = cT, textcolor = c, size = size.tiny)
+    n.ln := line.new(bar_index, p, bar_index + 1, p, extend = extend.right, color = c, width = 1)
+    n.lb := label.new(bar_index, p, txt, style = label.style_label_lower_left, color = cT, textcolor = c, size = size.tiny)
 
 method revisar(Nivel n, int side) =>
     if not na(n.p) and not n.ok and (side == 1 ? high > n.p : low < n.p)

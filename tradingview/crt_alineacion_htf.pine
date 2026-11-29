@@ -132,9 +132,11 @@ analizar(string tf, int nd, bool on) =>
 
     var float cH = na
     var float cL = na
+    var int   bIni = na    // índice de la primera vela del gráfico dentro de la vela actual
     if tCur != tCur[1]
         cH := high
         cL := low
+        bIni := bar_index
     else
         cH := math.max(nz(cH, high), high)
         cL := math.min(nz(cL, low), low)
@@ -167,7 +169,7 @@ analizar(string tf, int nd, bool on) =>
     int   dir  = not ok ? 0 : kSt == 1 ? kDir : vivo
     int   tipo = not ok ? 0 : kSt == 1 ? 1 : vivo != 0 ? 2 : 0
     float obj  = tipo == 1 ? kTgt : tipo == 2 ? (vivo == 1 ? h2 : l2) : na
-    [ok, dir, tipo, obj, h2, l2, tCur, o1, h1, l1, c1, o2, c2, o0, cH, cL, kT]
+    [ok, dir, tipo, obj, h2, l2, bIni, o1, h1, l1, c1, o2, c2, o0, cH, cL, kT]
 
 [okM, dM, tM, gM, hM, lM, tcM, o1M, h1M, l1M, c1M, o2M, c2M, o0M, cHM, cLM, kM] = analizar("M",   0, sM)
 [okW, dW, tW, gW, hW, lW, tcW, o1W, h1W, l1W, c1W, o2W, c2W, o0W, cHW, cLW, kW] = analizar("W",   0, sW)
@@ -241,17 +243,19 @@ grupo(int x0, string nm, bool ok, int d, int tipo, float o1, float h1, float l1,
         string tx = nm + (d == 1 ? " ▲" : d == -1 ? " ▼" : " •") + (tipo == 1 ? " CRT" : tipo == 2 ? " en form." : "")
         gt.push(label.new(x0 + paso, top, tx, style = label.style_label_down, color = color.new(color.white, 100), textcolor = colDir(d), size = size.small))
 
-lineas(string nm, bool ok, int d, float h2, float l2, int tCur, float obj, int w) =>
-    if ok and not na(h2) and not na(tCur)
+// Líneas dibujadas por índice de vela (no por hora): así nunca quedan verticales
+// en activos con cortes de sesión (oro, forex) o fines de semana.
+lineas(string nm, bool ok, int d, float h2, float l2, int bIni, float obj, int w) =>
+    if ok and not na(h2) and not na(bIni)
         color cg = color.new(chart.fg_color, 45)
-        int x2 = tCur + timeframe.in_seconds() * 1000
-        gl.push(line.new(tCur, h2, x2, h2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
-        gl.push(line.new(tCur, l2, x2, l2, xloc = xloc.bar_time, extend = extend.right, color = cg, width = w))
-        gt.push(label.new(tCur, h2, "CRH " + nm, xloc = xloc.bar_time, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
-        gt.push(label.new(tCur, l2, "CRL " + nm, xloc = xloc.bar_time, style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
+        int   x1 = math.min(bIni, bar_index)
+        gl.push(line.new(x1, h2, bar_index + 1, h2, extend = extend.right, color = cg, width = w))
+        gl.push(line.new(x1, l2, bar_index + 1, l2, extend = extend.right, color = cg, width = w))
+        gt.push(label.new(x1, h2, "CRH " + nm, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
+        gt.push(label.new(x1, l2, "CRL " + nm, style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
         if verObj and d != 0 and not na(obj)
-            gl.push(line.new(time, obj, time + timeframe.in_seconds() * 1000, obj, xloc = xloc.bar_time, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
-            gt.push(label.new(time, obj, "Obj " + nm, xloc = xloc.bar_time, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = colDir(d), size = size.tiny))
+            gl.push(line.new(bar_index, obj, bar_index + 1, obj, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
+            gt.push(label.new(bar_index, obj, "Obj " + nm, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = colDir(d), size = size.tiny))
 
 if barstate.islast
     while gb.size() > 0
