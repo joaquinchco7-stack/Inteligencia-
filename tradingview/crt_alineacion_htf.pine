@@ -137,11 +137,11 @@ analizar(string tf, int nd, bool on) =>
         cH := high
         cL := low
         bIni := bar_index
-    if na(bIni)
-        bIni := bar_index
     else
         cH := math.max(nz(cH, high), high)
         cL := math.min(nz(cL, low), low)
+    if na(bIni)
+        bIni := bar_index
 
     int crt = na(h1) or na(h2) ? 0 : l2 < l1 and h2 <= h1 and c2 > l1 and c2 < h1 ? 1 : h2 > h1 and l2 >= l1 and c2 < h1 and c2 > l1 ? -1 : 0
     var int   kDir = 0
