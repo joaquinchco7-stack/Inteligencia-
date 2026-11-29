@@ -1,36 +1,43 @@
 //@version=6
 // ═══════════════════════════════════════════════════════════════════════
-//  CRT · Alineación HTF + Cascada (M · W · D · H4)
+//  CRT · Alineación HTF + Cascada (M · W · 4D · D · H4)
 //  Solo indicador. No da entradas.
 //
 //  Para cada temporalidad:
 //   · CRT confirmado: la vela 2 barrió UN extremo de la vela 1 y cerró dentro
-//     → dirección hacia el extremo opuesto. Activo durante la vela 3 hasta
-//     tocar el objetivo o invalidarse.
+//     → dirección hacia el extremo opuesto. Activo hasta tocar el objetivo o
+//     invalidarse (o solo durante la vela 3, según "Vigencia del CRT").
 //   · En formación: la vela actual barrió el CRH/CRL de la anterior y volvió adentro.
 //
-//  CASCADA (lo que buscás):
-//   · CRT Mensual  → buscar CRT Semanal o Diario en la misma dirección.
-//   · CRT Semanal  → buscar CRT Diario en la misma dirección.
-//   · CRT Diario   → buscar CRT H4 en la misma dirección.
-//  La TF menor tiene que confirmar su CRT DESPUÉS del de la TF mayor y mientras
-//  el de la mayor sigue activo. Cuando pasa, lo marca en el gráfico y avisa.
+//  CASCADA:
+//   · Mensual → Semanal / Diario   · Semanal → Diario
+//   · 4D → H4                      · Diario → H4
+//  La TF menor tiene que confirmar su CRT DESPUÉS del de la mayor y en la misma
+//  dirección, mientras el de la mayor sigue activo. Lo marca y avisa.
 //
-//  Funciona con TradingView gratis.
+//  4D: se arma agrupando velas diarias (gratis). "Anclaje 4D" define qué día
+//  empieza cada vela, para que coincida con tu broker / plataforma.
 // ═══════════════════════════════════════════════════════════════════════
-indicator("CRT · Alineación HTF + Cascada", "CRT HTF", overlay = true, max_lines_count = 250, max_labels_count = 200, max_boxes_count = 100)
+indicator("CRT · Alineación HTF + Cascada", "CRT HTF", overlay = true, max_lines_count = 300, max_labels_count = 200, max_boxes_count = 120)
 
 // ───────────────────────── Ajustes ─────────────────────────
 string G1 = "Temporalidades"
-bool sM  = input.bool(true, "Mensual", inline = "t", group = G1, display = display.none)
-bool sW  = input.bool(true, "Semanal", inline = "t", group = G1, display = display.none)
-bool sD  = input.bool(true, "Diario",  inline = "t", group = G1, display = display.none)
-bool sH4 = input.bool(true, "H4",      inline = "t", group = G1, display = display.none)
+bool sM  = input.bool(true, "Mensual", inline = "t1", group = G1, display = display.none)
+bool sW  = input.bool(true, "Semanal", inline = "t1", group = G1, display = display.none)
+bool s4  = input.bool(true, "4D",      inline = "t1", group = G1, display = display.none)
+bool sD  = input.bool(true, "Diario",  inline = "t2", group = G1, display = display.none)
+bool sH4 = input.bool(true, "H4",      inline = "t2", group = G1, display = display.none)
+string vig = input.string("Hasta objetivo o invalidación", "Vigencia del CRT", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Hasta objetivo o invalidación: el CRT sigue activo aunque pase la vela 3, mientras no toque el objetivo ni cierre más allá de la mecha de la vela 2 (o se forme otro CRT).", display = display.none)
+
+string G4 = "4D (armado con velas diarias)"
+int    anc4    = input.int(2, "Anclaje 4D (días)", minval = 0, maxval = 3, group = G4, tooltip = "Corre el día en que empieza cada vela de 4D. Con 2, las velas empiezan el 17, 21, 25 y 29 de noviembre de 2026 (como en tu broker). Probá 0–3 hasta que coincida con tu plataforma.", display = display.none)
+string conteo  = input.string("Auto", "Conteo de días", options = ["Auto", "Días corridos (24/7)", "Días hábiles (Lun-Vie)"], group = G4, tooltip = "Auto: días corridos en cripto, hábiles en el resto.", display = display.none)
 
 string G5 = "Cascada"
 bool cMW  = input.bool(true, "Mensual → Semanal", group = G5, display = display.none)
 bool cMD  = input.bool(true, "Mensual → Diario",  group = G5, display = display.none)
 bool cWD  = input.bool(true, "Semanal → Diario",  group = G5, display = display.none)
+bool c4H  = input.bool(true, "4D → H4",           group = G5, display = display.none)
 bool cDH  = input.bool(true, "Diario → H4",       group = G5, display = display.none)
 bool verC = input.bool(true, "Marcar en el gráfico cuando se alinean", group = G5, display = display.none)
 
@@ -38,7 +45,7 @@ string G2 = "Vista"
 bool  verVelas = input.bool(true, "Velas proyectadas a la derecha", group = G2, display = display.none)
 int   despl    = input.int(6, "Distancia de las velas (barras)", minval = 2, maxval = 60, group = G2, display = display.none)
 int   anchoV   = input.int(2, "Ancho de cada vela (barras)", minval = 1, maxval = 6, group = G2, display = display.none)
-bool  verLin   = input.bool(true, "Líneas CRH / CRL (M · W · D)", group = G2, display = display.none)
+bool  verLin   = input.bool(true, "Líneas CRH / CRL (M · W · 4D · D)", group = G2, display = display.none)
 bool  verObj   = input.bool(true, "Objetivo de cada TF con dirección", group = G2, display = display.none)
 color cUp      = input.color(#26A69A, "Alcista", inline = "c", group = G2, display = display.none)
 color cDn      = input.color(#EF5350, "Bajista", inline = "c", group = G2, display = display.none)
@@ -47,18 +54,76 @@ string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy 
 
 string G3 = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')"
 bool aCasc = input.bool(true, "Avisar cada alineación en cascada", group = G3, display = display.none)
-bool aAlin = input.bool(true, "Avisar alineación total M · W · D", group = G3, display = display.none)
+bool aAlin = input.bool(true, "Avisar alineación total de las TF mayores", group = G3, display = display.none)
 
 f(float x) =>
     str.tostring(x, format.mintick)
 
+bool SOLO3   = vig == "Solo durante la vela 3"
+bool HABILES = conteo == "Días hábiles (Lun-Vie)" or (conteo == "Auto" and syminfo.type != "crypto")
+
+// ───────────────────────── Velas de N días (contexto diario) ─────────────────────────
+// Devuelve solo datos ya conocidos: [vela1 O,H,L,C · vela2 O,H,L,C,T · apertura y tiempo de la actual]
+velasN(int n, int off, bool habiles) =>
+    int d   = int(math.floor(time_tradingday / 86400000))
+    int dow = (d + 3) % 7
+    int idx = habiles ? int(math.floor((d + 3) / 7)) * 5 + math.min(dow, 4) : d
+    int g   = int(math.floor((idx + off) / n))
+    var float cO = na
+    var float cH = na
+    var float cL = na
+    var float cC = na
+    var int   cT = na
+    var float pO = na
+    var float pH = na
+    var float pL = na
+    var float pC = na
+    var int   pT = na
+    var float qO = na
+    var float qH = na
+    var float qL = na
+    var float qC = na
+    if g != nz(g[1], -1)
+        if not na(cO)
+            qO := pO
+            qH := pH
+            qL := pL
+            qC := pC
+            pO := cO
+            pH := cH
+            pL := cL
+            pC := cC
+            pT := cT
+        cO := open
+        cH := high
+        cL := low
+        cT := time
+    else
+        cH := math.max(cH, high)
+        cL := math.min(cL, low)
+    cC := close
+    [qO, qH, qL, qC, pO, pH, pL, pC, pT, cO, cT]
+
 // ───────────────────────── Motor por temporalidad ─────────────────────────
+// nd = 0 → temporalidad nativa (tf) · nd > 0 → vela de nd días armada con diarias
 // tipo: 1 = CRT confirmado activo · 2 = en formación · 0 = sin dirección
-// kT  : momento en que se confirmó el último CRT
-analizar(string tf, bool on) =>
-    [o1, h1, l1, c1, o2, h2, l2, c2, t2, o0] = request.security(syminfo.tickerid, tf, [open[2], high[2], low[2], close[2], open[1], high[1], low[1], close[1], time[1], open], lookahead = barmerge.lookahead_on)
-    bool ok   = on and timeframe.in_seconds() < timeframe.in_seconds(tf)
-    int  tCur = time(tf)
+analizar(string tf, int nd, bool on) =>
+    [a1, b1, e1, z1, a2, b2, e2, z2, u2, a0] = request.security(syminfo.tickerid, nd > 0 ? "D" : tf, [open[2], high[2], low[2], close[2], open[1], high[1], low[1], close[1], time[1], open], lookahead = barmerge.lookahead_on)
+    [s1, r1, w1, y1, s2, r2, w2, y2, v2, s0, v0] = request.security(syminfo.tickerid, "D", velasN(math.max(nd, 1), anc4, HABILES), lookahead = barmerge.lookahead_on)
+    bool sint = nd > 0
+    float o1 = sint ? s1 : a1
+    float h1 = sint ? r1 : b1
+    float l1 = sint ? w1 : e1
+    float c1 = sint ? y1 : z1
+    float o2 = sint ? s2 : a2
+    float h2 = sint ? r2 : b2
+    float l2 = sint ? w2 : e2
+    float c2 = sint ? y2 : z2
+    int   t2 = sint ? v2 : u2
+    float o0 = sint ? s0 : a0
+    int  segTF = sint ? nd * 86400 : timeframe.in_seconds(tf)
+    bool ok    = on and timeframe.in_seconds() < segTF
+    int  tCur  = sint ? v0 : time(tf)
 
     var float cH = na
     var float cL = na
@@ -82,7 +147,7 @@ analizar(string tf, bool on) =>
             kInv := crt == 1 ? l2 : h2
             kSt  := 1
             kT   := time
-        else if kSt == 1
+        else if kSt == 1 and SOLO3
             kSt := 4
     if kSt == 1
         if kDir == 1 ? high >= kTgt : low <= kTgt
@@ -99,23 +164,23 @@ analizar(string tf, bool on) =>
     float obj  = tipo == 1 ? kTgt : tipo == 2 ? (vivo == 1 ? h2 : l2) : na
     [ok, dir, tipo, obj, h2, l2, tCur, o1, h1, l1, c1, o2, c2, o0, cH, cL, kT]
 
-[okM, dM, tM, gM, hM, lM, tcM, o1M, h1M, l1M, c1M, o2M, c2M, o0M, cHM, cLM, kM] = analizar("M",   sM)
-[okW, dW, tW, gW, hW, lW, tcW, o1W, h1W, l1W, c1W, o2W, c2W, o0W, cHW, cLW, kW] = analizar("W",   sW)
-[okD, dD, tD, gD, hD, lD, tcD, o1D, h1D, l1D, c1D, o2D, c2D, o0D, cHD, cLD, kD] = analizar("D",   sD)
-[okH, dH, tH, gH, hH, lH, tcH, o1H, h1H, l1H, c1H, o2H, c2H, o0H, cHH, cLH, kH] = analizar("240", sH4)
+[okM, dM, tM, gM, hM, lM, tcM, o1M, h1M, l1M, c1M, o2M, c2M, o0M, cHM, cLM, kM] = analizar("M",   0, sM)
+[okW, dW, tW, gW, hW, lW, tcW, o1W, h1W, l1W, c1W, o2W, c2W, o0W, cHW, cLW, kW] = analizar("W",   0, sW)
+[ok4, d4, t4, g4, h4, l4, tc4, o14, h14, l14, c14, o24, c24, o04, cH4, cL4, k4] = analizar("D",   4, s4)
+[okD, dD, tD, gD, hD, lD, tcD, o1D, h1D, l1D, c1D, o2D, c2D, o0D, cHD, cLD, kD] = analizar("D",   0, sD)
+[okH, dH, tH, gH, hH, lH, tcH, o1H, h1H, l1H, c1H, o2H, c2H, o0H, cHH, cLH, kH] = analizar("240", 0, sH4)
 
 colDir(int d) =>
     d == 1 ? cUp : d == -1 ? cDn : color.new(chart.fg_color, 50)
 
 // ───────────────────────── Cascada ─────────────────────────
-// Alineado: la TF mayor tiene CRT confirmado activo, y la menor confirmó un CRT
-// en la misma dirección DESPUÉS que la mayor.
 casc(bool on, int dA, int tA, int kA, int dB, int tB, int kB) =>
     on and tA == 1 and tB == 1 and dA == dB and not na(kA) and not na(kB) and kB >= kA
 
 bool xMW = casc(cMW, dM, tM, kM, dW, tW, kW)
 bool xMD = casc(cMD, dM, tM, kM, dD, tD, kD)
 bool xWD = casc(cWD, dW, tW, kW, dD, tD, kD)
+bool x4H = casc(c4H, d4, t4, k4, dH, tH, kH)
 bool xDH = casc(cDH, dD, tD, kD, dH, tH, kH)
 
 var array<label> marcas = array.new<label>()
@@ -131,12 +196,13 @@ marcar(bool nuevo, string txt, int d) =>
 marcar(xMW and not xMW[1], "M→W", dM)
 marcar(xMD and not xMD[1], "M→D", dM)
 marcar(xWD and not xWD[1], "W→D", dW)
+marcar(x4H and not x4H[1], "4D→H4", d4)
 marcar(xDH and not xDH[1], "D→H4", dD)
 
-// ───────────────────────── Alineación total M · W · D ─────────────────────────
-int nAct = (okM ? 1 : 0) + (okW ? 1 : 0) + (okD ? 1 : 0)
-int nUp  = (dM == 1 ? 1 : 0) + (dW == 1 ? 1 : 0) + (dD == 1 ? 1 : 0)
-int nDn  = (dM == -1 ? 1 : 0) + (dW == -1 ? 1 : 0) + (dD == -1 ? 1 : 0)
+// ───────────────────────── Alineación de las TF mayores (M · W · 4D · D) ─────────────────────────
+int nAct = (okM ? 1 : 0) + (okW ? 1 : 0) + (ok4 ? 1 : 0) + (okD ? 1 : 0)
+int nUp  = (dM == 1 ? 1 : 0) + (dW == 1 ? 1 : 0) + (d4 == 1 ? 1 : 0) + (dD == 1 ? 1 : 0)
+int nDn  = (dM == -1 ? 1 : 0) + (dW == -1 ? 1 : 0) + (d4 == -1 ? 1 : 0) + (dD == -1 ? 1 : 0)
 int aDir = nUp > 0 and nDn == 0 ? 1 : nDn > 0 and nUp == 0 ? -1 : 0
 int aCnt = math.max(nUp, nDn)
 bool total = nAct > 0 and aDir != 0 and aCnt == nAct
@@ -180,6 +246,7 @@ lineas(string nm, bool ok, int d, float h2, float l2, int tCur, float obj, int w
         gt.push(label.new(tCur, l2, "CRL " + nm, xloc = xloc.bar_time, style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = cg, size = size.tiny))
         if verObj and d != 0 and not na(obj)
             gl.push(line.new(time, obj, time + timeframe.in_seconds() * 1000, obj, xloc = xloc.bar_time, extend = extend.right, color = color.new(colDir(d), 20), style = line.style_dashed, width = w))
+            gt.push(label.new(time, obj, "Obj " + nm, xloc = xloc.bar_time, style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = colDir(d), size = size.tiny))
 
 if barstate.islast
     while gb.size() > 0
@@ -196,14 +263,17 @@ if barstate.islast
         x += okM ? ancho : 0
         grupo(x, "W", okW, dW, tW, o1W, h1W, l1W, c1W, o2W, hW, lW, c2W, o0W, cHW, cLW)
         x += okW ? ancho : 0
+        grupo(x, "4D", ok4, d4, t4, o14, h14, l14, c14, o24, h4, l4, c24, o04, cH4, cL4)
+        x += ok4 ? ancho : 0
         grupo(x, "D", okD, dD, tD, o1D, h1D, l1D, c1D, o2D, hD, lD, c2D, o0D, cHD, cLD)
         x += okD ? ancho : 0
         grupo(x, "H4", okH, dH, tH, o1H, h1H, l1H, c1H, o2H, hH, lH, c2H, o0H, cHH, cLH)
 
     if verLin
-        lineas("M", okM, dM, hM, lM, tcM, gM, 3)
-        lineas("W", okW, dW, hW, lW, tcW, gW, 2)
-        lineas("D", okD, dD, hD, lD, tcD, gD, 1)
+        lineas("M",  okM, dM, hM, lM, tcM, gM, 3)
+        lineas("W",  okW, dW, hW, lW, tcW, gW, 2)
+        lineas("4D", ok4, d4, h4, l4, tc4, g4, 2)
+        lineas("D",  okD, dD, hD, lD, tcD, gD, 1)
 
 // ───────────────────────── Panel ─────────────────────────
 pos() =>
@@ -214,7 +284,7 @@ pos() =>
         => position.top_right
 
 var bool  merged = false
-var table tb     = table.new(pos(), 4, 11, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+var table tb     = table.new(pos(), 4, 13, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
 
 fila(int r, string nm, bool ok, int d, int tipo, float obj, float h2, float l2, string ts) =>
     color fg = chart.fg_color
@@ -226,7 +296,6 @@ fila(int r, string nm, bool ok, int d, int tipo, float obj, float h2, float l2, 
     table.cell(tb, 2, r, na(obj) ? "—" : "Obj " + f(obj), text_color = d != 0 ? fg : dm, text_size = ts)
     table.cell(tb, 3, r, not ok or na(eq) ? "—" : close > eq ? "Prima" : "Descuento", text_color = dm, text_size = ts)
 
-// Texto de un par de la cascada
 cascTxt(bool on, string nA, int dA, int tA, string nB, bool alineado) =>
     not on ? "Apagado" : tA != 1 ? "Sin CRT " + nA : alineado ? "✓ Alineado " + (dA == 1 ? "▲" : "▼") + " (" + nA + " + " + nB + ")" : "CRT " + nA + (dA == 1 ? " ▲" : " ▼") + " · esperando CRT " + nB + (dA == 1 ? " ▲" : " ▼")
 
@@ -239,21 +308,23 @@ if posP != "Oculto" and barstate.islast
     string ts = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
     color  fg = chart.fg_color
     if not merged
-        table.merge_cells(tb, 0, 4, 3, 4)
         table.merge_cells(tb, 0, 5, 3, 5)
-        for r = 6 to 9
+        table.merge_cells(tb, 0, 6, 3, 6)
+        for r = 7 to 11
             table.merge_cells(tb, 1, r, 3, r)
         merged := true
     fila(0, "Mensual", okM, dM, tM, gM, hM, lM, ts)
     fila(1, "Semanal", okW, dW, tW, gW, hW, lW, ts)
-    fila(2, "Diario",  okD, dD, tD, gD, hD, lD, ts)
-    fila(3, "H4",      okH, dH, tH, gH, hH, lH, ts)
+    fila(2, "4D",      ok4, d4, t4, g4, h4, l4, ts)
+    fila(3, "Diario",  okD, dD, tD, gD, hD, lD, ts)
+    fila(4, "H4",      okH, dH, tH, gH, hH, lH, ts)
 
     string aTxt = nAct == 0 ? "Bajá el gráfico a H4 o menos" : aDir == 0 and nUp > 0 and nDn > 0 ? "Conflicto (" + str.tostring(nUp) + "▲ / " + str.tostring(nDn) + "▼) → esperar" : aDir == 0 ? "Sin dirección → esperar" : total ? (aDir == 1 ? "▲ TOTAL " : "▼ TOTAL ") + str.tostring(aCnt) + "/" + str.tostring(nAct) : (aDir == 1 ? "▲ Parcial " : "▼ Parcial ") + str.tostring(aCnt) + "/" + str.tostring(nAct)
-    table.cell(tb, 0, 4, "ALINEACIÓN M·W·D: " + aTxt, text_color = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(fg, 40), text_size = ts, text_halign = text.align_left, bgcolor = color.new(fg, 92))
-    table.cell(tb, 0, 5, "CASCADA", text_color = color.new(fg, 40), text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 0, 5, "ALINEACIÓN M·W·4D·D: " + aTxt, text_color = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(fg, 40), text_size = ts, text_halign = text.align_left, bgcolor = color.new(fg, 92))
+    table.cell(tb, 0, 6, "CASCADA", text_color = color.new(fg, 40), text_size = ts, text_halign = text.align_left)
 
-    filaC(6, "M → W",  cascTxt(cMW, "M", dM, tM, "W",  xMW), dM, xMW, ts)
-    filaC(7, "M → D",  cascTxt(cMD, "M", dM, tM, "D",  xMD), dM, xMD, ts)
-    filaC(8, "W → D",  cascTxt(cWD, "W", dW, tW, "D",  xWD), dW, xWD, ts)
-    filaC(9, "D → H4", cascTxt(cDH, "D", dD, tD, "H4", xDH), dD, xDH, ts)
+    filaC(7,  "M → W",   cascTxt(cMW, "M",  dM, tM, "W",  xMW), dM, xMW, ts)
+    filaC(8,  "M → D",   cascTxt(cMD, "M",  dM, tM, "D",  xMD), dM, xMD, ts)
+    filaC(9,  "W → D",   cascTxt(cWD, "W",  dW, tW, "D",  xWD), dW, xWD, ts)
+    filaC(10, "4D → H4", cascTxt(c4H, "4D", d4, t4, "H4", x4H), d4, x4H, ts)
+    filaC(11, "D → H4",  cascTxt(cDH, "D",  dD, tD, "H4", xDH), dD, xDH, ts)
