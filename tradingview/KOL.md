@@ -52,6 +52,9 @@ Archivo: `crt_alineacion_htf.pine`.
   - Mensual → Diario
   - Semanal → Diario
   - Diario → H4
+  - H4 → H1
+  - Diario → H1
+  - **Triple**: la temporalidad mayor (4D o D), H4 y H1 alineados en la misma dirección.
 
   Cuando eso pasa, aparece una etiqueta en el gráfico (por ejemplo "D→H4 ▲") y llega un aviso.
 - **Alineación M·W·D**: puede ser total, parcial, en conflicto o sin dirección.
