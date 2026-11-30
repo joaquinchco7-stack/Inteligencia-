@@ -35,6 +35,12 @@ string pModo   = input.string("Completo", "Panel", options = ["Completo", "Compa
 string posP    = input.string("Arriba derecha", "Posición del panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda"], group = G2, display = display.none)
 string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
 
+string G3 = "Rango del CRT (CRH · CRL)"
+bool   verRD   = input.bool(true, "Rango del CRT diario", group = G3, tooltip = "Marca el máximo (CRH) y el mínimo (CRL) de la vela 1 del CRT diario activo. El extremo que es objetivo va más marcado.", display = display.none)
+bool   verR4   = input.bool(true, "Rango del CRT de 4H", group = G3, display = display.none)
+bool   ver50   = input.bool(true, "Línea 50% del rango", group = G3, display = display.none)
+string estR    = input.string("Puntos", "Estilo", options = ["Puntos", "Rayas", "Sólida"], group = G3, display = display.none)
+
 string GA = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')"
 bool aD   = input.bool(true, "Nuevo CRT diario", group = GA, display = display.none)
 bool a4   = input.bool(true, "CRT de 4H alineado con el diario", group = GA, display = display.none)
@@ -82,11 +88,19 @@ crtTF(string tf) =>
     int  ev    = ok and nueva ? crt : 0
     float tgt  = crt == 1 ? h1 : l1
     float inv  = crt == 1 ? l2 : h2
-    [ok, ev, nueva, tgt, inv, t2, c2]
+    // inicio (bar_index) de la vela 1 para dibujar el rango CRH · CRL
+    var int b0 = na
+    var int b1 = na
+    var int b2 = na
+    if nueva
+        b2 := b1
+        b1 := b0
+        b0 := bar_index
+    [ok, ev, nueva, tgt, inv, t2, c2, h1, l1, na(b2) ? bar_index : b2]
 
-[okW, evW, nuevaW, tgW, inW, t2W, ciW] = crtTF("W")
-[okD, evD, nuevaD, tgD, inD, t2D, ciD] = crtTF("D")
-[ok4, ev4r, nueva4, tg4, in4, t24, ci4] = crtTF("240")
+[okW, evW, nuevaW, tgW, inW, t2W, ciW, hiW, loW, biW] = crtTF("W")
+[okD, evD, nuevaD, tgD, inD, t2D, ciD, hiD, loD, biD] = crtTF("D")
+[ok4, ev4r, nueva4, tg4, in4, t24, ci4, hi4, lo4, bi4] = crtTF("240")
 
 // ───────────────────────── Semanal (confluencia ★) ─────────────────────────
 var int   wDir = 0
@@ -147,6 +161,46 @@ var float rrSum = 0.0
 var int   rrN   = 0
 
 
+// ───────────────────────── Rango CRH · CRL (líneas como en la foto) ─────────────────────────
+type Rango
+    line  hi
+    line  lo
+    line  mid
+    label lh
+    label ll
+
+estiloR() =>
+    estR == "Rayas" ? line.style_dashed : estR == "Sólida" ? line.style_solid : line.style_dotted
+
+nuevoRango(int bIni, float h, float l, int dir, string tf, color c) =>
+    int x1 = math.max(math.min(bIni, bar_index), bar_index - 4999)
+    line  lH = line.new(x1, h, bar_index + 3, h, color = color.new(c, dir == 1 ? 0 : 35), style = estiloR(), width = dir == 1 ? 2 : 1)
+    line  lL = line.new(x1, l, bar_index + 3, l, color = color.new(c, dir == -1 ? 0 : 35), style = estiloR(), width = dir == -1 ? 2 : 1)
+    line  lM = ver50 ? line.new(x1, (h + l) / 2, bar_index + 3, (h + l) / 2, color = color.new(chart.fg_color, 60), style = line.style_dotted, width = 1) : na
+    label tH = label.new(bar_index + 3, h, "CRH " + tf + (dir == 1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny)
+    label tL = label.new(bar_index + 3, l, "CRL " + tf + (dir == -1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny)
+    Rango.new(lH, lL, lM, tH, tL)
+
+method mover(Rango r) =>
+    if not na(r)
+        int x = bar_index + 3
+        line.set_x2(r.hi, x)
+        line.set_x2(r.lo, x)
+        line.set_x2(r.mid, x)
+        label.set_x(r.lh, x)
+        label.set_x(r.ll, x)
+
+method borrar(Rango r) =>
+    if not na(r)
+        line.delete(r.hi)
+        line.delete(r.lo)
+        line.delete(r.mid)
+        label.delete(r.lh)
+        label.delete(r.ll)
+
+var Rango rgD = na
+var Rango rg4 = na
+
 guardarMarca(label lb) =>
     if not na(lb)
         marcas.push(lb)
@@ -176,7 +230,10 @@ if nuevaD and okD
         label lb = label.new(bar_index, evD == 1 ? low : high, tx, style = evD == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 10), textcolor = color.white, size = sz(tamD), tooltip = "CRT diario: el plan de la semana\nObjetivo: " + f(tgD) + "\nInvalidación: " + f(inD) + (wSt == 1 ? "\nSemanal: " + flecha(wDir) + (wDir == evD ? " a favor ★" : " en contra") : ""))
         guardarMarca(lb)
         sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx, ciD, math.abs(ciD - inD)))
-        if verObjD
+        if verRD
+            rgD.borrar()
+            rgD := nuevoRango(biD, hiD, loD, evD, "D", c)
+        if verObjD and not verRD
             dLin := line.new(bar_index, tgD, bar_index + 1, tgD, extend = extend.right, color = color.new(c, 20), style = line.style_dashed, width = 2)
         if aD and barstate.isconfirmed
             alert("CRT Ritmo · " + syminfo.ticker + " · CRT DIARIO " + (evD == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " · objetivo " + f(tgD) + " · invalidación " + f(inD) + (wSt == 1 and wDir == evD ? " · semanal a favor ★" : ""), alert.freq_once_per_bar_close)
@@ -186,6 +243,7 @@ if nuevaD and okD
         line.set_x2(dLin, bar_index)
 
 if dSt == 1
+    rgD.mover()
     if dDir == 1 ? high >= dTgt : low <= dTgt
         dSt := 2
         line.set_extend(dLin, extend.none)
@@ -240,11 +298,15 @@ if ev4 != 0
     else if noAli == "Punto"
         lb := label.new(bar_index, ev4 == 1 ? low : high, "", style = label.style_circle, color = color.new(colDir(ev4), 55), size = size.tiny, tooltip = tip)
     guardarMarca(lb)
+    if verR4 and (alineado or noAli != "Ocultar")
+        rg4.borrar()
+        rg4 := nuevoRango(bi4, hi4, lo4, ev4, "4H", alineado ? colDir(ev4) : color.new(chart.fg_color, 40))
     sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, ci4, riesgo))
     if alineado and a4 and barstate.isconfirmed
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · objetivo " + f(tg4) + " · invalidación " + f(in4) + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
 if hSt == 1
+    rg4.mover()
     if hDir == 1 ? high >= hTgt : low <= hTgt
         hSt := 2
     else if hDir == 1 ? close < hInv : close > hInv
