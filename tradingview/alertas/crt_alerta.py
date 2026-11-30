@@ -12,6 +12,7 @@ Mismas reglas que el indicador CRT Ritmo de TradingView:
   · Objetivo: el extremo opuesto de la vela 1. Invalidación: cierre (de 1H)
     más allá de la mecha de la vela 2.
   · ★ si además hay un CRT semanal activo en la misma dirección.
+  · BTC: solo avisa los CRT con ★ (en los datos, BTC sin ★ dio resultado negativo).
 
 Fuentes (aproximadas: los niveles pueden diferir un poco de tu broker):
   · Oro: GC=F (futuro COMEX). Velas de 4H/D/W ancladas a las 17:00 de NY,
@@ -33,8 +34,8 @@ AR = ZoneInfo("America/Argentina/Buenos_Aires")
 
 ACTIVOS = [
     # nombre, símbolo Yahoo, zona de anclaje, horas a sumar para que el día arranque a las 00
-    {"nombre": "XAUUSD (oro)", "yahoo": "GC=F", "tz": NY, "shift": 7, "clave": True},
-    {"nombre": "BTCUSDT", "yahoo": "BTC-USD", "tz": timezone.utc, "shift": 0, "clave": False},
+    {"nombre": "XAUUSD (oro)", "yahoo": "GC=F", "tz": NY, "shift": 7, "clave": True, "solo_estrella": False},
+    {"nombre": "BTCUSDT", "yahoo": "BTC-USD", "tz": timezone.utc, "shift": 0, "clave": False, "solo_estrella": True},  # BTC: solo con ★ (semanal a favor)
 ]
 
 
@@ -146,6 +147,8 @@ def revisar(a, ventana_min, historial=False):
     for x in cd:
         if es_reciente(x) or historial:
             w = estado_en(cw, h1, x["conf"])
+            if a["solo_estrella"] and not (w and w["dir"] == x["dir"]):
+                continue
             star = " · semanal a favor ★" if w and w["dir"] == x["dir"] else ""
             alertas.append(f"{a['nombre']} · CRT DIARIO {flecha(x['dir'])} · objetivo {fmt(x['tgt'])} · "
                            f"invalidación {fmt(x['inv'])}{star}")
@@ -159,6 +162,8 @@ def revisar(a, ventana_min, historial=False):
             continue
         w = estado_en(cw, h1, x["conf"])
         star = w is not None and w["dir"] == x["dir"]
+        if a["solo_estrella"] and not star:
+            continue
         ries = abs(x["c2"] - x["inv"])
         rr = abs(x["tgt"] - x["c2"]) / ries if ries > 0 else None
         hny = datetime.fromtimestamp(x["ini2"], NY).hour
