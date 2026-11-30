@@ -12,6 +12,7 @@ Mismas reglas que el indicador CRT Ritmo de TradingView:
   · Objetivo: el extremo opuesto de la vela 1. Invalidación: cierre (de 1H)
     más allá de la mecha de la vela 2.
   · ★ si además hay un CRT semanal activo en la misma dirección.
+  · Oro: solo CRT de 4H en velas clave (1 · 5 · 9 NY).
   · BTC: solo avisa los CRT con ★ (en los datos, BTC sin ★ dio resultado negativo).
 
 Fuentes (aproximadas: los niveles pueden diferir un poco de tu broker):
@@ -34,8 +35,8 @@ AR = ZoneInfo("America/Argentina/Buenos_Aires")
 
 ACTIVOS = [
     # nombre, símbolo Yahoo, zona de anclaje, horas a sumar para que el día arranque a las 00
-    {"nombre": "XAUUSD (oro)", "yahoo": "GC=F", "tz": NY, "shift": 7, "clave": True, "solo_estrella": False},
-    {"nombre": "BTCUSDT", "yahoo": "BTC-USD", "tz": timezone.utc, "shift": 0, "clave": False, "solo_estrella": True},  # BTC: solo con ★ (semanal a favor)
+    {"nombre": "XAUUSD (oro)", "yahoo": "GC=F", "tz": NY, "shift": 7, "clave": True, "solo_estrella": False, "solo_clave": True},  # oro: solo velas clave 1/5/9 NY
+    {"nombre": "BTCUSDT", "yahoo": "BTC-USD", "tz": timezone.utc, "shift": 0, "clave": False, "solo_estrella": True, "solo_clave": False},  # BTC: solo con ★ (semanal a favor)
 ]
 
 
@@ -171,6 +172,8 @@ def revisar(a, ventana_min, historial=False):
         hny = datetime.fromtimestamp(x["ini2"], NY).hour
         har = datetime.fromtimestamp(x["ini2"], AR).hour
         clave = a["clave"] and hny in (1, 5, 9)
+        if a.get("solo_clave") and not clave:
+            continue
         alertas.append(
             f"{a['nombre']} · CRT 4H {flecha(x['dir'])} alineado con el diario"
             f"{' y el semanal ★' if star else ''}{' · vela clave' if clave else ''} · vela {har:02d}h AR · "
