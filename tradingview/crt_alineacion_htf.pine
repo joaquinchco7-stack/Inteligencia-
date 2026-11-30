@@ -1,6 +1,6 @@
 //@version=6
 // ═══════════════════════════════════════════════════════════════════════
-//  CRT · Alineación HTF + Cascada (M · W · 4D · D · H4)
+//  CRT · Alineación HTF + Cascada (M · W · 4D · D · H4 · H1)
 //  Solo indicador. No da entradas.
 //
 //  Para cada temporalidad:
@@ -12,6 +12,8 @@
 //  CASCADA:
 //   · Mensual → Semanal / Diario   · Semanal → Diario
 //   · 4D → H4                      · Diario → H4
+//   · H4 → H1                      · Diario → H1
+//   · TRIPLE: (4D o D) → H4 → H1, todo en la misma dirección
 //  La TF menor tiene que confirmar su CRT DESPUÉS del de la mayor y en la misma
 //  dirección, mientras el de la mayor sigue activo. Lo marca y avisa.
 //
@@ -29,6 +31,7 @@ bool sW  = input.bool(true, "Semanal", inline = "t1", group = G1, display = disp
 bool s4  = input.bool(true, "4D",      inline = "t1", group = G1, display = display.none)
 bool sD  = input.bool(true, "Diario",  inline = "t2", group = G1, display = display.none)
 bool sH4 = input.bool(true, "H4",      inline = "t2", group = G1, display = display.none)
+bool sH1 = input.bool(true, "H1",      inline = "t2", group = G1, display = display.none)
 string vig = input.string("Hasta objetivo o invalidación", "Vigencia del CRT", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Hasta objetivo o invalidación: el CRT sigue activo aunque pase la vela 3, mientras no toque el objetivo ni cierre más allá de la mecha de la vela 2 (o se forme otro CRT).", display = display.none)
 
 string G4 = "4D (armado con velas diarias)"
@@ -42,6 +45,9 @@ bool cMD  = input.bool(true, "Mensual → Diario",  group = G5, display = displa
 bool cWD  = input.bool(true, "Semanal → Diario",  group = G5, display = display.none)
 bool c4H  = input.bool(true, "4D → H4",           group = G5, display = display.none)
 bool cDH  = input.bool(true, "Diario → H4",       group = G5, display = display.none)
+bool cHH  = input.bool(true, "H4 → H1",           group = G5, display = display.none)
+bool cDH1 = input.bool(true, "Diario → H1",       group = G5, display = display.none)
+bool cTri = input.bool(true, "Triple: (4D o D) → H4 → H1", group = G5, display = display.none)
 bool verC = input.bool(true, "Marcar en el gráfico cuando se alinean", group = G5, display = display.none)
 
 string G2 = "Vista"
@@ -178,6 +184,7 @@ analizar(string tf, int nd, bool on) =>
 [ok4, d4, t4, g4, h4, l4, tc4, o14, h14, l14, c14, o24, c24, o04, cH4, cL4, k4] = analizar("D",   4, s4)
 [okD, dD, tD, gD, hD, lD, tcD, o1D, h1D, l1D, c1D, o2D, c2D, o0D, cHD, cLD, kD] = analizar("D",   0, sD)
 [okH, dH, tH, gH, hH, lH, tcH, o1H, h1H, l1H, c1H, o2H, c2H, o0H, cHH, cLH, kH] = analizar("240", 0, sH4)
+[ok1, d1, t1, g1, hA, lA, tc1, o11, h11, l11, c11, o21, c21, o01, cH1, cL1, k1] = analizar("60",  0, sH1)
 
 colDir(int d) =>
     d == 1 ? cUp : d == -1 ? cDn : color.new(chart.fg_color, 50)
@@ -191,6 +198,13 @@ bool xMD = casc(cMD, dM, tM, kM, dD, tD, kD)
 bool xWD = casc(cWD, dW, tW, kW, dD, tD, kD)
 bool x4H = casc(c4H, d4, t4, k4, dH, tH, kH)
 bool xDH = casc(cDH, dD, tD, kD, dH, tH, kH)
+bool xHH = casc(cHH, dH, tH, kH, d1, t1, k1)
+bool xD1 = casc(cDH1, dD, tD, kD, d1, t1, k1)
+// Triple: la TF mayor (4D o D) alineada con H4, y H4 alineado con H1, misma dirección
+bool x4T = cTri and casc(true, d4, t4, k4, dH, tH, kH) and casc(true, dH, tH, kH, d1, t1, k1)
+bool xDT = cTri and casc(true, dD, tD, kD, dH, tH, kH) and casc(true, dH, tH, kH, d1, t1, k1)
+bool xTri = x4T or xDT
+string nTri = x4T and xDT ? "4D+D→H4→H1" : x4T ? "4D→H4→H1" : "D→H4→H1"
 
 var array<label> marcas = array.new<label>()
 marcar(bool nuevo, string txt, int d) =>
@@ -207,6 +221,9 @@ marcar(xMD and not xMD[1], "M→D", dM)
 marcar(xWD and not xWD[1], "W→D", dW)
 marcar(x4H and not x4H[1], "4D→H4", d4)
 marcar(xDH and not xDH[1], "D→H4", dD)
+marcar(xHH and not xHH[1], "H4→H1", dH)
+marcar(xD1 and not xD1[1], "D→H1", dD)
+marcar(xTri and not xTri[1], "TRIPLE " + nTri, dH)
 
 // ───────────────────────── Alineación de las TF mayores (M · W · 4D · D) ─────────────────────────
 int nAct = (okM ? 1 : 0) + (okW ? 1 : 0) + (ok4 ? 1 : 0) + (okD ? 1 : 0)
@@ -279,6 +296,8 @@ if barstate.islast
         grupo(x, "D", okD, dD, tD, o1D, h1D, l1D, c1D, o2D, hD, lD, c2D, o0D, cHD, cLD)
         x += okD ? ancho : 0
         grupo(x, "H4", okH, dH, tH, o1H, h1H, l1H, c1H, o2H, hH, lH, c2H, o0H, cHH, cLH)
+        x += okH ? ancho : 0
+        grupo(x, "H1", ok1, d1, t1, o11, h11, l11, c11, o21, hA, lA, c21, o01, cH1, cL1)
 
     if verLin
         lineas("M",  okM, dM, hM, lM, tcM, gM, 3)
@@ -295,7 +314,7 @@ pos() =>
         => position.top_right
 
 var bool  merged = false
-var table tb     = table.new(pos(), 4, 13, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+var table tb     = table.new(pos(), 4, 17, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
 
 fila(int r, string nm, bool ok, int d, int tipo, float obj, float h2, float l2, string ts) =>
     color fg = chart.fg_color
@@ -319,9 +338,9 @@ if posP != "Oculto" and barstate.islast
     string ts = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
     color  fg = chart.fg_color
     if not merged
-        table.merge_cells(tb, 0, 5, 3, 5)
         table.merge_cells(tb, 0, 6, 3, 6)
-        for r = 7 to 11
+        table.merge_cells(tb, 0, 7, 3, 7)
+        for r = 8 to 15
             table.merge_cells(tb, 1, r, 3, r)
         merged := true
     fila(0, "Mensual", okM, dM, tM, gM, hM, lM, ts)
@@ -329,13 +348,18 @@ if posP != "Oculto" and barstate.islast
     fila(2, "4D",      ok4, d4, t4, g4, h4, l4, ts)
     fila(3, "Diario",  okD, dD, tD, gD, hD, lD, ts)
     fila(4, "H4",      okH, dH, tH, gH, hH, lH, ts)
+    fila(5, "H1",      ok1, d1, t1, g1, hA, lA, ts)
 
     string aTxt = nAct == 0 ? "Bajá el gráfico a H4 o menos" : aDir == 0 and nUp > 0 and nDn > 0 ? "Conflicto (" + str.tostring(nUp) + "▲ / " + str.tostring(nDn) + "▼) → esperar" : aDir == 0 ? "Sin dirección → esperar" : total ? (aDir == 1 ? "▲ TOTAL " : "▼ TOTAL ") + str.tostring(aCnt) + "/" + str.tostring(nAct) : (aDir == 1 ? "▲ Parcial " : "▼ Parcial ") + str.tostring(aCnt) + "/" + str.tostring(nAct)
-    table.cell(tb, 0, 5, "ALINEACIÓN M·W·4D·D: " + aTxt, text_color = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(fg, 40), text_size = ts, text_halign = text.align_left, bgcolor = color.new(fg, 92))
-    table.cell(tb, 0, 6, "CASCADA", text_color = color.new(fg, 40), text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 0, 6, "ALINEACIÓN M·W·4D·D: " + aTxt, text_color = aDir == 1 ? cUp : aDir == -1 ? cDn : color.new(fg, 40), text_size = ts, text_halign = text.align_left, bgcolor = color.new(fg, 92))
+    table.cell(tb, 0, 7, "CASCADA", text_color = color.new(fg, 40), text_size = ts, text_halign = text.align_left)
 
-    filaC(7,  "M → W",   cascTxt(cMW, "M",  dM, tM, "W",  xMW), dM, xMW, ts)
-    filaC(8,  "M → D",   cascTxt(cMD, "M",  dM, tM, "D",  xMD), dM, xMD, ts)
-    filaC(9,  "W → D",   cascTxt(cWD, "W",  dW, tW, "D",  xWD), dW, xWD, ts)
-    filaC(10, "4D → H4", cascTxt(c4H, "4D", d4, t4, "H4", x4H), d4, x4H, ts)
-    filaC(11, "D → H4",  cascTxt(cDH, "D",  dD, tD, "H4", xDH), dD, xDH, ts)
+    filaC(8,  "M → W",   cascTxt(cMW,  "M",  dM, tM, "W",  xMW), dM, xMW, ts)
+    filaC(9,  "M → D",   cascTxt(cMD,  "M",  dM, tM, "D",  xMD), dM, xMD, ts)
+    filaC(10, "W → D",   cascTxt(cWD,  "W",  dW, tW, "D",  xWD), dW, xWD, ts)
+    filaC(11, "4D → H4", cascTxt(c4H,  "4D", d4, t4, "H4", x4H), d4, x4H, ts)
+    filaC(12, "D → H4",  cascTxt(cDH,  "D",  dD, tD, "H4", xDH), dD, xDH, ts)
+    filaC(13, "H4 → H1", cascTxt(cHH,  "H4", dH, tH, "H1", xHH), dH, xHH, ts)
+    filaC(14, "D → H1",  cascTxt(cDH1, "D",  dD, tD, "H1", xD1), dD, xD1, ts)
+    string triTxt = not cTri ? "Apagado" : xTri ? "✓✓ TRIPLE " + (dH == 1 ? "▲ " : "▼ ") + nTri : "Esperando (4D o D) + H4 + H1 en la misma dirección"
+    filaC(15, "Triple",  triTxt, dH, xTri, ts)
