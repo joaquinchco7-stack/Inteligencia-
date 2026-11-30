@@ -19,7 +19,7 @@ indicator("CRT Ritmo · Diario cada semana, 4H cada día", "CRT Ritmo", overlay 
 // ───────────────────────── Ajustes ─────────────────────────
 string G1 = "Reglas"
 string vig       = input.string("Hasta objetivo o invalidación", "Vigencia del CRT (plan)", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Define hasta cuándo un CRT cuenta como 'activo' para el plan. La estadística siempre sigue cada CRT hasta objetivo o invalidación.", display = display.none)
-bool   soloClave = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. Sirve en el oro (OANDA). En BTC las velas de 4H abren a otras horas: dejalo apagado.", display = display.none)
+bool   soloClave = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. Sirve en el oro (OANDA). En BTC las velas de 4H abren a otras horas: ahí el filtro se ignora solo.", display = display.none)
 string noAli     = input.string("Punto", "CRT de 4H no alineados", options = ["Punto", "Etiqueta", "Ocultar"], group = G1, tooltip = "Cómo se muestran los CRT de 4H que NO van con el diario. Siempre se cuentan en la estadística.", display = display.none)
 
 string G2 = "Vista"
@@ -215,7 +215,12 @@ if dSt == 1
 // ───────────────────────── CRT de 4H: el movimiento del día ─────────────────────────
 int  hNY   = na(t24) ? -1 : hour(t24, "America/New_York")
 bool clave = hNY == 1 or hNY == 5 or hNY == 9
-int  ev4   = ev4r != 0 and (not soloClave or clave) ? ev4r : 0
+// Si el activo nunca abre velas de 4H a la 1/5/9 NY (BTC y cripto), el filtro se ignora solo
+var bool hayClave = false
+if nueva4 and clave
+    hayClave := true
+bool filtroClave = soloClave and hayClave
+int  ev4   = ev4r != 0 and (not filtroClave or clave) ? ev4r : 0
 
 var int    hDir  = 0
 var float  hTgt  = na
@@ -342,7 +347,7 @@ if pModo != "Oculto" and barstate.islast
         r := celda(r, "Acierto CRT D", pct(dOk, dKo), fg, ts)
 
     string aliTxt = pct(aOk, aKo) + (rrN == 0 ? "" : " · R:R medio 1:" + str.tostring(rrSum / rrN, "#.#"))
-    r := celda(r, "Acierto 4H alin.", aliTxt, aOk + aKo == 0 ? dm : fg, ts)
+    r := celda(r, filtroClave ? "Acierto 4H alin. (clave)" : "Acierto 4H alin.", aliTxt, aOk + aKo == 0 ? dm : fg, ts)
 
     if full
         r := celda(r, "  con semanal ★", pct(sOk, sKo), sOk + sKo == 0 ? dm : fg, ts)
