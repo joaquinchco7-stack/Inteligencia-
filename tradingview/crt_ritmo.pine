@@ -11,7 +11,9 @@
 //    panel mide el ACIERTO real en el historial cargado:
 //      CRT diario · 4H alineado · 4H alineado con ★ · velas clave 1/5/9 NY
 //      · 4H no alineado (para comparar) · mejor día de la semana.
-//  · R:R estimado de cada 4H alineado (desde el cierre de confirmación).
+//  · R:R estimado de cada 4H alineado (entrada al cierre de la vela 2, stop en su mecha).
+//  · Ø = resultado medio por CRT en R operándolo así: stop en la mecha = −1R,
+//    objetivo = +R:R. Si ambos en la misma vela de H1 → pérdida (conservador).
 //  Gráfico recomendado: H1. Apto para BTC y XAUUSD.
 // ═══════════════════════════════════════════════════════════════════════
 indicator("CRT Ritmo · Diario cada semana, 4H cada día", "CRT Ritmo", overlay = true, max_labels_count = 400, max_lines_count = 100)
@@ -80,11 +82,11 @@ crtTF(string tf) =>
     int  ev    = ok and nueva ? crt : 0
     float tgt  = crt == 1 ? h1 : l1
     float inv  = crt == 1 ? l2 : h2
-    [ok, ev, nueva, tgt, inv, t2]
+    [ok, ev, nueva, tgt, inv, t2, c2]
 
-[okW, evW, nuevaW, tgW, inW, t2W] = crtTF("W")
-[okD, evD, nuevaD, tgD, inD, t2D] = crtTF("D")
-[ok4, ev4r, nueva4, tg4, in4, t24] = crtTF("240")
+[okW, evW, nuevaW, tgW, inW, t2W, ciW] = crtTF("W")
+[okD, evD, nuevaD, tgD, inD, t2D, ciD] = crtTF("D")
+[ok4, ev4r, nueva4, tg4, in4, t24, ci4] = crtTF("240")
 
 // ───────────────────────── Semanal (confluencia ★) ─────────────────────────
 var int   wDir = 0
@@ -116,8 +118,9 @@ type Set
     int    dia      // día de la semana (diario)
     label  lb
     string txt
-    float  ent      // entrada estimada (cierre al confirmarse)
-    float  ries     // riesgo = distancia de la entrada a la invalidación
+    float  ent      // entrada = cierre de la vela 2 (cuando el CRT queda confirmado)
+    float  ries     // riesgo = distancia de la entrada a la mecha de la vela 2 (stop)
+    bool   rDone = false   // la operación (stop en la mecha / objetivo) ya se resolvió
 
 var array<Set> sets = array.new<Set>()
 var array<label> marcas = array.new<label>()
@@ -143,46 +146,6 @@ var float nR = 0.0
 var float rrSum = 0.0
 var int   rrN   = 0
 
-// Resolver los CRT abiertos (objetivo antes que invalidación en la misma vela)
-if sets.size() > 0
-    for i = sets.size() - 1 to 0
-        Set s = sets.get(i)
-        bool tg = s.dir == 1 ? high >= s.tgt : low <= s.tgt
-        bool iv = s.dir == 1 ? close < s.inv : close > s.inv
-        if tg or iv
-            float res = s.ries > 0 ? (tg ? (s.tgt - s.ent) : (close - s.ent)) * s.dir / s.ries : 0.0
-            if s.tipo == 0
-                dR  += res
-                dOk += tg ? 1 : 0
-                dKo += tg ? 0 : 1
-                diaTot.set(s.dia, diaTot.get(s.dia) + 1)
-                if tg
-                    diaOk.set(s.dia, diaOk.get(s.dia) + 1)
-            else if s.tipo == 1
-                aR  += res
-                aOk += tg ? 1 : 0
-                aKo += tg ? 0 : 1
-                if s.star
-                    sR  += res
-                    sOk += tg ? 1 : 0
-                    sKo += tg ? 0 : 1
-                if s.clave
-                    kR  += res
-                    kOk += tg ? 1 : 0
-                    kKo += tg ? 0 : 1
-            else
-                nR  += res
-                nOk += tg ? 1 : 0
-                nKo += tg ? 0 : 1
-            if not na(s.lb) and s.txt != ""
-                label.set_text(s.lb, s.txt + (tg ? " ✓" : " ✗"))
-                if not tg
-                    label.set_color(s.lb, color.new(chart.fg_color, 75))
-            if aRes and s.tipo <= 1 and barstate.isconfirmed
-                alert("CRT Ritmo · " + syminfo.ticker + " · " + s.txt + (tg ? " → objetivo ✓ " + f(s.tgt) : " → invalidado ✗ " + f(s.inv)), alert.freq_once_per_bar_close)
-            sets.remove(i)
-while sets.size() > 80
-    sets.shift()
 
 guardarMarca(label lb) =>
     if not na(lb)
@@ -212,7 +175,7 @@ if nuevaD and okD
         string tx = "CRT D " + flecha(evD) + " (" + dDia + ")"
         label lb = label.new(bar_index, evD == 1 ? low : high, tx, style = evD == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 10), textcolor = color.white, size = sz(tamD), tooltip = "CRT diario: el plan de la semana\nObjetivo: " + f(tgD) + "\nInvalidación: " + f(inD) + (wSt == 1 ? "\nSemanal: " + flecha(wDir) + (wDir == evD ? " a favor ★" : " en contra") : ""))
         guardarMarca(lb)
-        sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx, close, math.abs(close - inD)))
+        sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx, ciD, math.abs(ciD - inD)))
         if verObjD
             dLin := line.new(bar_index, tgD, bar_index + 1, tgD, extend = extend.right, color = color.new(c, 20), style = line.style_dashed, width = 2)
         if aD and barstate.isconfirmed
@@ -254,8 +217,8 @@ var float  hRR   = na
 if ev4 != 0
     bool  alineado = dSt == 1 and ev4 == dDir
     bool  estrella = alineado and wSt == 1 and wDir == ev4
-    float riesgo   = math.abs(close - in4)
-    float rr       = riesgo > 0 ? math.abs(tg4 - close) / riesgo : na
+    float riesgo   = math.abs(ci4 - in4)   // desde el cierre de la vela 2 hasta su mecha
+    float rr       = riesgo > 0 ? math.abs(tg4 - ci4) / riesgo : na
     hDir  := ev4
     hTgt  := tg4
     hInv  := in4
@@ -277,7 +240,7 @@ if ev4 != 0
     else if noAli == "Punto"
         lb := label.new(bar_index, ev4 == 1 ? low : high, "", style = label.style_circle, color = color.new(colDir(ev4), 55), size = size.tiny, tooltip = tip)
     guardarMarca(lb)
-    sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, close, riesgo))
+    sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, ci4, riesgo))
     if alineado and a4 and barstate.isconfirmed
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · objetivo " + f(tg4) + " · invalidación " + f(in4) + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
@@ -286,6 +249,60 @@ if hSt == 1
         hSt := 2
     else if hDir == 1 ? close < hInv : close > hInv
         hSt := 3
+
+// ───────────────────────── Resolver CRT abiertos ─────────────────────────
+// Resolver los CRT abiertos (objetivo antes que invalidación en la misma vela)
+if sets.size() > 0
+    for i = sets.size() - 1 to 0
+        Set s = sets.get(i)
+        bool tg = s.dir == 1 ? high >= s.tgt : low <= s.tgt
+        bool iv = s.dir == 1 ? close < s.inv : close > s.inv
+        // Operación: entrada al cierre de la vela 2, stop en su mecha (−1R), objetivo el extremo opuesto.
+        // Si en la misma vela de H1 se tocan stop y objetivo, cuenta como pérdida (criterio conservador).
+        if not s.rDone and s.ries > 0
+            bool sHit = s.dir == 1 ? low <= s.inv : high >= s.inv
+            bool tHit = s.dir == 1 ? high >= s.tgt : low <= s.tgt
+            if sHit or tHit
+                float res = sHit ? -1.0 : (s.tgt - s.ent) * s.dir / s.ries
+                s.rDone := true
+                if s.tipo == 0
+                    dR += res
+                else if s.tipo == 1
+                    aR += res
+                    if s.star
+                        sR += res
+                    if s.clave
+                        kR += res
+                else
+                    nR += res
+        if tg or iv
+            if s.tipo == 0
+                dOk += tg ? 1 : 0
+                dKo += tg ? 0 : 1
+                diaTot.set(s.dia, diaTot.get(s.dia) + 1)
+                if tg
+                    diaOk.set(s.dia, diaOk.get(s.dia) + 1)
+            else if s.tipo == 1
+                aOk += tg ? 1 : 0
+                aKo += tg ? 0 : 1
+                if s.star
+                    sOk += tg ? 1 : 0
+                    sKo += tg ? 0 : 1
+                if s.clave
+                    kOk += tg ? 1 : 0
+                    kKo += tg ? 0 : 1
+            else
+                nOk += tg ? 1 : 0
+                nKo += tg ? 0 : 1
+            if not na(s.lb) and s.txt != ""
+                label.set_text(s.lb, s.txt + (tg ? " ✓" : " ✗"))
+                if not tg
+                    label.set_color(s.lb, color.new(chart.fg_color, 75))
+            if aRes and s.tipo <= 1 and barstate.isconfirmed
+                alert("CRT Ritmo · " + syminfo.ticker + " · " + s.txt + (tg ? " → objetivo ✓ " + f(s.tgt) : " → invalidado ✗ " + f(s.inv)), alert.freq_once_per_bar_close)
+            sets.remove(i)
+while sets.size() > 80
+    sets.shift()
 
 // ───────────────────────── Frecuencia: ¿se cumple la frase? ─────────────────────────
 int  tW = time("W")
