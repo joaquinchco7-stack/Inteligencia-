@@ -166,13 +166,15 @@ def revisar(a, ventana_min, historial=False):
             continue
         ries = abs(x["c2"] - x["inv"])
         rr = abs(x["tgt"] - x["c2"]) / ries if ries > 0 else None
+        mid = (x["crh"] + x["crl"]) / 2
+        tp1 = mid if ((x["dir"] == 1 and mid > x["c2"]) or (x["dir"] == -1 and mid < x["c2"])) else (x["c2"] + x["tgt"]) / 2
         hny = datetime.fromtimestamp(x["ini2"], NY).hour
         har = datetime.fromtimestamp(x["ini2"], AR).hour
         clave = a["clave"] and hny in (1, 5, 9)
         alertas.append(
             f"{a['nombre']} · CRT 4H {flecha(x['dir'])} alineado con el diario"
             f"{' y el semanal ★' if star else ''}{' · vela clave' if clave else ''} · vela {har:02d}h AR · "
-            f"objetivo {fmt(x['tgt'])} · invalidación {fmt(x['inv'])}"
+            f"Entrada 2 {fmt(x['c2'])} · Liquidez/SL {fmt(x['inv'])} · TP1 {fmt(tp1)} · TP2 {fmt(x['tgt'])}"
             f"{f' · R:R 1:{rr:.1f}' if rr else ''} · ✓ buscá tu entrada")
 
     # resumen del estado actual (para el informe, no es alerta)
