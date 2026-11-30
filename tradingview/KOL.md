@@ -61,3 +61,17 @@ Archivo: `crt_alineacion_htf.pine`.
 - **Velas proyectadas** a la derecha del gráfico para M, W, D y H4, con su CRH y su CRL.
 
 Para que se vea H4, el gráfico tiene que estar en H1 o en una temporalidad menor.
+
+---
+
+# CRT Scalp · Sesiones de Londres y NY
+Archivo: `crt_scalp_sesiones.pine`.
+
+- **Cascadas cortas** (sesgo → gatillo):
+  - **H1 → M15**: gráfico en 5m.
+  - **M15 → M5**: gráfico en 1m.
+  - **H4 → H1**: gráfico en 15m.
+- **El setup solo cuenta si el gatillo se confirma dentro de la sesión.** Por defecto, Londres es de 02:00 a 05:00 y Nueva York de 07:00 a 11:00, hora de NY; en Argentina, de 04:00 a 07:00 y de 09:00 a 13:00.
+- **Filtro opcional**: la temporalidad mayor (H4, o el Diario en H4 → H1) no puede ir en contra.
+- **Rango de Asia** (máximo y mínimo): es la liquidez que Londres suele ir a barrer.
+- En cada setup aparece una etiqueta (por ejemplo "LON ▲ H1→M15"), con el objetivo en línea discontinua y la invalidación en línea punteada, y llega un aviso.

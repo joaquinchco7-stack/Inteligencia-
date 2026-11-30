@@ -1,0 +1,198 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════
+//  CRT Scalp · Sesiones de Londres y Nueva York
+//  Solo indicador. No da entradas: marca cuándo hay una cascada CRT corta
+//  alineada DENTRO de la sesión de Londres o de Nueva York.
+//
+//  Cascada (sesgo → gatillo):
+//   · Scalp         H1  → M15   (gráfico recomendado: 5m)
+//   · Scalp rápido  M15 → M5    (gráfico recomendado: 1m)
+//   · Intradía      H4  → H1    (gráfico recomendado: 15m)
+//  Setup = el sesgo tiene un CRT confirmado activo y el gatillo confirma un CRT
+//  en la misma dirección, DESPUÉS del sesgo, y la confirmación cae en sesión.
+//  Filtro opcional: la TF mayor (H4 o D) no puede estar en contra.
+//
+//  Rango de Asia: máximo y mínimo de la sesión asiática = liquidez que
+//  Londres suele ir a barrer.
+//  Horarios en hora de Nueva York (Argentina = NY + 2 h en invierno boreal).
+//  Apto para BTC y XAUUSD.
+// ═══════════════════════════════════════════════════════════════════════
+indicator("CRT Scalp · Sesiones Londres y NY", "CRT Scalp", overlay = true, max_lines_count = 200, max_labels_count = 200)
+
+// ───────────────────────── Ajustes ─────────────────────────
+string G1 = "Modelo"
+string modo   = input.string("Scalp · H1 → M15", "Cascada", options = ["Scalp · H1 → M15", "Scalp rápido · M15 → M5", "Intradía · H4 → H1"], group = G1, tooltip = "Sesgo → Gatillo. Gráfico recomendado: 5m, 1m y 15m respectivamente.", display = display.none)
+bool   fMayor = input.bool(true, "Exigir que la TF mayor no esté en contra", group = G1, tooltip = "H1→M15 y M15→M5 miran el H4. H4→H1 mira el Diario. Si la TF mayor tiene dirección contraria, no se marca el setup.", display = display.none)
+string vig    = input.string("Hasta objetivo o invalidación", "Vigencia del CRT", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, display = display.none)
+
+string G2 = "Sesiones (hora de Nueva York)"
+bool   verLon = input.bool(true, "Londres", inline = "l", group = G2, display = display.none)
+string sLon   = input.session("0200-0500", "", inline = "l", group = G2, display = display.none)
+bool   verNY  = input.bool(true, "Nueva York", inline = "n", group = G2, display = display.none)
+string sNY    = input.session("0700-1100", "", inline = "n", group = G2, display = display.none)
+bool   sombra = input.bool(true, "Sombrear sesiones", group = G2, display = display.none)
+bool   verAsia = input.bool(true, "Rango de Asia", inline = "a", group = G2, display = display.none)
+string sAsia  = input.session("2000-2359", "", inline = "a", group = G2, display = display.none)
+
+string G3 = "Vista"
+int    nMax = input.int(6, "Setups visibles", minval = 1, maxval = 30, group = G3, display = display.none)
+color  cUp  = input.color(#26A69A, "Alcista", inline = "c", group = G3, display = display.none)
+color  cDn  = input.color(#EF5350, "Bajista", inline = "c", group = G3, display = display.none)
+string posP = input.string("Arriba derecha", "Panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda", "Oculto"], group = G3, display = display.none)
+string tamP = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G3, display = display.none)
+
+bool aSet = input.bool(true, "Avisar cada setup en sesión", group = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')", display = display.none)
+
+// ───────────────────────── Temporalidades del modelo ─────────────────────────
+string TS  = modo == "Scalp · H1 → M15" ? "60"  : modo == "Scalp rápido · M15 → M5" ? "15" : "240"
+string TG  = modo == "Scalp · H1 → M15" ? "15"  : modo == "Scalp rápido · M15 → M5" ? "5"  : "60"
+string TM  = modo == "Intradía · H4 → H1" ? "D" : "240"
+string nS  = modo == "Scalp · H1 → M15" ? "H1"  : modo == "Scalp rápido · M15 → M5" ? "M15" : "H4"
+string nG  = modo == "Scalp · H1 → M15" ? "M15" : modo == "Scalp rápido · M15 → M5" ? "M5"  : "H1"
+string nM  = modo == "Intradía · H4 → H1" ? "D" : "H4"
+string nGr = modo == "Scalp · H1 → M15" ? "5m"  : modo == "Scalp rápido · M15 → M5" ? "1m" : "15m"
+bool SOLO3 = vig == "Solo durante la vela 3"
+
+f(float x) =>
+    str.tostring(x, format.mintick)
+
+// ───────────────────────── Motor CRT por temporalidad ─────────────────────────
+// tipo: 1 = CRT confirmado activo · 2 = en formación · 0 = sin dirección
+analizar(string tf) =>
+    [h1, l1, h2, l2, c2, t2] = request.security(syminfo.tickerid, tf, [high[2], low[2], high[1], low[1], close[1], time[1]], lookahead = barmerge.lookahead_on)
+    bool ok   = timeframe.in_seconds() < timeframe.in_seconds(tf)
+    int  tCur = time(tf)
+    var float cH = na
+    var float cL = na
+    if tCur != tCur[1]
+        cH := high
+        cL := low
+    else
+        cH := math.max(nz(cH, high), high)
+        cL := math.min(nz(cL, low), low)
+
+    int crt = na(h1) or na(h2) ? 0 : l2 < l1 and h2 <= h1 and c2 > l1 and c2 < h1 ? 1 : h2 > h1 and l2 >= l1 and c2 < h1 and c2 > l1 ? -1 : 0
+    var int   kDir = 0
+    var float kTgt = na
+    var float kInv = na
+    var int   kSt  = 0
+    var int   kT   = na
+    if not na(t2) and t2 != t2[1]
+        if crt != 0
+            kDir := crt
+            kTgt := crt == 1 ? h1 : l1
+            kInv := crt == 1 ? l2 : h2
+            kSt  := 1
+            kT   := time
+        else if kSt == 1 and SOLO3
+            kSt := 4
+    if kSt == 1
+        if kDir == 1 ? high >= kTgt : low <= kTgt
+            kSt := 2
+        else if kDir == 1 ? close < kInv : close > kInv
+            kSt := 3
+
+    bool sH   = not na(h2) and cH > h2
+    bool sL   = not na(l2) and cL < l2
+    int  vivo = sH and not sL and close < h2 ? -1 : sL and not sH and close > l2 ? 1 : 0
+    int   dir  = not ok ? 0 : kSt == 1 ? kDir : vivo
+    int   tipo = not ok ? 0 : kSt == 1 ? 1 : vivo != 0 ? 2 : 0
+    float obj  = tipo == 1 ? kTgt : tipo == 2 ? (vivo == 1 ? h2 : l2) : na
+    float inv  = tipo == 1 ? kInv : na
+    [ok, dir, tipo, obj, inv, kT]
+
+[okS, dS, tS, oS, iS, kS] = analizar(TS)
+[okG, dG, tG, oG, iG, kG] = analizar(TG)
+[okM, dM, tM, oM, iM, kM] = analizar(TM)
+
+colDir(int d) =>
+    d == 1 ? cUp : d == -1 ? cDn : color.new(chart.fg_color, 50)
+
+// ───────────────────────── Sesiones ─────────────────────────
+bool enLon = verLon and not na(time(timeframe.period, sLon, "America/New_York"))
+bool enNY  = verNY  and not na(time(timeframe.period, sNY,  "America/New_York"))
+bool enSes = enLon or enNY
+string nSes = enLon ? "LON" : enNY ? "NY" : ""
+bgcolor(sombra and enLon ? color.new(#2962FF, 93) : sombra and enNY ? color.new(#FF9800, 93) : na, title = "Sesiones")
+
+// ───────────────────────── Rango de Asia ─────────────────────────
+bool enAsia = verAsia and not na(time(timeframe.period, sAsia, "America/New_York"))
+var float aH  = na
+var float aL  = na
+var int   aB  = na
+var line  lAH = na
+var line  lAL = na
+var label tAH = na
+var label tAL = na
+if enAsia and not enAsia[1]
+    aH := high
+    aL := low
+    aB := bar_index
+else if enAsia
+    aH := math.max(aH, high)
+    aL := math.min(aL, low)
+if verAsia and not enAsia and enAsia[1] and not na(aH)
+    line.delete(lAH)
+    line.delete(lAL)
+    label.delete(tAH)
+    label.delete(tAL)
+    color ca = color.new(chart.fg_color, 40)
+    lAH := line.new(aB, aH, bar_index + 1, aH, extend = extend.right, color = ca, style = line.style_dashed)
+    lAL := line.new(aB, aL, bar_index + 1, aL, extend = extend.right, color = ca, style = line.style_dashed)
+    tAH := label.new(aB, aH, "Asia H", style = label.style_label_lower_left, color = color.new(color.white, 100), textcolor = ca, size = size.tiny)
+    tAL := label.new(aB, aL, "Asia L", style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = ca, size = size.tiny)
+
+// ───────────────────────── Setup: cascada sesgo → gatillo en sesión ─────────────────────────
+bool mayorOK = not fMayor or dM != -dG
+bool alin    = tS == 1 and tG == 1 and dS == dG and not na(kS) and not na(kG) and kG >= kS and mayorOK
+bool nuevo   = alin and not alin[1]
+
+var array<label> marcas = array.new<label>()
+var array<line>  lineas = array.new<line>()
+var string ultTxt = "—"
+var int    ultDir = 0
+
+if nuevo and enSes
+    color c = colDir(dG)
+    string txt = nSes + " " + (dG == 1 ? "▲ " : "▼ ") + nS + "→" + nG
+    marcas.push(label.new(bar_index, dG == 1 ? low : high, txt, style = dG == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 15), textcolor = color.white, size = size.small, tooltip = "Objetivo " + nG + ": " + f(oG) + "\nObjetivo " + nS + ": " + f(oS) + "\nInvalidación: " + f(iG)))
+    lineas.push(line.new(bar_index, oG, bar_index + 20, oG, color = color.new(c, 20), style = line.style_dashed, width = 2))
+    lineas.push(line.new(bar_index, iG, bar_index + 20, iG, color = color.new(chart.fg_color, 40), style = line.style_dotted))
+    while marcas.size() > nMax
+        label.delete(marcas.shift())
+    while lineas.size() > nMax * 2
+        line.delete(lineas.shift())
+    ultTxt := nSes + " " + (dG == 1 ? "▲" : "▼") + " · Obj " + f(oG) + " · Inv " + f(iG)
+    ultDir := dG
+    if aSet and barstate.isconfirmed
+        alert("CRT Scalp · " + syminfo.ticker + " · " + txt + " · objetivo " + f(oG) + " (" + nS + ": " + f(oS) + ") · invalidación " + f(iG), alert.freq_once_per_bar_close)
+
+// ───────────────────────── Panel ─────────────────────────
+pos() =>
+    switch posP
+        "Abajo derecha"    => position.bottom_right
+        "Abajo izquierda"  => position.bottom_left
+        "Arriba izquierda" => position.top_left
+        => position.top_right
+
+var table tb = table.new(pos(), 2, 7, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+
+estTxt(bool ok, int d, int tipo, float obj) =>
+    not ok ? "TF ≤ gráfico" : tipo == 0 ? "Sin dirección" : (d == 1 ? "▲ " : "▼ ") + (tipo == 1 ? "CRT confirmado" : "En formación") + (na(obj) ? "" : " · Obj " + f(obj))
+
+celda(int r, string k, string v, color cv, string ts) =>
+    table.cell(tb, 0, r, k, text_color = color.new(chart.fg_color, 40), text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 1, r, v, text_color = cv, text_size = ts, text_halign = text.align_left)
+
+if posP != "Oculto" and barstate.islast
+    string ts = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
+    color  fg = chart.fg_color
+    color  dm = color.new(fg, 55)
+    string sTxt = enLon ? "Londres ✓" : enNY ? "Nueva York ✓" : "Fuera de sesión"
+    celda(0, "Sesión", sTxt, enSes ? fg : dm, ts)
+    celda(1, "Sesgo " + nS, estTxt(okS, dS, tS, oS), dS != 0 ? colDir(dS) : dm, ts)
+    celda(2, "Gatillo " + nG, estTxt(okG, dG, tG, oG), dG != 0 ? colDir(dG) : dm, ts)
+    celda(3, "Filtro " + nM, not fMayor ? "Apagado" : dM == 0 ? "Neutral (no molesta)" : (dM == 1 ? "▲ " : "▼ ") + (tM == 1 ? "CRT" : "en formación"), fMayor and dM != 0 ? colDir(dM) : dm, ts)
+    celda(4, "Último setup", ultTxt, ultDir != 0 ? colDir(ultDir) : dm, ts)
+    string paso = not okG ? "Poné el gráfico en " + nGr : alin and enSes ? "✓ Setup activo en sesión → buscá tu entrada a favor" : alin ? "Alineado, pero fuera de sesión → esperar" : not enSes ? "Fuera de sesión → esperá Londres (02–05 NY) o NY (07–11 NY)" : tS != 1 ? "Esperá un CRT confirmado en " + nS : not mayorOK ? nM + " en contra → no operar" : "Sesgo " + (dS == 1 ? "▲ " : "▼ ") + nS + " · esperá CRT " + (dS == 1 ? "▲" : "▼") + " en " + nG
+    celda(5, "PASO", paso, alin and enSes ? colDir(dG) : fg, ts)
