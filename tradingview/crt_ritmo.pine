@@ -1,0 +1,209 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════
+//  CRT Ritmo · "Un CRT diario cada semana, un CRT de 4H cada día"
+//  Solo indicador. No da entradas.
+//
+//  · SEMANA: marca cada CRT diario confirmado (la vela 2 barrió UN extremo
+//    de la vela 1 y cerró adentro). Ese CRT es el plan de la semana.
+//  · DÍA:    marca cada CRT de 4H confirmado. Si va en la misma dirección
+//    que el CRT diario activo → ✓ alineado (el movimiento del día).
+//  · Opcional: solo CRT de 4H cuya vela 2 abre a la 1, 5 o 9 de NY
+//    (velas clave; aplica al oro/forex, no a BTC).
+//  · Estadística del historial cargado: cuántas semanas tuvieron un CRT
+//    diario y cuántos días tuvieron un CRT de 4H (y alineado).
+//  Gráfico recomendado: H1 o 15m. Apto para BTC y XAUUSD.
+// ═══════════════════════════════════════════════════════════════════════
+indicator("CRT Ritmo · Diario cada semana, 4H cada día", "CRT Ritmo", overlay = true, max_labels_count = 300, max_lines_count = 100)
+
+// ───────────────────────── Ajustes ─────────────────────────
+string G1 = "Reglas"
+string vig       = input.string("Hasta objetivo o invalidación", "Vigencia del CRT", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, display = display.none)
+bool   soloClave = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. En el oro (OANDA) las velas de 4H abren a esas horas. En BTC abren a otras horas (3, 7, 11 NY): dejalo apagado.", display = display.none)
+bool   soloAlin  = input.bool(false, "Marcar solo los CRT de 4H alineados con el diario", group = G1, display = display.none)
+
+string G2 = "Vista"
+bool   verObjD = input.bool(true, "Objetivo del CRT diario", group = G2, display = display.none)
+color  cUp  = input.color(#26A69A, "Alcista", inline = "c", group = G2, display = display.none)
+color  cDn  = input.color(#EF5350, "Bajista", inline = "c", group = G2, display = display.none)
+int    nMax = input.int(40, "Marcas de 4H visibles", minval = 5, maxval = 150, group = G2, display = display.none)
+string posP = input.string("Arriba derecha", "Panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda", "Oculto"], group = G2, display = display.none)
+string tamP = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
+
+string GA = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')"
+bool aD = input.bool(true, "Nuevo CRT diario", group = GA, display = display.none)
+bool a4 = input.bool(true, "CRT de 4H alineado con el diario", group = GA, display = display.none)
+
+bool SOLO3 = vig == "Solo durante la vela 3"
+
+f(float x) =>
+    str.tostring(x, format.mintick)
+
+colDir(int d) =>
+    d == 1 ? cUp : d == -1 ? cDn : color.new(chart.fg_color, 50)
+
+flecha(int d) =>
+    d == 1 ? "▲" : d == -1 ? "▼" : "•"
+
+diaTxt(int t) =>
+    int w = dayofweek(t, "America/New_York")
+    w == dayofweek.monday ? "lun" : w == dayofweek.tuesday ? "mar" : w == dayofweek.wednesday ? "mié" : w == dayofweek.thursday ? "jue" : w == dayofweek.friday ? "vie" : w == dayofweek.saturday ? "sáb" : "dom"
+
+// ───────────────────────── Motor CRT ─────────────────────────
+// ev = dirección del CRT que se confirma en esta vela (0 si no hay)
+crtTF(string tf) =>
+    [h1, l1, h2, l2, c2, t2] = request.security(syminfo.tickerid, tf, [high[2], low[2], high[1], low[1], close[1], time[1]], lookahead = barmerge.lookahead_on)
+    bool ok    = timeframe.in_seconds() < timeframe.in_seconds(tf)
+    bool nueva = not na(t2) and t2 != t2[1]
+    int  crt   = na(h1) or na(h2) ? 0 : l2 < l1 and h2 <= h1 and c2 > l1 and c2 < h1 ? 1 : h2 > h1 and l2 >= l1 and c2 < h1 and c2 > l1 ? -1 : 0
+    int  ev    = ok and nueva ? crt : 0
+    float tgt  = crt == 1 ? h1 : l1
+    float inv  = crt == 1 ? l2 : h2
+    [ok, ev, nueva, tgt, inv, t2]
+
+[okD, evD, nuevaD, tgD, inD, t2D] = crtTF("D")
+[ok4, ev4r, nueva4, tg4, in4, t24] = crtTF("240")
+
+// ───────────────────────── CRT diario: el plan de la semana ─────────────────────────
+var int    dDir = 0
+var float  dTgt = na
+var float  dInv = na
+var int    dSt  = 0          // 1 activo · 2 objetivo ✓ · 3 invalidado · 4 venció
+var string dDia = ""
+var line   dLin = na
+var label  dLab = na
+
+if nuevaD and okD
+    if evD != 0
+        line.set_extend(dLin, extend.none)
+        dDir := evD
+        dTgt := tgD
+        dInv := inD
+        dSt  := 1
+        dDia := diaTxt(t2D)
+        color c = colDir(evD)
+        dLab := label.new(bar_index, evD == 1 ? low : high, "CRT D " + flecha(evD) + " (" + dDia + ")", style = evD == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 10), textcolor = color.white, size = size.normal, tooltip = "CRT diario: el plan de la semana\nObjetivo: " + f(tgD) + "\nInvalidación: " + f(inD))
+        if verObjD
+            dLin := line.new(bar_index, tgD, bar_index + 1, tgD, extend = extend.right, color = color.new(c, 20), style = line.style_dashed, width = 2)
+        if aD and barstate.isconfirmed
+            alert("CRT Ritmo · " + syminfo.ticker + " · CRT DIARIO " + (evD == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " · objetivo " + f(tgD) + " · invalidación " + f(inD), alert.freq_once_per_bar_close)
+    else if dSt == 1 and SOLO3
+        dSt := 4
+        line.set_extend(dLin, extend.none)
+
+if dSt == 1
+    if dDir == 1 ? high >= dTgt : low <= dTgt
+        dSt := 2
+        line.set_extend(dLin, extend.none)
+        line.set_x2(dLin, bar_index)
+        label.set_text(dLab, "CRT D " + flecha(dDir) + " (" + dDia + ") ✓")
+    else if dDir == 1 ? close < dInv : close > dInv
+        dSt := 3
+        line.set_extend(dLin, extend.none)
+        line.set_x2(dLin, bar_index)
+        label.set_text(dLab, "CRT D " + flecha(dDir) + " (" + dDia + ") ✗")
+
+// ───────────────────────── CRT de 4H: el movimiento del día ─────────────────────────
+int  hNY   = na(t24) ? -1 : hour(t24, "America/New_York")
+bool clave = hNY == 1 or hNY == 5 or hNY == 9
+int  ev4   = ev4r != 0 and (not soloClave or clave) ? ev4r : 0
+
+var int    hDir = 0
+var float  hTgt = na
+var float  hInv = na
+var int    hSt  = 0
+var string hHora = ""
+var bool   hAli = false
+var array<label> marcas = array.new<label>()
+
+if ev4 != 0
+    bool alineado = dSt == 1 and ev4 == dDir
+    hDir  := ev4
+    hTgt  := tg4
+    hInv  := in4
+    hSt   := 1
+    hHora := str.format("{0,number,00}:00 NY", hNY)
+    hAli  := alineado
+    if alineado or not soloAlin
+        color c = alineado ? colDir(ev4) : color.new(chart.fg_color, 55)
+        marcas.push(label.new(bar_index, ev4 == 1 ? low : high, "4H " + flecha(ev4) + (alineado ? " ✓" : ""), style = ev4 == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, alineado ? 15 : 80), textcolor = alineado ? color.white : c, size = size.small, tooltip = "CRT de 4H (vela 2 abre " + hHora + ")" + (alineado ? "\nAlineado con el CRT diario ✓" : "\nNo alineado con el diario") + "\nObjetivo: " + f(tg4) + "\nInvalidación: " + f(in4)))
+        while marcas.size() > nMax
+            label.delete(marcas.shift())
+    if alineado and a4 and barstate.isconfirmed
+        alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el CRT diario ✓ · objetivo " + f(tg4) + " · invalidación " + f(in4), alert.freq_once_per_bar_close)
+
+if hSt == 1
+    if hDir == 1 ? high >= hTgt : low <= hTgt
+        hSt := 2
+    else if hDir == 1 ? close < hInv : close > hInv
+        hSt := 3
+
+// ───────────────────────── Estadística: ¿se cumple la frase? ─────────────────────────
+int  tW = time("W")
+int  tD = time("D")
+var int semanas  = 0
+var int semConD  = 0
+var int crtSem   = 0
+var int dias     = 0
+var int diasCon4 = 0
+var int diasAli  = 0
+var int crt4Hoy  = 0
+var bool aliHoy  = false
+var bool primeraSem = true
+var bool primerDia  = true
+
+if not na(tW) and tW != tW[1]
+    if not primeraSem
+        semanas += 1
+        semConD += crtSem > 0 ? 1 : 0
+    primeraSem := false
+    crtSem := 0
+if not na(tD) and tD != tD[1]
+    if not primerDia
+        dias += 1
+        diasCon4 += crt4Hoy > 0 ? 1 : 0
+        diasAli  += aliHoy ? 1 : 0
+    primerDia := false
+    crt4Hoy := 0
+    aliHoy  := false
+if evD != 0
+    crtSem += 1
+if ev4 != 0
+    crt4Hoy += 1
+    aliHoy := aliHoy or (dSt == 1 and ev4 == dDir)
+
+// ───────────────────────── Panel ─────────────────────────
+pos() =>
+    switch posP
+        "Abajo derecha"    => position.bottom_right
+        "Abajo izquierda"  => position.bottom_left
+        "Arriba izquierda" => position.top_left
+        => position.top_right
+
+var table tb = table.new(pos(), 2, 6, bgcolor = color.new(chart.bg_color, 10), border_color = color.new(chart.fg_color, 85), border_width = 1, frame_color = color.new(chart.fg_color, 70), frame_width = 1)
+
+celda(int r, string k, string v, color cv, string ts) =>
+    table.cell(tb, 0, r, k, text_color = color.new(chart.fg_color, 40), text_size = ts, text_halign = text.align_left)
+    table.cell(tb, 1, r, v, text_color = cv, text_size = ts, text_halign = text.align_left)
+
+estado(int st) =>
+    st == 1 ? "Activo" : st == 2 ? "Objetivo ✓" : st == 3 ? "Invalidado ✗" : st == 4 ? "Venció" : ""
+
+if posP != "Oculto" and barstate.islast
+    string ts = tamP == "Muy chico" ? size.tiny : tamP == "Chico" ? size.small : size.normal
+    color  fg = chart.fg_color
+    color  dm = color.new(fg, 55)
+
+    string sTxt = not okD ? "Bajá el gráfico a H4 o menos" : dDir == 0 ? "Todavía sin CRT diario" : "CRT D " + flecha(dDir) + " (" + dDia + ") · Obj " + f(dTgt) + " · " + estado(dSt) + (crtSem == 0 and dSt == 1 ? " (de la semana pasada)" : "")
+    celda(0, "Semana", sTxt, dDir != 0 and dSt == 1 ? colDir(dDir) : dm, ts)
+
+    string hTxt = not ok4 ? "Bajá el gráfico a H1 o menos" : crt4Hoy == 0 ? "Todavía sin CRT de 4H hoy" : "CRT 4H " + flecha(hDir) + " (" + hHora + ") · " + (hAli ? "✓ alineado" : "no alineado") + " · Obj " + f(hTgt) + " · " + estado(hSt)
+    celda(1, "Hoy", hTxt, crt4Hoy > 0 and hSt == 1 ? (hAli ? colDir(hDir) : fg) : dm, ts)
+
+    string plan = dSt != 1 ? "Sin CRT diario activo → esperá el de la semana" : crt4Hoy > 0 and hAli and hSt == 1 ? "✓ Diario " + flecha(dDir) + " + 4H " + flecha(hDir) + " → buscá tu entrada a favor" : "Diario " + flecha(dDir) + " activo → esperá un CRT de 4H " + flecha(dDir) + " hoy"
+    celda(2, "Plan", plan, dSt == 1 and crt4Hoy > 0 and hAli and hSt == 1 ? colDir(dDir) : fg, ts)
+
+    string e1 = semanas == 0 ? "—" : str.tostring(semConD) + "/" + str.tostring(semanas) + " semanas con CRT diario (" + str.tostring(math.round(100.0 * semConD / semanas)) + "%)"
+    string e2 = dias == 0 ? "—" : str.tostring(diasCon4) + "/" + str.tostring(dias) + " días con CRT 4H (" + str.tostring(math.round(100.0 * diasCon4 / dias)) + "%) · alineados: " + str.tostring(diasAli)
+    celda(3, "Semanas", e1, fg, ts)
+    celda(4, "Días", e2, fg, ts)
+    celda(5, "Regla", "Un CRT diario cada semana. Un CRT de 4H cada día.", color.new(fg, 35), ts)

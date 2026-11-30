@@ -75,3 +75,18 @@ Archivo: `crt_scalp_sesiones.pine`.
 - **Filtro opcional**: la temporalidad mayor (H4, o el Diario en H4 → H1) no puede ir en contra.
 - **Rango de Asia** (máximo y mínimo): es la liquidez que Londres suele ir a barrer.
 - En cada setup aparece una etiqueta (por ejemplo "LON ▲ H1→M15"), con el objetivo en línea discontinua y la invalidación en línea punteada, y llega un aviso.
+
+---
+
+# CRT Ritmo · "Un CRT diario cada semana, un CRT de 4H cada día"
+Archivo: `crt_ritmo.pine`. Gráfico recomendado: H1 o 15m.
+
+- **CRT diario**: se marca con la etiqueta "CRT D ▲ (mar)" y su objetivo se dibuja con una línea discontinua. Es el plan de la semana.
+- **CRT de 4H**: se marca con la etiqueta "4H ▲". Si va en la misma dirección que el CRT diario activo, aparece como **✓ alineado**: es el movimiento del día.
+- **Opcional**: tomar solo los CRT de 4H cuya vela 2 abre a la 1, 5 o 9 de Nueva York (aplica al oro, no a BTC).
+- **Panel**:
+  - **Semana**: el CRT diario.
+  - **Hoy**: el CRT de 4H.
+  - **Plan**: qué hacer ahora.
+  - **Estadística** del historial cargado: en qué porcentaje de semanas hubo un CRT diario y en qué porcentaje de días hubo un CRT de 4H.
+- **Avisos**: cuando se forma un CRT diario nuevo y cuando aparece un CRT de 4H alineado con él.
