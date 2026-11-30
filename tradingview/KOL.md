@@ -79,14 +79,24 @@ Archivo: `crt_scalp_sesiones.pine`.
 ---
 
 # CRT Ritmo · "Un CRT diario cada semana, un CRT de 4H cada día"
-Archivo: `crt_ritmo.pine`. Gráfico recomendado: H1 o 15m.
+Archivo: `crt_ritmo.pine`. Gráfico recomendado: H1.
 
-- **CRT diario**: se marca con la etiqueta "CRT D ▲ (mar)" y su objetivo se dibuja con una línea discontinua. Es el plan de la semana.
-- **CRT de 4H**: se marca con la etiqueta "4H ▲". Si va en la misma dirección que el CRT diario activo, aparece como **✓ alineado**: es el movimiento del día.
-- **Opcional**: tomar solo los CRT de 4H cuya vela 2 abre a la 1, 5 o 9 de Nueva York (aplica al oro, no a BTC).
-- **Panel**:
-  - **Semana**: el CRT diario.
-  - **Hoy**: el CRT de 4H.
-  - **Plan**: qué hacer ahora.
-  - **Estadística** del historial cargado: en qué porcentaje de semanas hubo un CRT diario y en qué porcentaje de días hubo un CRT de 4H.
-- **Avisos**: cuando se forma un CRT diario nuevo y cuando aparece un CRT de 4H alineado con él.
+- **CRT diario** ("CRT D ▲ (mar)"): es el plan de la semana. Su objetivo se dibuja con una línea discontinua.
+- **CRT de 4H**:
+  - **Con color**: va alineado con el CRT diario activo.
+  - **★**: además el semanal va a favor.
+  - **Punto gris**: no está alineado.
+- **Resultado**: cada CRT se sigue hasta el objetivo (✓) o la invalidación (✗).
+- **Panel completo**:
+  - **Semanal**, **Semana**, **Hoy** y **Plan**.
+  - **Frecuencia**: qué porcentaje de semanas tuvo un CRT diario y qué porcentaje de días tuvo un CRT de 4H.
+  - **Acierto CRT D.**
+  - **Acierto 4H alineado**, con el R:R medio.
+  - **Acierto 4H alineado con ★** y **en velas clave** (1, 5 y 9 de NY).
+  - **Acierto 4H no alineado**, para comparar.
+  - **Mejor día de la semana** para el CRT diario.
+- **Panel compacto**: solo lo esencial.
+- **Avisos**:
+  - Nuevo CRT diario.
+  - CRT de 4H alineado (indica ★, vela clave y R:R).
+  - Opcional: el resultado de cada uno.
