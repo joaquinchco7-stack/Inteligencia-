@@ -442,10 +442,17 @@ if pModo != "Oculto" and barstate.islast
         string cD = not okD ? "Bajá a H1" : dDir == 0 or dSt != 1 ? "Sin CRT activo" : flecha(dDir) + " Obj " + f(dTgt)
         string c4 = not ok4 ? "Bajá a H1" : crt4Hoy == 0 or hSt != 1 ? "Sin CRT hoy" : flecha(hDir) + (hStar ? "★" : "") + (hAli ? " alineado" : " no alin.")
         bool   ya = dSt == 1 and crt4Hoy > 0 and hAli and hSt == 1
-        string cP = dSt != 1 ? "Esperá el CRT D" : ya ? "✓ Buscá entrada " + flecha(dDir) : "Esperá 4H " + flecha(dDir)
+        string cP = dSt != 1 ? "Esperá el CRT D" : ya ? "✓ Buscá entrada " + flecha(dDir) + (hStar ? " ★" : "") : "Esperá 4H " + flecha(dDir)
+        // datos esenciales, en filas cortas
+        string cW = not okW ? "—" : wSt == 1 ? flecha(wDir) + " Obj " + f(wTgt) : "Sin CRT"
+        cD += dSt == 1 ? " · Inv " + f(dInv) + " (" + dDia + ")" : ""
+        c4 += crt4Hoy > 0 and hSt == 1 ? (na(hRR) ? "" : " · 1:" + str.tostring(hRR, "#.#")) + " · vela " + str.format("{0,number,00}", hour(t24, "America/Argentina/Buenos_Aires")) + "h AR" : ""
+        string cA = aOk + aKo == 0 ? "—" : str.tostring(math.round(100.0 * aOk / (aOk + aKo))) + "% · Ø " + (aR >= 0 ? "+" : "") + str.tostring(aR / (aOk + aKo), "#.##") + "R (" + str.tostring(aOk + aKo) + ")"
+        r := celda(r, "W", cW, wSt == 1 ? colDir(wDir) : dm, ts)
         r := celda(r, "D", cD, dSt == 1 ? colDir(dDir) : dm, ts)
         r := celda(r, "4H", c4, crt4Hoy > 0 and hSt == 1 and hAli ? colDir(hDir) : dm, ts)
         r := celda(r, "Plan", cP, ya ? colDir(dDir) : fg, ts)
+        r := celda(r, "4H alin.", cA, dm, ts)
 
     if full
         string wTxt = not okW ? "—" : wSt == 1 ? flecha(wDir) + " CRT activo · Obj " + f(wTgt) : "Sin CRT semanal activo"
