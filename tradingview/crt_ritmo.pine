@@ -64,6 +64,12 @@ pct(int ok, int ko) =>
     int tot = ok + ko
     tot == 0 ? "—" : str.tostring(ok) + " ✓ / " + str.tostring(ko) + " ✗  (" + str.tostring(math.round(100.0 * ok / tot)) + "%)"
 
+// Igual que pct, más el resultado medio por CRT en R (+ gana, − pierde)
+pctR(int ok, int ko, float sumR) =>
+    int tot = ok + ko
+    float m = tot == 0 ? 0.0 : sumR / tot
+    pct(ok, ko) + (tot == 0 ? "" : " · Ø " + (m >= 0 ? "+" : "") + str.tostring(m, "#.##") + "R")
+
 // ───────────────────────── Motor CRT ─────────────────────────
 // ev = dirección del CRT que se confirma en esta vela (0 si no hay)
 crtTF(string tf) =>
@@ -110,6 +116,8 @@ type Set
     int    dia      // día de la semana (diario)
     label  lb
     string txt
+    float  ent      // entrada estimada (cierre al confirmarse)
+    float  ries     // riesgo = distancia de la entrada a la invalidación
 
 var array<Set> sets = array.new<Set>()
 var array<label> marcas = array.new<label>()
@@ -126,6 +134,12 @@ var int nOk = 0
 var int nKo = 0
 var array<int> diaOk  = array.new<int>(7, 0)
 var array<int> diaTot = array.new<int>(7, 0)
+// Resultado en R de cada categoría (ganancia o pérdida real medida en riesgos)
+var float dR = 0.0
+var float aR = 0.0
+var float sR = 0.0
+var float kR = 0.0
+var float nR = 0.0
 var float rrSum = 0.0
 var int   rrN   = 0
 
@@ -136,22 +150,28 @@ if sets.size() > 0
         bool tg = s.dir == 1 ? high >= s.tgt : low <= s.tgt
         bool iv = s.dir == 1 ? close < s.inv : close > s.inv
         if tg or iv
+            float res = s.ries > 0 ? (tg ? (s.tgt - s.ent) : (close - s.ent)) * s.dir / s.ries : 0.0
             if s.tipo == 0
+                dR  += res
                 dOk += tg ? 1 : 0
                 dKo += tg ? 0 : 1
                 diaTot.set(s.dia, diaTot.get(s.dia) + 1)
                 if tg
                     diaOk.set(s.dia, diaOk.get(s.dia) + 1)
             else if s.tipo == 1
+                aR  += res
                 aOk += tg ? 1 : 0
                 aKo += tg ? 0 : 1
                 if s.star
+                    sR  += res
                     sOk += tg ? 1 : 0
                     sKo += tg ? 0 : 1
                 if s.clave
+                    kR  += res
                     kOk += tg ? 1 : 0
                     kKo += tg ? 0 : 1
             else
+                nR  += res
                 nOk += tg ? 1 : 0
                 nKo += tg ? 0 : 1
             if not na(s.lb) and s.txt != ""
@@ -192,7 +212,7 @@ if nuevaD and okD
         string tx = "CRT D " + flecha(evD) + " (" + dDia + ")"
         label lb = label.new(bar_index, evD == 1 ? low : high, tx, style = evD == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 10), textcolor = color.white, size = sz(tamD), tooltip = "CRT diario: el plan de la semana\nObjetivo: " + f(tgD) + "\nInvalidación: " + f(inD) + (wSt == 1 ? "\nSemanal: " + flecha(wDir) + (wDir == evD ? " a favor ★" : " en contra") : ""))
         guardarMarca(lb)
-        sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx))
+        sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx, close, math.abs(close - inD)))
         if verObjD
             dLin := line.new(bar_index, tgD, bar_index + 1, tgD, extend = extend.right, color = color.new(c, 20), style = line.style_dashed, width = 2)
         if aD and barstate.isconfirmed
@@ -257,7 +277,7 @@ if ev4 != 0
     else if noAli == "Punto"
         lb := label.new(bar_index, ev4 == 1 ? low : high, "", style = label.style_circle, color = color.new(colDir(ev4), 55), size = size.tiny, tooltip = tip)
     guardarMarca(lb)
-    sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx))
+    sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, close, riesgo))
     if alineado and a4 and barstate.isconfirmed
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · objetivo " + f(tg4) + " · invalidación " + f(in4) + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
@@ -344,15 +364,15 @@ if pModo != "Oculto" and barstate.islast
     if full
         string fr = (semanas == 0 ? "—" : "Semanas con CRT D " + str.tostring(math.round(100.0 * semConD / semanas)) + "% (" + str.tostring(semConD) + "/" + str.tostring(semanas) + ")") + (dias == 0 ? "" : " · Días con CRT 4H " + str.tostring(math.round(100.0 * diasCon4 / dias)) + "% · alineados " + str.tostring(diasAli))
         r := celda(r, "Frecuencia", fr, fg, ts)
-        r := celda(r, "Acierto CRT D", pct(dOk, dKo), fg, ts)
+        r := celda(r, "Acierto CRT D", pctR(dOk, dKo, dR), fg, ts)
 
-    string aliTxt = pct(aOk, aKo) + (rrN == 0 ? "" : " · R:R medio 1:" + str.tostring(rrSum / rrN, "#.#"))
+    string aliTxt = pctR(aOk, aKo, aR) + (rrN == 0 ? "" : " · R:R medio 1:" + str.tostring(rrSum / rrN, "#.#"))
     r := celda(r, filtroClave ? "Acierto 4H alin. (clave)" : "Acierto 4H alin.", aliTxt, aOk + aKo == 0 ? dm : fg, ts)
 
     if full
-        r := celda(r, "  con semanal ★", pct(sOk, sKo), sOk + sKo == 0 ? dm : fg, ts)
-        r := celda(r, "  en vela clave", pct(kOk, kKo), kOk + kKo == 0 ? dm : fg, ts)
-        r := celda(r, "4H no alineado", pct(nOk, nKo), dm, ts)
+        r := celda(r, "  con semanal ★", pctR(sOk, sKo, sR), sOk + sKo == 0 ? dm : fg, ts)
+        r := celda(r, "  en vela clave", pctR(kOk, kKo, kR), kOk + kKo == 0 ? dm : fg, ts)
+        r := celda(r, "4H no alineado", pctR(nOk, nKo, nR), dm, ts)
         // Mejor día para el CRT diario (mínimo 3 casos)
         float mejor = -1.0
         int   mi    = -1
