@@ -279,6 +279,7 @@ var float  hTgt  = na
 var float  hInv  = na
 var int    hSt   = 0
 var string hHora = ""
+var string hHoraAR = ""
 var bool   hAli  = false
 var bool   hStar = false
 var float  hRR   = na
@@ -293,6 +294,7 @@ if ev4 != 0
     hInv  := in4
     hSt   := 1
     hHora := str.format("{0,number,00}:00 NY", hNY)
+    hHoraAR := str.format("{0,number,00}h AR", hour(t24, "America/Argentina/Buenos_Aires"))
     hAli  := alineado
     hStar := estrella
     hRR   := rr
@@ -446,7 +448,7 @@ if pModo != "Oculto" and barstate.islast
         // datos esenciales, en filas cortas
         string cW = not okW ? "—" : wSt == 1 ? flecha(wDir) + " Obj " + f(wTgt) : "Sin CRT"
         cD += dSt == 1 ? " · Inv " + f(dInv) + " (" + dDia + ")" : ""
-        c4 += crt4Hoy > 0 and hSt == 1 ? (na(hRR) ? "" : " · 1:" + str.tostring(hRR, "#.#")) + " · vela " + str.format("{0,number,00}", hour(t24, "America/Argentina/Buenos_Aires")) + "h AR" : ""
+        c4 += crt4Hoy > 0 and hSt == 1 ? (na(hRR) ? "" : " · 1:" + str.tostring(hRR, "#.#")) + " · vela " + hHoraAR : ""
         string cA = aOk + aKo == 0 ? "—" : str.tostring(math.round(100.0 * aOk / (aOk + aKo))) + "% · Ø " + (aR >= 0 ? "+" : "") + str.tostring(aR / (aOk + aKo), "#.##") + "R (" + str.tostring(aOk + aKo) + ")"
         r := celda(r, "W", cW, wSt == 1 ? colDir(wDir) : dm, ts)
         r := celda(r, "D", cD, dSt == 1 ? colDir(dDir) : dm, ts)
