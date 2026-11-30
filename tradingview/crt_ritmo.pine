@@ -30,8 +30,9 @@ string tamD    = input.string("Chica", "Etiquetas CRT D", options = ["Muy chica"
 string tam4    = input.string("Muy chica", "Etiquetas CRT 4H", options = ["Muy chica", "Chica", "Normal"], group = G2, display = display.none)
 color  cUp     = input.color(#26A69A, "Alcista", inline = "c", group = G2, display = display.none)
 color  cDn     = input.color(#EF5350, "Bajista", inline = "c", group = G2, display = display.none)
-int    nMax    = input.int(80, "Marcas visibles", minval = 10, maxval = 300, group = G2, display = display.none)
-string pModo   = input.string("Completo", "Panel", options = ["Completo", "Compacto", "Oculto"], group = G2, display = display.none)
+string etq     = input.string("Solo la última", "Etiquetas en el gráfico", options = ["Todas", "Solo la última", "Ninguna"], group = G2, tooltip = "Solo la última: deja únicamente la etiqueta del último CRT diario y la del último de 4H. Ninguna: gráfico limpio, solo líneas CRH · CRL.", display = display.none)
+int    nMax    = input.int(80, "Marcas visibles (con 'Todas')", minval = 10, maxval = 300, group = G2, display = display.none)
+string pModo   = input.string("Celular", "Panel", options = ["Celular", "Compacto", "Completo", "Oculto"], group = G2, display = display.none)
 string posP    = input.string("Arriba derecha", "Posición del panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda"], group = G2, display = display.none)
 string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
 
@@ -39,6 +40,7 @@ string G3 = "Rango del CRT (CRH · CRL)"
 bool   verRD   = input.bool(true, "Rango del CRT diario", group = G3, tooltip = "Marca el máximo (CRH) y el mínimo (CRL) de la vela 1 del CRT diario activo. El extremo que es objetivo va más marcado.", display = display.none)
 bool   verR4   = input.bool(true, "Rango del CRT de 4H", group = G3, display = display.none)
 bool   ver50   = input.bool(true, "Línea 50% del rango", group = G3, display = display.none)
+bool   txtR    = input.bool(true, "Texto CRH / CRL", group = G3, display = display.none)
 string estR    = input.string("Puntos", "Estilo", options = ["Puntos", "Rayas", "Sólida"], group = G3, display = display.none)
 
 string GA = "Avisos (Crear alerta → 'Cualquier llamada a la función alert()')"
@@ -177,8 +179,8 @@ nuevoRango(int bIni, float h, float l, int dir, string tf, color c) =>
     line  lH = line.new(x1, h, bar_index + 3, h, color = color.new(c, dir == 1 ? 0 : 35), style = estiloR(), width = dir == 1 ? 2 : 1)
     line  lL = line.new(x1, l, bar_index + 3, l, color = color.new(c, dir == -1 ? 0 : 35), style = estiloR(), width = dir == -1 ? 2 : 1)
     line  lM = ver50 ? line.new(x1, (h + l) / 2, bar_index + 3, (h + l) / 2, color = color.new(chart.fg_color, 60), style = line.style_dotted, width = 1) : na
-    label tH = label.new(bar_index + 3, h, "CRH " + tf + (dir == 1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny)
-    label tL = label.new(bar_index + 3, l, "CRL " + tf + (dir == -1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny)
+    label tH = txtR ? label.new(bar_index + 3, h, "CRH " + tf + (dir == 1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny) : na
+    label tL = txtR ? label.new(bar_index + 3, l, "CRL " + tf + (dir == -1 ? " · Obj" : ""), style = label.style_label_left, color = color.new(c, 100), textcolor = c, size = size.tiny) : na
     Rango.new(lH, lL, lM, tH, tL)
 
 method mover(Rango r) =>
@@ -201,11 +203,20 @@ method borrar(Rango r) =>
 var Rango rgD = na
 var Rango rg4 = na
 
-guardarMarca(label lb) =>
+// Etiquetas: "Todas" (hasta nMax) · "Solo la última" (la del último CRT D y la del último 4H) · "Ninguna"
+var array<label> ult = array.new<label>(2)   // [0] último CRT D · [1] último 4H
+guardarMarca(label lb, bool esD) =>
     if not na(lb)
-        marcas.push(lb)
-        if marcas.size() > nMax
-            label.delete(marcas.shift())
+        if etq == "Ninguna"
+            label.delete(lb)
+        else if etq == "Solo la última"
+            int k = esD ? 0 : 1
+            label.delete(ult.get(k))
+            ult.set(k, lb)
+        else
+            marcas.push(lb)
+            if marcas.size() > nMax
+                label.delete(marcas.shift())
 
 // ───────────────────────── CRT diario: el plan de la semana ─────────────────────────
 var int    dDir = 0
@@ -228,7 +239,7 @@ if nuevaD and okD
         color c = colDir(evD)
         string tx = "CRT D " + flecha(evD) + " (" + dDia + ")"
         label lb = label.new(bar_index, evD == 1 ? low : high, tx, style = evD == 1 ? label.style_label_up : label.style_label_down, color = color.new(c, 10), textcolor = color.white, size = sz(tamD), tooltip = "CRT diario: el plan de la semana\nObjetivo: " + f(tgD) + "\nInvalidación: " + f(inD) + (wSt == 1 ? "\nSemanal: " + flecha(wDir) + (wDir == evD ? " a favor ★" : " en contra") : ""))
-        guardarMarca(lb)
+        guardarMarca(lb, true)
         sets.push(Set.new(evD, tgD, inD, 0, false, false, di, lb, tx, ciD, math.abs(ciD - inD)))
         if verRD
             rgD.borrar()
@@ -297,7 +308,7 @@ if ev4 != 0
         lb := label.new(bar_index, ev4 == 1 ? low : high, tx, style = ev4 == 1 ? label.style_label_up : label.style_label_down, color = color.new(chart.fg_color, 85), textcolor = color.new(chart.fg_color, 40), size = sz(tam4), tooltip = tip)
     else if noAli == "Punto"
         lb := label.new(bar_index, ev4 == 1 ? low : high, "", style = label.style_circle, color = color.new(colDir(ev4), 55), size = size.tiny, tooltip = tip)
-    guardarMarca(lb)
+    guardarMarca(lb, false)
     if verR4 and (alineado or noAli != "Ocultar")
         rg4.borrar()
         rg4 := nuevoRango(bi4, hi4, lo4, ev4, "4H", alineado ? colDir(ev4) : color.new(chart.fg_color, 40))
@@ -423,30 +434,42 @@ if pModo != "Oculto" and barstate.islast
     color  fg  = chart.fg_color
     color  dm  = color.new(fg, 55)
     bool   full = pModo == "Completo"
+    bool   cel  = pModo == "Celular"
     int    r   = 0
+
+    // Panel "Celular": 3 filas cortas para que no se salga de la pantalla
+    if cel
+        string cD = not okD ? "Bajá a H1" : dDir == 0 or dSt != 1 ? "Sin CRT activo" : flecha(dDir) + " Obj " + f(dTgt)
+        string c4 = not ok4 ? "Bajá a H1" : crt4Hoy == 0 or hSt != 1 ? "Sin CRT hoy" : flecha(hDir) + (hStar ? "★" : "") + (hAli ? " alineado" : " no alin.")
+        bool   ya = dSt == 1 and crt4Hoy > 0 and hAli and hSt == 1
+        string cP = dSt != 1 ? "Esperá el CRT D" : ya ? "✓ Buscá entrada " + flecha(dDir) : "Esperá 4H " + flecha(dDir)
+        r := celda(r, "D", cD, dSt == 1 ? colDir(dDir) : dm, ts)
+        r := celda(r, "4H", c4, crt4Hoy > 0 and hSt == 1 and hAli ? colDir(hDir) : dm, ts)
+        r := celda(r, "Plan", cP, ya ? colDir(dDir) : fg, ts)
 
     if full
         string wTxt = not okW ? "—" : wSt == 1 ? flecha(wDir) + " CRT activo · Obj " + f(wTgt) : "Sin CRT semanal activo"
         r := celda(r, "Semanal", wTxt, wSt == 1 ? colDir(wDir) : dm, ts)
 
-    string sTxt = not okD ? "Bajá el gráfico a H4 o menos" : dDir == 0 ? "Todavía sin CRT diario" : "CRT D " + flecha(dDir) + " (" + dDia + ") · Obj " + f(dTgt) + " · " + estado(dSt) + (crtSem == 0 and dSt == 1 ? " (de la semana pasada)" : "")
-    r := celda(r, "Semana", sTxt, dDir != 0 and dSt == 1 ? colDir(dDir) : dm, ts)
+    if not cel
+        string sTxt = not okD ? "Bajá el gráfico a H4 o menos" : dDir == 0 ? "Todavía sin CRT diario" : "CRT D " + flecha(dDir) + " (" + dDia + ") · Obj " + f(dTgt) + " · " + estado(dSt) + (crtSem == 0 and dSt == 1 ? " (de la semana pasada)" : "")
+        r := celda(r, "Semana", sTxt, dDir != 0 and dSt == 1 ? colDir(dDir) : dm, ts)
 
-    string hTxt = not ok4 ? "Bajá el gráfico a H1 o menos" : crt4Hoy == 0 ? "Todavía sin CRT de 4H hoy" : "CRT 4H " + flecha(hDir) + (hStar ? " ★" : "") + " (" + hHora + ") · " + (hAli ? "alineado" : "no alineado") + " · Obj " + f(hTgt) + (na(hRR) ? "" : " · R:R 1:" + str.tostring(hRR, "#.#")) + " · " + estado(hSt)
-    r := celda(r, "Hoy", hTxt, crt4Hoy > 0 and hSt == 1 ? (hAli ? colDir(hDir) : fg) : dm, ts)
+        string hTxt = not ok4 ? "Bajá el gráfico a H1 o menos" : crt4Hoy == 0 ? "Todavía sin CRT de 4H hoy" : "CRT 4H " + flecha(hDir) + (hStar ? " ★" : "") + " (" + hHora + ") · " + (hAli ? "alineado" : "no alineado") + " · Obj " + f(hTgt) + (na(hRR) ? "" : " · R:R 1:" + str.tostring(hRR, "#.#")) + " · " + estado(hSt)
+        r := celda(r, "Hoy", hTxt, crt4Hoy > 0 and hSt == 1 ? (hAli ? colDir(hDir) : fg) : dm, ts)
 
-    bool   semFav = wSt == 1 and wDir == dDir
-    bool   semCon = wSt == 1 and wDir == -dDir
-    string plan = dSt != 1 ? "Sin CRT diario activo → esperá el de la semana" : crt4Hoy > 0 and hAli and hSt == 1 ? "✓ Diario " + flecha(dDir) + " + 4H " + flecha(hDir) + (hStar ? " + Semanal ★" : "") + " → buscá tu entrada a favor" : "Diario " + flecha(dDir) + " activo → esperá un CRT de 4H " + flecha(dDir) + (semFav ? " (semanal a favor ★)" : semCon ? " (ojo: semanal en contra)" : "")
-    r := celda(r, "Plan", plan, dSt == 1 and crt4Hoy > 0 and hAli and hSt == 1 ? colDir(dDir) : fg, ts)
+        bool   semFav = wSt == 1 and wDir == dDir
+        bool   semCon = wSt == 1 and wDir == -dDir
+        string plan = dSt != 1 ? "Sin CRT diario activo → esperá el de la semana" : crt4Hoy > 0 and hAli and hSt == 1 ? "✓ Diario " + flecha(dDir) + " + 4H " + flecha(hDir) + (hStar ? " + Semanal ★" : "") + " → buscá tu entrada a favor" : "Diario " + flecha(dDir) + " activo → esperá un CRT de 4H " + flecha(dDir) + (semFav ? " (semanal a favor ★)" : semCon ? " (ojo: semanal en contra)" : "")
+        r := celda(r, "Plan", plan, dSt == 1 and crt4Hoy > 0 and hAli and hSt == 1 ? colDir(dDir) : fg, ts)
 
-    if full
-        string fr = (semanas == 0 ? "—" : "Semanas con CRT D " + str.tostring(math.round(100.0 * semConD / semanas)) + "% (" + str.tostring(semConD) + "/" + str.tostring(semanas) + ")") + (dias == 0 ? "" : " · Días con CRT 4H " + str.tostring(math.round(100.0 * diasCon4 / dias)) + "% · alineados " + str.tostring(diasAli))
-        r := celda(r, "Frecuencia", fr, fg, ts)
-        r := celda(r, "Acierto CRT D", pctR(dOk, dKo, dR), fg, ts)
+        if full
+            string fr = (semanas == 0 ? "—" : "Semanas con CRT D " + str.tostring(math.round(100.0 * semConD / semanas)) + "% (" + str.tostring(semConD) + "/" + str.tostring(semanas) + ")") + (dias == 0 ? "" : " · Días con CRT 4H " + str.tostring(math.round(100.0 * diasCon4 / dias)) + "% · alineados " + str.tostring(diasAli))
+            r := celda(r, "Frecuencia", fr, fg, ts)
+            r := celda(r, "Acierto CRT D", pctR(dOk, dKo, dR), fg, ts)
 
-    string aliTxt = pctR(aOk, aKo, aR) + (rrN == 0 ? "" : " · R:R medio 1:" + str.tostring(rrSum / rrN, "#.#"))
-    r := celda(r, filtroClave ? "Acierto 4H alin. (clave)" : "Acierto 4H alin.", aliTxt, aOk + aKo == 0 ? dm : fg, ts)
+        string aliTxt = pctR(aOk, aKo, aR) + (rrN == 0 ? "" : " · R:R medio 1:" + str.tostring(rrSum / rrN, "#.#"))
+        r := celda(r, filtroClave ? "Acierto 4H alin. (clave)" : "Acierto 4H alin.", aliTxt, aOk + aKo == 0 ? dm : fg, ts)
 
     if full
         r := celda(r, "  con semanal ★", pctR(sOk, sKo, sR), sOk + sKo == 0 ? dm : fg, ts)
