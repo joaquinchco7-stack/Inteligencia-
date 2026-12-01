@@ -91,7 +91,9 @@ def tbs_m1(mot, x, d, desde, hasta, ventana=12):
     return None
 
 if __name__ == "__main__":
+    SOLO = sys.argv[2] if len(sys.argv) > 2 else None
     for sym, nom, tz, sh, clave in (("XAUUSD", "ORO (spot Dukascopy)", NY, 7, True), ("BTCUSD", "BTC (Dukascopy)", timezone.utc, 0, False)):
+        if SOLO and sym != SOLO: continue
         h1 = duka.cargar(CARP, sym); mot = Motor(h1); ahora = h1[-1]["t"] + 3600
         t0, t1 = h1[0]["t"], h1[-1]["t"]
         print(f"\n================ {nom} · {datetime.date.fromtimestamp(t0)} → {datetime.date.fromtimestamp(t1)} · {len(h1)} velas de 1H")
