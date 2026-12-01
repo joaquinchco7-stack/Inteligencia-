@@ -12,8 +12,22 @@ def cargar(carpeta, sym):
             t,o,c,l,h,vol=struct.unpack(">5if", d[i*24:(i+1)*24])
             if vol==0 and o==c==l==h: continue      # velas vacías (mercado cerrado)
             out.append({"t":int(base+t),"o":o,"h":h,"l":l,"c":c})
-    # escala: Dukascopy guarda enteros (oro /1000, BTC /10)
-    esc = 1000.0 if sym=="XAUUSD" else 10.0
+    # escala: Dukascopy guarda enteros (oro /1000, BTC /10, forex /100000)
+    esc = 1000.0 if sym=="XAUUSD" else 10.0 if sym=="BTCUSD" else 100000.0
     for v in out:
         for k in "ohlc": v[k]/=esc
+    return out
+
+def cargar_min(carpeta, sym, fecha):
+    """Velas de 1 minuto de un día (archivo diario BID_candles_min_1.bi5, fecha = date UTC)."""
+    f=os.path.join(carpeta, "min", f"{sym}_{fecha:%Y%m%d}.bi5")
+    if not os.path.exists(f): return None
+    raw=open(f,"rb").read()
+    if not raw: return []
+    d=lzma.decompress(raw); base=datetime.datetime(fecha.year,fecha.month,fecha.day,tzinfo=timezone.utc).timestamp()
+    out=[]
+    for i in range(len(d)//24):
+        t,o,c,l,h,vol=struct.unpack(">5if", d[i*24:(i+1)*24])
+        if vol==0 and o==c==l==h: continue
+        out.append({"t":int(base+t),"o":o/1e5,"h":h/1e5,"l":l/1e5,"c":c/1e5})
     return out
