@@ -39,6 +39,8 @@ string pModo   = input.string("Celular", "Panel", options = ["Celular", "Compact
 string posP    = input.string("Arriba derecha", "Posición del panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda"], group = G2, display = display.none)
 string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
 
+bool   borrarFin = input.bool(true, "Borrar operaciones terminadas", group = G2, tooltip = "Cuando un trade termina (toca el stop, el TP final, o vuelve a la entrada después del TP2) y cuando un CRT diario llega a su objetivo o se invalida, se borra del gráfico. Queda solo lo que está vivo.", display = display.none)
+
 string G3 = "Rango del CRT (CRH · CRL)"
 bool   verObjWIn = input.bool(true, "Objetivo del CRT semanal", group = G3, tooltip = "Línea del objetivo del CRT semanal activo (el destino de la semana). Suele estar lejos del precio: si no la ves, alejá el zoom.", display = display.none)
 bool   verRD   = input.bool(true, "Rango del CRT diario", group = G3, tooltip = "Marca el máximo (CRH) y el mínimo (CRL) de la vela 1 del CRT diario activo. El extremo que es objetivo va más marcado.", display = display.none)
@@ -308,6 +310,13 @@ method borrar(Trade t) =>
         box.delete(t.bG)
 
 var Trade tr4 = na
+// estado del trade dibujado: 0 sin trade · 1 activo · 2 TP2 tocado (yendo a TP3, stop en la entrada)
+var int   tFase = 0
+var int   tDir  = 0
+var float tEnt  = na
+var float tSL   = na
+var float tTP2  = na
+var float tTP3  = na
 
 // Etiquetas: "Todas" (hasta nMax) · "Solo la última" (la del último CRT D y la del último 4H) · "Ninguna"
 var array<label> ult = array.new<label>(2)   // [0] último CRT D · [1] último 4H
@@ -369,6 +378,10 @@ if dSt == 1
         dSt := 3
         line.set_extend(dLin, extend.none)
         line.set_x2(dLin, bar_index)
+    if dSt != 1 and borrarFin
+        rgD.borrar()
+        rgD := na
+        line.delete(dLin)
 
 // ───────────────────────── CRT de 4H: el movimiento del día ─────────────────────────
 int  hNY   = na(t24) ? -1 : hour(t24, "America/New_York")
@@ -425,14 +438,37 @@ if ev4 != 0
         tr4 := na
     if conTrade
         tr4 := nuevoTrade(bi4, hi4, lo4, in4, ci4, ev4, trTP3 and alineado ? dTgt : na)
+        tFase := 1
+        tDir  := ev4
+        tEnt  := ci4
+        tSL   := in4
+        tTP2  := tg4
+        tTP3  := trTP3 and alineado and (ev4 == 1 ? dTgt > tg4 : dTgt < tg4) ? dTgt : na
     else if verR4 and (alineado or noAli != "Ocultar")
         rg4 := nuevoRango(bi4, hi4, lo4, ev4, "4H", alineado ? colDir(ev4) : color.new(chart.fg_color, 40))
     sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, ci4, riesgo))
     if alineado and a4 and barstate.isconfirmed
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · entrada " + f(ci4) + " · SL " + f(in4) + " · TP1 " + f(((ev4 == 1 ? (hi4 + lo4) / 2 > ci4 : (hi4 + lo4) / 2 < ci4) ? (hi4 + lo4) / 2 : (ci4 + tg4) / 2)) + " · TP2 " + f(tg4) + (trTP3 and alineado and (ev4 == 1 ? dTgt > tg4 : dTgt < tg4) ? " · TP3 (obj D) " + f(dTgt) : "") + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
-// Los niveles siguen estirándose hasta el TP3 mientras el CRT diario siga activo (aunque el 4H ya haya tocado su TP2)
-if hSt == 1 or (hSt == 2 and hAli and trTP3 and dSt == 1)
+// Seguimiento del trade dibujado (desde la vela siguiente a su creación)
+if tFase > 0 and ev4 == 0
+    bool tocaSL  = tDir == 1 ? low <= tSL : high >= tSL
+    bool tocaTP2 = tDir == 1 ? high >= tTP2 : low <= tTP2
+    if tFase == 1
+        if tocaSL
+            tFase := 0
+        else if tocaTP2
+            tFase := na(tTP3) ? 0 : 2
+    else if tFase == 2
+        bool tocaTP3 = tDir == 1 ? high >= tTP3 : low <= tTP3
+        bool tocaBE  = tDir == 1 ? low <= tEnt : high >= tEnt
+        if tocaTP3 or tocaBE or dSt != 1
+            tFase := 0
+    if tFase == 0 and borrarFin
+        tr4.borrar()
+        tr4 := na
+// Los niveles se estiran mientras el trade siga vivo
+if tFase > 0 or (not borrarFin and (hSt == 1 or (hSt == 2 and hAli and trTP3 and dSt == 1)))
     tr4.mover()
 if hSt == 1
     rg4.mover()
@@ -440,6 +476,9 @@ if hSt == 1
         hSt := 2
     else if hDir == 1 ? close < hInv : close > hInv
         hSt := 3
+    if hSt != 1 and borrarFin
+        rg4.borrar()
+        rg4 := na
 
 // ───────────────────────── Velas clave del oro (4H que abren 1 · 5 · 9 NY) ─────────────────────────
 int  hBar   = hour(time, "America/New_York")
@@ -541,7 +580,9 @@ if sets.size() > 0
             else
                 nOk += tg ? 1 : 0
                 nKo += tg ? 0 : 1
-            if not na(s.lb) and s.txt != ""
+            if not na(s.lb) and borrarFin and etq != "Todas"
+                label.delete(s.lb)
+            else if not na(s.lb) and s.txt != ""
                 label.set_text(s.lb, s.txt + (tg ? " ✓" : " ✗"))
                 if not tg
                     label.set_color(s.lb, color.new(chart.fg_color, 75))
