@@ -36,7 +36,7 @@ bool   sombra = input.bool(true, "Sombrear velas clave (3 · 7 · 11 h AR)", gro
 string G1 = "Reglas"
 string vig       = input.string("Hasta objetivo o invalidación", "Vigencia del CRT (plan)", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Define hasta cuándo un CRT cuenta como 'activo' para el plan. La estadística siempre sigue cada CRT hasta objetivo o invalidación.", display = display.none)
 bool   soloClaveIn = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. Sirve en el oro (OANDA). En BTC las velas de 4H abren a otras horas: ahí el filtro se ignora solo.", display = display.none)
-string filCal    = input.string("Auto (oro: barrido · BTC: barrido + 1er 4H)", "Filtro de calidad", options = ["Auto (oro: barrido · BTC: barrido + 1er 4H)", "Solo barrido", "Apagado"], group = G1, tooltip = "Descarta CRT de 4H alineados de peor calidad (en 10 años de datos): 1) barrido grande: la mecha de la vela 2 se pasa del CRT H/L más de 1/3 del rango (oro +0.08R → +0.16R sin ellos). 2) En BTC, solo el PRIMER 4H a favor de cada CRT diario (BTC +0.06R → +0.24R con los dos filtros). Los filtrados se ven en gris y no dan aviso.", display = display.none)
+string filCal    = input.string("Auto (oro: barrido · BTC: barrido + 1er 4H)", "Filtro de calidad", options = ["Auto (oro: barrido · BTC: barrido + 1er 4H)", "Solo barrido", "Apagado"], group = G1, tooltip = "Descarta CRT de 4H alineados de peor calidad (en 10 años de datos): 1) barrido grande: la mecha de la vela 2 se pasa del CRT H/L más de 1/3 del rango (oro +0.08R → +0.16R sin ellos). 2) En BTC, solo el PRIMER 4H a favor de cada CRT diario (BTC +0.06R → +0.24R con los dos filtros). Resultados SIN costos y medidos sobre la misma muestra en la que se eligieron: con costos y fuera de muestra (2023-26) quedan cerca de 0. Los filtrados se ven en gris y no dan aviso.", display = display.none)
 string primerDef = input.string("Primer alineado del CRT diario", "BTC · qué es 'primer 4H'", options = ["Primer alineado del CRT diario", "Primer alineado que pasa la calidad"], group = G1, tooltip = "Primer alineado del CRT diario: el primer CRT de 4H a favor del diario; si tiene barrido grande, ese CRT diario ya no da trade (definición de los estudios: +0.24R sin costos). Primer alineado que pasa la calidad: si el primero falla, vale el siguiente (+0.20R sin costos).", display = display.none)
 string noAliIn     = input.string("Punto", "CRT de 4H no alineados", options = ["Punto", "Etiqueta", "Ocultar"], group = G1, tooltip = "Cómo se muestran los CRT de 4H que NO van con el diario. Siempre se cuentan en la estadística.", display = display.none)
 
@@ -51,7 +51,6 @@ int    nMax    = input.int(80, "Marcas visibles (con 'Todas')", minval = 10, max
 string pModo   = input.string("Celular", "Panel", options = ["Celular", "Compacto", "Completo", "Oculto"], group = G2, display = display.none)
 string posP    = input.string("Arriba derecha", "Posición del panel", options = ["Arriba derecha", "Abajo derecha", "Abajo izquierda", "Arriba izquierda"], group = G2, display = display.none)
 string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
-
 bool   borrarFin = input.bool(true, "Borrar operaciones terminadas", group = G2, tooltip = "Cuando un trade termina (toca el stop, el TP final, o vuelve a la entrada después del TP2) y cuando un CRT diario llega a su objetivo o se invalida, se borra del gráfico. Queda solo lo que está vivo.", display = display.none)
 
 string G3 = "Rango del CRT (CRH · CRL)"
@@ -247,17 +246,17 @@ type Est
     float dd  = 0.0
 
 method cerrar(Est e, float r) =>
-    e.n  += 1
-    e.sR += r
+    e.n  := e.n + 1
+    e.sR := e.sR + r
     if r > 0.0001
-        e.nW += 1
-        e.gW += r
+        e.nW := e.nW + 1
+        e.gW := e.gW + r
     else if r < -0.0001
-        e.nL += 1
-        e.gL -= r
+        e.nL := e.nL + 1
+        e.gL := e.gL - r
     else
-        e.nBE += 1
-    e.eq += r
+        e.nBE := e.nBE + 1
+    e.eq := e.eq + r
     e.pk := math.max(e.pk, e.eq)
     e.dd := math.max(e.dd, e.pk - e.eq)
 
@@ -756,9 +755,9 @@ if barstate.isconfirmed and ops.size() > 0
                 res := 0.5 * o.r2 + 0.5 * r3
         if noEj
             if o.modo == 0
-                est0.nNo += 1
+                est0.nNo := est0.nNo + 1
             else
-                est1.nNo += 1
+                est1.nNo := est1.nNo + 1
             ops.remove(i)
         else if not na(res)
             float rNeto = res - costoP(o.ent) / math.abs(o.ent - o.sl)
