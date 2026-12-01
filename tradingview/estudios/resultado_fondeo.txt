@@ -1,0 +1,153 @@
+
+### XAUUSD · entrada cierre · salida 1:1 · todo: 231 ops (1.7/mes) · gana 46% · Ø -0.236R neto · costo medio 0.15R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (147 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (181 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (189 cerrados)            | pasa   2% · falla  98%
+
+### XAUUSD · entrada cierre · salida 1:1 · fuera de muestra 2023-26: 67 ops (1.4/mes) · gana 42% · Ø -0.231R neto · costo medio 0.07R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | —                                   | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (17 cerrados)             | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (25 cerrados)             | pasa   2% · falla  98%
+
+### XAUUSD · entrada cierre · salida TP2 · todo: 231 ops (1.7/mes) · gana 43% · Ø -0.093R neto · costo medio 0.15R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (81 cerrados)             | pasa   5% · falla  95%
+ 1.0%  | pasa   1% (189 cerrados) · mediana 276 días| pasa  13% · falla  87%
+ 2.0%  | pasa  10% (210 cerrados) · mediana 261 días| pasa  18% · falla  82%
+
+### XAUUSD · entrada cierre · salida TP2 · fuera de muestra 2023-26: 67 ops (1.4/mes) · gana 40% · Ø +0.020R neto · costo medio 0.07R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | —                                   | pasa  40% · falla  60%
+ 1.0%  | pasa   4% (25 cerrados) · mediana 276 días| pasa  35% · falla  65%
+ 2.0%  | pasa  28% (46 cerrados) · mediana 210 días| pasa  31% · falla  69%
+
+### XAUUSD · entrada limite · salida 1:1 · todo: 177 ops (1.4/mes) · gana 41% · Ø -0.373R neto · costo medio 0.22R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (131 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (144 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (150 cerrados)            | pasa   0% · falla 100%
+
+### XAUUSD · entrada limite · salida 1:1 · fuera de muestra 2023-26: 48 ops (1.0/mes) · gana 35% · Ø -0.380R neto · costo medio 0.09R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (2 cerrados)              | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (15 cerrados)             | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (21 cerrados)             | pasa   0% · falla 100%
+
+### XAUUSD · entrada limite · salida TP2 · todo: 177 ops (1.4/mes) · gana 29% · Ø -0.169R neto · costo medio 0.22R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (114 cerrados)            | pasa   4% · falla  96%
+ 1.0%  | pasa   8% (150 cerrados) · mediana 637 días| pasa  11% · falla  89%
+ 2.0%  | pasa  21% (166 cerrados) · mediana 196 días| pasa  15% · falla  85%
+
+### XAUUSD · entrada limite · salida TP2 · fuera de muestra 2023-26: 48 ops (1.0/mes) · gana 23% · Ø -0.092R neto · costo medio 0.09R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (1 cerrados)              | pasa  13% · falla  87%
+ 1.0%  | pasa  24% (21 cerrados) · mediana 216 días| pasa  18% · falla  82%
+ 2.0%  | pasa  35% (37 cerrados) · mediana 210 días| pasa  20% · falla  80%
+
+### BTCUSD · entrada cierre · salida 1:1 · todo: 338 ops (3.5/mes) · gana 52% · Ø -0.167R neto · costo medio 0.24R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (249 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (314 cerrados)            | pasa   1% · falla  99%
+ 2.0%  | pasa   0% (321 cerrados)            | pasa   6% · falla  94%
+
+### BTCUSD · entrada cierre · salida 1:1 · fuera de muestra 2023-26: 166 ops (3.6/mes) · gana 55% · Ø -0.122R neto · costo medio 0.26R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (77 cerrados)             | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (142 cerrados)            | pasa   3% · falla  97%
+ 2.0%  | pasa   0% (149 cerrados)            | pasa  10% · falla  90%
+
+### BTCUSD · entrada cierre · salida TP2 · todo: 338 ops (3.5/mes) · gana 46% · Ø -0.074R neto · costo medio 0.24R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (135 cerrados)            | pasa   8% · falla  92%
+ 1.0%  | pasa   9% (324 cerrados) · mediana 346 días| pasa  17% · falla  83%
+ 2.0%  | pasa  26% (328 cerrados) · mediana 146 días| pasa  20% · falla  80%
+
+### BTCUSD · entrada cierre · salida TP2 · fuera de muestra 2023-26: 166 ops (3.6/mes) · gana 45% · Ø -0.054R neto · costo medio 0.26R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (76 cerrados)             | pasa  13% · falla  87%
+ 1.0%  | pasa  18% (152 cerrados) · mediana 346 días| pasa  20% · falla  80%
+ 2.0%  | pasa  40% (156 cerrados) · mediana 134 días| pasa  22% · falla  78%
+
+### BTCUSD · entrada limite · salida 1:1 · todo: 213 ops (2.2/mes) · gana 42% · Ø -0.621R neto · costo medio 0.51R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (184 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (193 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (212 cerrados)            | pasa   0% · falla 100%
+
+### BTCUSD · entrada limite · salida 1:1 · fuera de muestra 2023-26: 107 ops (2.3/mes) · gana 50% · Ø -0.457R neto · costo medio 0.54R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (78 cerrados)             | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (87 cerrados)             | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (106 cerrados)            | pasa   0% · falla 100%
+
+### BTCUSD · entrada limite · salida TP2 · todo: 213 ops (2.2/mes) · gana 25% · Ø -0.192R neto · costo medio 0.51R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   8% (198 cerrados) · mediana 810 días| pasa   9% · falla  91%
+ 1.0%  | pasa  28% (205 cerrados) · mediana 491 días| pasa  15% · falla  85%
+ 2.0%  | pasa  13% (212 cerrados) · mediana 76 días| pasa  16% · falla  84%
+
+### BTCUSD · entrada limite · salida TP2 · fuera de muestra 2023-26: 107 ops (2.3/mes) · gana 25% · Ø -0.276R neto · costo medio 0.54R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (92 cerrados)             | pasa   3% · falla  97%
+ 1.0%  | pasa   1% (99 cerrados) · mediana 50 días| pasa  10% · falla  90%
+ 2.0%  | pasa   5% (106 cerrados) · mediana 32 días| pasa  14% · falla  86%
+
+### AMBOS · entrada cierre · salida 1:1 · todo: 569 ops (4.3/mes) · gana 50% · Ø -0.195R neto · costo medio 0.21R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (472 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (529 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   1% (543 cerrados) · mediana 40 días| pasa   4% · falla  96%
+
+### AMBOS · entrada cierre · salida 1:1 · fuera de muestra 2023-26: 233 ops (5.0/mes) · gana 51% · Ø -0.153R neto · costo medio 0.21R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (136 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (193 cerrados)            | pasa   1% · falla  99%
+ 2.0%  | pasa   2% (207 cerrados) · mediana 67 días| pasa   6% · falla  94%
+
+### AMBOS · entrada cierre · salida TP2 · todo: 569 ops (4.3/mes) · gana 45% · Ø -0.082R neto · costo medio 0.21R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (246 cerrados)            | pasa   7% · falla  93%
+ 1.0%  | pasa  13% (542 cerrados) · mediana 296 días| pasa  16% · falla  84%
+ 2.0%  | pasa  17% (567 cerrados) · mediana 133 días| pasa  20% · falla  80%
+
+### AMBOS · entrada cierre · salida TP2 · fuera de muestra 2023-26: 233 ops (5.0/mes) · gana 44% · Ø -0.033R neto · costo medio 0.21R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (32 cerrados)             | pasa  20% · falla  80%
+ 1.0%  | pasa  32% (206 cerrados) · mediana 284 días| pasa  25% · falla  75%
+ 2.0%  | pasa  32% (231 cerrados) · mediana 147 días| pasa  25% · falla  75%
+
+### AMBOS · entrada limite · salida 1:1 · todo: 390 ops (3.0/mes) · gana 42% · Ø -0.508R neto · costo medio 0.38R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (338 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (352 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (389 cerrados)            | pasa   0% · falla 100%
+
+### AMBOS · entrada limite · salida 1:1 · fuera de muestra 2023-26: 155 ops (3.3/mes) · gana 46% · Ø -0.434R neto · costo medio 0.40R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (103 cerrados)            | pasa   0% · falla 100%
+ 1.0%  | pasa   0% (117 cerrados)            | pasa   0% · falla 100%
+ 2.0%  | pasa   0% (154 cerrados)            | pasa   0% · falla 100%
+
+### AMBOS · entrada limite · salida TP2 · todo: 390 ops (3.0/mes) · gana 27% · Ø -0.181R neto · costo medio 0.38R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   1% (332 cerrados) · mediana 835 días| pasa   7% · falla  93%
+ 1.0%  | pasa   7% (376 cerrados) · mediana 267 días| pasa  13% · falla  87%
+ 2.0%  | pasa  12% (389 cerrados) · mediana 67 días| pasa  16% · falla  84%
+
+### AMBOS · entrada limite · salida TP2 · fuera de muestra 2023-26: 155 ops (3.3/mes) · gana 25% · Ø -0.219R neto · costo medio 0.40R
+riesgo | HISTÓRICO (arranques reales)        | MONTE CARLO 10.000 (orden al azar)
+ 0.5%  | pasa   0% (97 cerrados)             | pasa   5% · falla  95%
+ 1.0%  | pasa   0% (141 cerrados)            | pasa  11% · falla  89%
+ 2.0%  | pasa   7% (154 cerrados) · mediana 50 días| pasa  15% · falla  85%
+
+== Sensibilidad a costos (entrada cierre, salida 1:1, fuera de muestra 2023-26), % que pasa F1+F2 (Monte Carlo)
+moneda al aire 50% a 1:1 sin costos: 0.5%: 30% · 1%: 34% · 2%: 32%
+XAUUSD costo 0.00 USD   Ø -0.164R · 0.5%: 0% · 1%: 0% · 2%: 5%
+XAUUSD costo 0.20 USD   Ø -0.198R · 0.5%: 0% · 1%: 0% · 2%: 3%
+XAUUSD costo 0.40 USD   Ø -0.231R · 0.5%: 0% · 1%: 0% · 2%: 2%
+BTCUSD costo 0.00%      Ø +0.140R · 0.5%: 99% · 1%: 87% · 2%: 64%
+BTCUSD costo 0.04%      Ø +0.035R · 0.5%: 63% · 1%: 49% · 2%: 40%
+BTCUSD costo 0.10%      Ø -0.122R · 0.5%: 0% · 1%: 3% · 2%: 9%
