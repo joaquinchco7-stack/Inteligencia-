@@ -43,3 +43,9 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
   D→1H oro −0.05 vs −0.22R, BTC −0.13 vs −0.20R; 4H→1H oro +0.05 vs −0.02R, BTC +0.02 vs −0.09R.
   O sea, la dirección del CRT SÍ informa, pero la entrada en 1H no alcanza para ganar sola
   (la lámina pide 4H→5m / 1H→1m, que no se pudo medir con 10 años de datos).
+
+## Objetivo diario como TP3 (`tp3_diario.py`) y stop detrás del CRT H/L (`stop_crt.py`)
+- CRT 4H a favor del diario llega al objetivo diario antes del stop: oro (velas clave) 24%, BTC 19%.
+- Mejor gestión: 50% en TP2 + stop a la entrada + 50% al objetivo diario → oro +0.08R, BTC +0.06R.
+- Stop detrás del CRT H/L (en vez de la mecha): duplica el R:R pero baja el acierto (TP2 47%→34% oro,
+  46%→35% BTC; TP3 24%→14% oro) y el resultado empeora (oro −0.02R vs +0.08R; BTC +0.02R vs +0.06R).
