@@ -431,9 +431,11 @@ if ev4 != 0
     if alineado and a4 and barstate.isconfirmed
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · entrada " + f(ci4) + " · SL " + f(in4) + " · TP1 " + f(((ev4 == 1 ? (hi4 + lo4) / 2 > ci4 : (hi4 + lo4) / 2 < ci4) ? (hi4 + lo4) / 2 : (ci4 + tg4) / 2)) + " · TP2 " + f(tg4) + (trTP3 and alineado and (ev4 == 1 ? dTgt > tg4 : dTgt < tg4) ? " · TP3 (obj D) " + f(dTgt) : "") + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
+// Los niveles siguen estirándose hasta el TP3 mientras el CRT diario siga activo (aunque el 4H ya haya tocado su TP2)
+if hSt == 1 or (hSt == 2 and hAli and trTP3 and dSt == 1)
+    tr4.mover()
 if hSt == 1
     rg4.mover()
-    tr4.mover()
     if hDir == 1 ? high >= hTgt : low <= hTgt
         hSt := 2
     else if hDir == 1 ? close < hInv : close > hInv
