@@ -31,3 +31,15 @@ CRT 4H confirmado del "lado caro" (venta sobre la apertura diaria, compra debajo
 ## Patrón que se repite
 Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia contraria, lado
 "barato" de la apertura) llegan más seguido al TP1 (66–76% vs 51–62%), pero con menor R:R → Ø ≈ 0.
+
+## Estudio largo (`estudio_largo.py`, `tipos_crt.py`) — Dukascopy 1H: oro 2016–2026, BTC 2019–2026; velas diarias Yahoo: oro desde 2000, BTC desde 2014
+- Ningún modelo mecánico gana solo: todo ≈ 0R (miles de casos, IC95 alrededor de 0).
+- Cascadas (TP2): oro D→4H a favor 42% vs en contra 42%; BTC D→4H 46% vs 44%; BTC W→D 44% vs 38%.
+  Lo que en 2 años parecía fuerte (BTC D→4H 48% vs 38%) se achica con 8 años.
+- Oro vela clave 1/5/9 NY (D→4H a favor, TP2): 47% · Ø +0.02R vs no clave 38% · Ø −0.12R. El filtro más estable.
+- Inside bar vs 3 velas: sin mejora en 1H (oro D −0.09R, 4H +0.12R n.s.; BTC D +0.05R, 4H +0.03R). Con velas
+  diarias desde 2000 el oro mostraba +0.39R pero negativo en el último tercio → no se sostiene.
+- TBS + Model #1 en 1H: a favor del CRT rinde mejor que el mismo patrón en contra (control):
+  D→1H oro −0.05 vs −0.22R, BTC −0.13 vs −0.20R; 4H→1H oro +0.05 vs −0.02R, BTC +0.02 vs −0.09R.
+  O sea, la dirección del CRT SÍ informa, pero la entrada en 1H no alcanza para ganar sola
+  (la lámina pide 4H→5m / 1H→1m, que no se pudo medir con 10 años de datos).

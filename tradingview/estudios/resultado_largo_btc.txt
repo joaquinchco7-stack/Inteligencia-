@@ -1,0 +1,40 @@
+
+================ BTC (Dukascopy) · 2019-01-01 → 2026-11-30 · 61291 velas de 1H
+1) CASCADAS (CRT de 3 velas · entrada cierre vela 2 · stop mecha · TP2)
+  W→D · a favor                                       :   100 · acierto  44% · Ø -0.04R IC95 [-0.28,+0.20] · tercios -0.29 / +0.17 / +0.01
+  W→D · en contra                                     :   102 · acierto  38% · Ø -0.12R IC95 [-0.36,+0.14] · tercios +0.01 / -0.34 / -0.07
+  W→D · sin HTF                                       :   578 · acierto  43% · Ø +0.01R IC95 [-0.10,+0.13] · tercios -0.01 / -0.11 / +0.16
+  D→4H · a favor                                      :   897 · acierto  46% · Ø +0.02R IC95 [-0.06,+0.11] · tercios +0.01 / +0.02 / +0.04
+  D→4H · en contra                                    :   955 · acierto  44% · Ø +0.00R IC95 [-0.09,+0.10] · tercios +0.15 / -0.05 / -0.06
+  D→4H · sin HTF                                      :  3278 · acierto  43% · Ø -0.02R IC95 [-0.07,+0.03] · tercios -0.04 / -0.01 / -0.03
+  W→4H · a favor                                      :   668 · acierto  43% · Ø -0.03R IC95 [-0.14,+0.08] · tercios -0.02 / -0.02 / -0.05
+  W→4H · en contra                                    :   667 · acierto  42% · Ø -0.01R IC95 [-0.12,+0.09] · tercios +0.18 / -0.18 / -0.07
+  W→4H · sin HTF                                      :  3795 · acierto  44% · Ø -0.01R IC95 [-0.05,+0.04] · tercios -0.03 / +0.02 / -0.01
+  4H→1H · a favor                                     :  3953 · acierto  45% · Ø -0.06R IC95 [-0.11,-0.02] · tercios +0.03 / -0.09 / -0.12
+  4H→1H · en contra                                   :  4554 · acierto  41% · Ø -0.00R IC95 [-0.05,+0.04] · tercios +0.04 / -0.05 / +0.01
+  4H→1H · sin HTF                                     : 12129 · acierto  42% · Ø -0.03R IC95 [-0.05,+0.00] · tercios -0.01 / -0.03 / -0.04
+2) D→4H A FAVOR: velas clave y objetivos
+  todos · TP1 50%                                     :   701 · acierto  63% · Ø -0.01R IC95 [-0.07,+0.06] · tercios -0.05 / +0.01 / +0.02
+  todos · TP2                                         :   897 · acierto  46% · Ø +0.02R IC95 [-0.06,+0.11] · tercios +0.01 / +0.02 / +0.04
+3) TIPOS DE CRT (entrada cierre de la vela que barre · TP2)
+  CRT D · 3 velas                                     :   780 · acierto  43% · Ø -0.01R IC95 [-0.11,+0.09] · tercios -0.05 / -0.11 / +0.10
+  CRT D · Inside bar                                  :   145 · acierto  41% · Ø +0.05R IC95 [-0.19,+0.32] · tercios +0.15 / +0.13 / -0.15
+  CRT 4H · 3 velas                                    :  5130 · acierto  44% · Ø -0.01R IC95 [-0.05,+0.03] · tercios +0.00 / -0.01 / -0.02
+  CRT 4H · Inside bar                                 :   774 · acierto  42% · Ø +0.03R IC95 [-0.08,+0.14] · tercios +0.22 / -0.07 / -0.05
+4) ENTRADA TBS + MODEL #1 EN 1H (stop en el extremo del TBS)
+ CRT D → TBS en 1H
+  TBS + Model #1 EN CONTRA (control) · 2R fijo        :   482 · acierto  27% · Ø -0.20R IC95 [-0.30,-0.08] · tercios -0.17 / -0.12 / -0.29
+  TBS + Model #1 a favor · 2R fijo                    :   436 · acierto  31% · Ø -0.13R IC95 [-0.26,+0.01] · tercios -0.05 / -0.18 / -0.14
+  TBS + Model #1 a favor · 3R fijo                    :   436 · acierto  25% · Ø -0.13R IC95 [-0.27,+0.03] · tercios -0.06 / -0.12 / -0.18
+  TBS + Model #1 a favor · TP1 50%                    :   317 · acierto  48% · Ø -0.11R IC95 [-0.23,+0.03] · tercios -0.07 / -0.06 / -0.19
+  TBS + Model #1 a favor · TP2                        :   426 · acierto  31% · Ø -0.13R IC95 [-0.29,+0.03] · tercios -0.07 / -0.16 / -0.16
+  cierre vela 2 (base) · TP1 50%                      :   637 · acierto  58% · Ø -0.02R IC95 [-0.10,+0.06] · tercios -0.15 / -0.02 / +0.09
+  cierre vela 2 (base) · TP2                          :   780 · acierto  43% · Ø -0.01R IC95 [-0.11,+0.09] · tercios -0.05 / -0.11 / +0.10
+ CRT 4H → TBS en 1H
+  TBS + Model #1 EN CONTRA (control) · 2R fijo        :  1078 · acierto  32% · Ø -0.09R IC95 [-0.17,-0.01] · tercios -0.13 / -0.06 / -0.09
+  TBS + Model #1 a favor · 2R fijo                    :  1280 · acierto  35% · Ø +0.02R IC95 [-0.06,+0.10] · tercios -0.03 / -0.02 / +0.10
+  TBS + Model #1 a favor · 3R fijo                    :  1280 · acierto  29% · Ø +0.04R IC95 [-0.05,+0.14] · tercios -0.01 / +0.04 / +0.09
+  TBS + Model #1 a favor · TP1 50%                    :   713 · acierto  71% · Ø -0.03R IC95 [-0.09,+0.02] · tercios -0.05 / -0.07 / +0.02
+  TBS + Model #1 a favor · TP2                        :  1141 · acierto  60% · Ø -0.02R IC95 [-0.08,+0.04] · tercios -0.04 / -0.09 / +0.07
+  cierre vela 2 (base) · TP1 50%                      :  4110 · acierto  60% · Ø -0.01R IC95 [-0.04,+0.02] · tercios -0.04 / +0.01 / -0.01
+  cierre vela 2 (base) · TP2                          :  5130 · acierto  44% · Ø -0.01R IC95 [-0.05,+0.03] · tercios +0.00 / -0.01 / -0.02
