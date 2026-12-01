@@ -66,3 +66,10 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
   (IC95 incluye 0, tercio del medio negativo). Control (1H a favor del D sin 4H activo): 40% · −0.07R.
 - BTC: sin mejora (−0.07R vs control −0.03R).
 - Ojo: "activo" = el 4H todavía no tocó su objetivo. Después del TP2 del 4H, la reentrada cae en el grupo control.
+
+## 6 filtros (`filtros6.py`, CRT 4H a favor del D, gestión 50/50)
+- Barrido (mecha más allá del CRT H/L): grande (≥ ~1/3 del rango) es el peor en los dos (oro −0.08R, BTC −0.05R).
+- Edad: en BTC el 1er 4H a favor de cada CRT diario +0.18R (IC95 > 0, los 3 tercios positivos); el 2do −0.12R.
+- Combinado: oro barrido < 1/3 → +0.16R (vs +0.08R); BTC barrido < 1/3 + 1er 4H → +0.24R IC95 [+0.04,+0.48]
+  (tercios +0.35/+0.30/+0.09); los descartados −0.05R.
+- Dónde cierra la vela 2 y rango vs ATR: sin regla clara. Salida por tiempo: no cambia nada. Viernes: casi nada.

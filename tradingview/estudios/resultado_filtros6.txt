@@ -1,0 +1,68 @@
+
+================ XAUUSD (vela clave) · 367 trades · base gestión 50/50
+  BASE                                                :   367 · acierto  47% · Ø +0.08R IC95 [-0.08,+0.26] · tercios +0.18 / -0.07 / +0.13
+ 1) tamaño del barrido (mecha más allá del CRT H/L, en % del rango) · cortes 0.17 / 0.35
+     bajo (<0.17)                                     :   122 · acierto  41% · Ø +0.22R IC95 [-0.16,+0.62] · tercios +0.37 / +0.19 / +0.03
+     medio                                            :   122 · acierto  45% · Ø +0.10R IC95 [-0.17,+0.39] · tercios +0.34 / -0.17 / +0.11
+     alto (≥0.35)                                     :   123 · acierto  54% · Ø -0.08R IC95 [-0.26,+0.09] · tercios -0.19 / -0.17 / +0.28
+ 2) dónde cierra la vela 2 (0 = pegado al extremo barrido, 1 = cerca del objetivo) · cortes 0.62 / 0.82
+     bajo (<0.62)                                     :   122 · acierto  66% · Ø +0.07R IC95 [-0.13,+0.32] · tercios +0.02 / +0.27 / -0.09
+     medio                                            :   122 · acierto  47% · Ø +0.22R IC95 [-0.08,+0.52] · tercios +0.39 / +0.05 / +0.18
+     alto (≥0.82)                                     :   123 · acierto  27% · Ø -0.05R IC95 [-0.39,+0.33] · tercios +0.13 / -0.52 / +0.32
+ 3) rango de la vela 1 vs su ATR · cortes 0.74 / 1.00
+     bajo (<0.74)                                     :   122 · acierto  48% · Ø +0.05R IC95 [-0.22,+0.36] · tercios -0.07 / +0.08 / +0.16
+     medio                                            :   122 · acierto  50% · Ø +0.21R IC95 [-0.11,+0.57] · tercios +0.33 / -0.03 / +0.33
+     alto (≥1.00)                                     :   123 · acierto  41% · Ø -0.02R IC95 [-0.28,+0.29] · tercios +0.29 / -0.23 / -0.15
+ 4) edad del CRT diario
+     1er 4H a favor del CRT diario                    :   284 · acierto  47% · Ø +0.08R IC95 [-0.11,+0.27] · tercios +0.10 / -0.08 / +0.27
+     2do                                              :    62 · acierto  42% · Ø -0.10R IC95 [-0.44,+0.33] · tercios +0.56 / -0.64 / -0.41
+     3ro o más                                        :    21 · acierto  52% · Ø +0.51R IC95 [-0.28,+1.73] · tercios +0.10 / +1.31 / -1.00
+     < 24 h desde el CRT diario                       :   226 · acierto  44% · Ø +0.02R IC95 [-0.18,+0.24] · tercios +0.13 / -0.14 / +0.07
+     24–48 h                                          :    29 · acierto  59% · Ø +0.64R IC95 [-0.18,+1.64] · tercios +0.62 / -0.31 / +1.40
+     > 48 h                                           :   112 · acierto  48% · Ø +0.05R IC95 [-0.23,+0.37] · tercios +0.13 / +0.07 / -0.11
+ 5) salida por tiempo (si no tocó el TP2 en N horas, cerrar)
+     cerrar a las 8 h                                 :   367 · acierto  47% · Ø +0.08R IC95 [-0.08,+0.25] · tercios +0.14 / -0.01 / +0.13
+     cerrar a las 16 h                                :   367 · acierto  46% · Ø +0.07R IC95 [-0.10,+0.25] · tercios +0.13 / -0.06 / +0.15
+     cerrar a las 24 h                                :   367 · acierto  46% · Ø +0.07R IC95 [-0.09,+0.25] · tercios +0.14 / -0.06 / +0.14
+     cerrar a las 48 h                                :   367 · acierto  47% · Ø +0.07R IC95 [-0.08,+0.26] · tercios +0.16 / -0.07 / +0.13
+ 6) día de la semana (NY)
+     lun                                              :    70 · acierto  53% · Ø +0.20R IC95 [-0.15,+0.63] · tercios +0.16 / +0.39 / +0.04
+     mar                                              :    82 · acierto  46% · Ø -0.02R IC95 [-0.31,+0.33] · tercios +0.29 / -0.17 / -0.17
+     mié                                              :    79 · acierto  46% · Ø +0.18R IC95 [-0.21,+0.68] · tercios +0.23 / +0.04 / +0.31
+     jue                                              :    69 · acierto  42% · Ø +0.08R IC95 [-0.29,+0.55] · tercios +0.06 / -0.16 / +0.35
+     vie                                              :    67 · acierto  46% · Ø -0.06R IC95 [-0.37,+0.29] · tercios +0.16 / -0.52 / +0.16
+     sin viernes                                      :   300 · acierto  47% · Ø +0.11R IC95 [-0.07,+0.32] · tercios +0.19 / +0.01 / +0.13
+
+================ BTCUSD · 896 trades · base gestión 50/50
+  BASE                                                :   896 · acierto  46% · Ø +0.06R IC95 [-0.04,+0.18] · tercios +0.12 / +0.01 / +0.07
+ 1) tamaño del barrido (mecha más allá del CRT H/L, en % del rango) · cortes 0.12 / 0.30
+     bajo (<0.12)                                     :   298 · acierto  41% · Ø -0.02R IC95 [-0.21,+0.16] · tercios +0.01 / -0.07 / +0.01
+     medio                                            :   299 · acierto  46% · Ø +0.25R IC95 [+0.03,+0.49] · tercios +0.30 / +0.24 / +0.22
+     alto (≥0.30)                                     :   299 · acierto  52% · Ø -0.05R IC95 [-0.18,+0.09] · tercios +0.03 / -0.13 / -0.03
+ 2) dónde cierra la vela 2 (0 = pegado al extremo barrido, 1 = cerca del objetivo) · cortes 0.58 / 0.81
+     bajo (<0.58)                                     :   298 · acierto  62% · Ø -0.05R IC95 [-0.16,+0.06] · tercios -0.05 / +0.04 / -0.16
+     medio                                            :   299 · acierto  47% · Ø +0.16R IC95 [-0.02,+0.35] · tercios -0.01 / +0.07 / +0.43
+     alto (≥0.81)                                     :   299 · acierto  30% · Ø +0.08R IC95 [-0.16,+0.34] · tercios +0.44 / -0.07 / -0.08
+ 3) rango de la vela 1 vs su ATR · cortes 0.59 / 0.87
+     bajo (<0.59)                                     :   298 · acierto  51% · Ø +0.13R IC95 [-0.06,+0.36] · tercios +0.17 / -0.10 / +0.37
+     medio                                            :   299 · acierto  45% · Ø +0.06R IC95 [-0.10,+0.27] · tercios +0.13 / +0.14 / -0.17
+     alto (≥0.87)                                     :   299 · acierto  43% · Ø -0.00R IC95 [-0.16,+0.17] · tercios +0.06 / -0.02 / -0.05
+ 4) edad del CRT diario
+     1er 4H a favor del CRT diario                    :   468 · acierto  50% · Ø +0.18R IC95 [+0.02,+0.36] · tercios +0.27 / +0.18 / +0.11
+     2do                                              :   220 · acierto  42% · Ø -0.12R IC95 [-0.28,+0.07] · tercios -0.20 / -0.25 / +0.12
+     3ro o más                                        :   208 · acierto  43% · Ø -0.02R IC95 [-0.21,+0.20] · tercios +0.13 / -0.06 / -0.16
+     < 24 h desde el CRT diario                       :   575 · acierto  46% · Ø +0.04R IC95 [-0.09,+0.18] · tercios -0.06 / +0.11 / +0.07
+     24–48 h                                          :   197 · acierto  45% · Ø -0.01R IC95 [-0.21,+0.19] · tercios +0.13 / -0.23 / +0.14
+     > 48 h                                           :   124 · acierto  49% · Ø +0.26R IC95 [-0.08,+0.65] · tercios +0.72 / -0.04 / -0.15
+ 5) salida por tiempo (si no tocó el TP2 en N horas, cerrar)
+     cerrar a las 8 h                                 :   896 · acierto  47% · Ø +0.08R IC95 [-0.04,+0.20] · tercios +0.11 / +0.05 / +0.07
+     cerrar a las 16 h                                :   896 · acierto  48% · Ø +0.08R IC95 [-0.03,+0.20] · tercios +0.13 / +0.03 / +0.09
+     cerrar a las 24 h                                :   896 · acierto  47% · Ø +0.07R IC95 [-0.04,+0.21] · tercios +0.12 / +0.02 / +0.08
+     cerrar a las 48 h                                :   896 · acierto  46% · Ø +0.08R IC95 [-0.04,+0.21] · tercios +0.17 / +0.01 / +0.06
+ 6) día de la semana (NY)
+     lun                                              :    89 · acierto  49% · Ø +0.10R IC95 [-0.20,+0.47] · tercios +0.29 / +0.04 / -0.19
+     mar                                              :   114 · acierto  44% · Ø -0.09R IC95 [-0.33,+0.17] · tercios -0.16 / +0.08 / -0.21
+     mié                                              :   131 · acierto  41% · Ø -0.02R IC95 [-0.28,+0.27] · tercios +0.05 / -0.01 / -0.17
+     jue                                              :   138 · acierto  43% · Ø -0.03R IC95 [-0.25,+0.22] · tercios -0.02 / +0.01 / -0.07
+     vie                                              :   134 · acierto  47% · Ø +0.06R IC95 [-0.19,+0.34] · tercios +0.28 / +0.04 / -0.15
+     sin viernes                                      :   762 · acierto  46% · Ø +0.06R IC95 [-0.06,+0.18] · tercios +0.09 / +0.01 / +0.11
