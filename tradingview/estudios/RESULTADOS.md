@@ -78,3 +78,14 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - Oro (vela clave, barrido < 1/3): no suma (pocos casos: 24 con PDH/PDL, inestables).
 - BTC: barrió PDH/PDL +0.29R (105) y PWH/PWL +0.19R (172) vs +0.08R sin nivel; los 3 tercios positivos
   pero IC95 incluye 0 y el último tercio cae (+0.04). Tendencia, no regla.
+
+## BTC "primer 4H" (`primer4h.py`)
+- A (primer alineado del CRT diario; si falla calidad no hay trade): 338 ops · +0.24R (sin costos).
+- B (primer alineado que pasa la calidad): 387 ops · +0.20R (sin costos).
+
+## Fuera de muestra y costos (`oos_costos.py`) — gestión 50/50, costos: oro 0.40 USD, BTC 0.10% ida y vuelta
+- Oro (vela clave + barrido): desarrollo 2016–22 +0.22R sin costos / +0.03R con costos;
+  fuera de muestra 2023–26 +0.02R / −0.05R. Límite 25%: −0.03R / −0.11R fuera de muestra.
+- BTC (barrido + 1er 4H): desarrollo +0.25R / +0.03R; fuera de muestra +0.23R sin costos / −0.04R con costos.
+  Límite 50%: fuera de muestra +0.23R sin costos / −0.31R con costos (el stop chico hace que los costos pesen mucho).
+- Conclusión: la estructura se sostiene sin costos en BTC, pero con costos realistas ningún modelo mecánico gana.
