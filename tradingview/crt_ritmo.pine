@@ -54,6 +54,7 @@ string trMod  = input.string("4H alineado", "Mostrar niveles en", options = ["4H
 bool   trE1   = input.bool(false, "Marcar Entrada 1 (retesteo de CRT H / CRT L)", group = G5, tooltip = "En 2 años de datos (oro y BTC), esperar el retesteo del extremo barrido rindió PEOR que entrar al cierre de la vela 2: muchas veces el precio vuelve, sigue de largo y toca el stop. Por eso viene apagada.", display = display.none)
 bool   trZon  = input.bool(true, "Zonas de riesgo / beneficio", group = G5, display = display.none)
 bool   trTP3  = input.bool(true, "TP3 = objetivo del CRT diario", group = G5, tooltip = "En los CRT de 4H a favor del diario, marca el objetivo diario como TP3. En 11 años (oro en vela clave) y 8 años (BTC), la mejor gestión fue: 50% en TP2, mover el stop a la entrada y dejar el otro 50% hacia el objetivo diario. El objetivo diario se alcanza en ~1 de cada 4-5 operaciones.", display = display.none)
+string trLim  = input.string("Auto (oro 25% · BTC 50%)", "Entrada límite", options = ["Auto (oro 25% · BTC 50%)", "25%", "50%", "Apagada"], group = G5, tooltip = "Orden límite en un retroceso hacia la mecha: el % es del camino entre el cierre de la vela 2 y la Liquidez. El stop sigue en la Liquidez, así que el riesgo baja y el R:R sube. En los datos: oro 25% (se llena ~75%), BTC 50% (se llena ~65%, lo que mejor rindió).", display = display.none)
 color  cLiq   = input.color(#F9A825, "Liquidez", inline = "t", group = G5, display = display.none)
 color  cEnt   = input.color(#29B6F6, "Entrada", inline = "t", group = G5, display = display.none)
 color  cTP    = input.color(#3949AB, "TP", inline = "t", group = G5, display = display.none)
@@ -69,6 +70,7 @@ bool a4   = input.bool(true, "CRT de 4H alineado con el diario", group = GA, dis
 bool aRes = input.bool(false, "Resultado (objetivo / invalidación) de CRT D y 4H alineados", group = GA, display = display.none)
 
 bool SOLO3 = vig == "Solo durante la vela 3"
+float pctLim = trLim == "Apagada" ? na : trLim == "25%" ? 25.0 : trLim == "50%" ? 50.0 : syminfo.type == "crypto" ? 50.0 : 25.0
 
 // Valores efectivos según el modo
 bool   LIMPIO    = modo == "Oro · velas clave (limpio)"
@@ -286,6 +288,14 @@ nuevoTrade(int bIni, float h1, float l1, float liq, float e2, int dir, float tp3
     if hay3
         ls.push(line.new(xe, tp3In, x2, tp3In, color = cTP, style = line.style_dashed, width = 2))
         lbs.push(etqT(tp3In, "TP3 · Obj D " + f(tp3In) + (rsk > 0 ? " · 1:" + str.tostring(math.abs(tp3In - e2) / rsk, "#.#") : "") + " · tras TP2: stop a entrada", cTP))
+    // Entrada límite: retroceso hacia la mecha, mismo stop
+    if not na(pctLim)
+        float eL = e2 + (liq - e2) * pctLim / 100
+        float rL = math.abs(eL - liq)
+        string rr2 = rL > 0 ? " · TP2 1:" + str.tostring(math.abs(tp2 - eL) / rL, "#.#") : ""
+        string rr3 = rL > 0 and hay3 ? " · TP3 1:" + str.tostring(math.abs(tp3In - eL) / rL, "#.#") : ""
+        ls.push(line.new(xe, eL, x2, eL, color = cEnt, style = line.style_dotted, width = 2))
+        lbs.push(etqT(eL, "Entrada límite " + str.tostring(pctLim, "#") + "% " + f(eL) + rr2 + rr3, color.new(cEnt, 25)))
     box bR = trZon ? box.new(xe, math.max(e2, liq), x2, math.min(e2, liq), border_color = na, bgcolor = color.new(cDn, 82)) : na
     box bG = trZon ? box.new(xe, math.max(e2, tp2), x2, math.min(e2, tp2), border_color = na, bgcolor = color.new(cEnt, 85)) : na
     Trade.new(ls, lbs, bR, bG)
