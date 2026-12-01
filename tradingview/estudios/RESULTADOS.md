@@ -60,3 +60,9 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - Gestión 50/50 al cierre de la vela 2: oro +0.06R, BTC +0.05R, con IC95 muy anchos y tercios que cambian de signo.
 - Oro: el CRT diario EN CONTRA del semanal rindió más (+0.23R) que a favor (−0.05R a TP2) → alinear no ayuda.
 - Entrada límite en el diario: oro 50% +0.18R (inestable); BTC 50% −0.43R → no usar en diario.
+
+## Reentrada con CRT de 1H mientras el 4H alineado sigue activo (`reentrada_1h.py`)
+- Oro (4H en vela clave): 1H a favor dentro del 4H activo → TP del 1H 47% · +0.09R; gestión 50/50 +0.13R
+  (IC95 incluye 0, tercio del medio negativo). Control (1H a favor del D sin 4H activo): 40% · −0.07R.
+- BTC: sin mejora (−0.07R vs control −0.03R).
+- Ojo: "activo" = el 4H todavía no tocó su objetivo. Después del TP2 del 4H, la reentrada cae en el grupo control.
