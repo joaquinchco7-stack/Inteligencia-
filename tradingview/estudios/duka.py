@@ -1,0 +1,19 @@
+"""Carga velas de 1H de Dukascopy (archivos mensuales BID_candles_hour_1.bi5 ya bajados)."""
+import lzma, struct, os, glob, datetime
+from datetime import timezone
+def cargar(carpeta, sym):
+    out=[]
+    for f in sorted(glob.glob(os.path.join(carpeta, f"{sym}_*.bi5"))):
+        _, y, m = os.path.basename(f)[:-4].split("_"); y=int(y); m=int(m)
+        raw=open(f,"rb").read()
+        if not raw: continue
+        d=lzma.decompress(raw); base=datetime.datetime(y, m+1, 1, tzinfo=timezone.utc).timestamp()
+        for i in range(len(d)//24):
+            t,o,c,l,h,vol=struct.unpack(">5if", d[i*24:(i+1)*24])
+            if vol==0 and o==c==l==h: continue      # velas vacías (mercado cerrado)
+            out.append({"t":int(base+t),"o":o,"h":h,"l":l,"c":c})
+    # escala: Dukascopy guarda enteros (oro /1000, BTC /10)
+    esc = 1000.0 if sym=="XAUUSD" else 10.0
+    for v in out:
+        for k in "ohlc": v[k]/=esc
+    return out
