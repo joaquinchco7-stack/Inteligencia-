@@ -54,3 +54,9 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - Oro (velas clave): cierre vela 2 +0.08R · límite 25% +0.10R (se llena 75%) · límite 50% −0.07R (62%).
 - BTC: cierre vela 2 +0.06R · límite 25% +0.09R (78%) · límite 50% +0.24R IC95 [0.00,+0.51] (65%),
   positivo en los tres tercios pero cayendo (+0.54 / +0.17 / +0.01).
+
+## Entradas en CRT DIARIO a favor del SEMANAL (`w_d.py`, TP2 = obj D, TP3 = obj W)
+- Pocos casos: oro 133 en 11 años, BTC 100 en 8 (~1 por mes). Llegan al objetivo semanal 25% / 22%.
+- Gestión 50/50 al cierre de la vela 2: oro +0.06R, BTC +0.05R, con IC95 muy anchos y tercios que cambian de signo.
+- Oro: el CRT diario EN CONTRA del semanal rindió más (+0.23R) que a favor (−0.05R a TP2) → alinear no ayuda.
+- Entrada límite en el diario: oro 50% +0.18R (inestable); BTC 50% −0.43R → no usar en diario.
