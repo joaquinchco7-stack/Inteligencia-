@@ -19,10 +19,13 @@
 indicator("CRT Ritmo · Diario cada semana, 4H cada día", "CRT Ritmo", overlay = true, max_labels_count = 400, max_lines_count = 100)
 
 // ───────────────────────── Ajustes ─────────────────────────
+string G0 = "Modo"
+string modo   = input.string("Oro · velas clave (limpio)", "Modo", options = ["Oro · velas clave (limpio)", "Personalizado"], group = G0, tooltip = "Oro · velas clave (limpio): solo CRT de 4H cuya vela 2 abre a la 1, 5 o 9 de NY (3, 7 y 11 h AR), sin puntos de no alineados, sin 50%, sin Asia ni objetivo semanal, y con las velas clave sombreadas. En 11 años de oro fueron los CRT más estables. Personalizado: usa los ajustes de abajo.", display = display.none)
+bool   sombra = input.bool(true, "Sombrear velas clave (3 · 7 · 11 h AR)", group = G0, display = display.none)
 string G1 = "Reglas"
 string vig       = input.string("Hasta objetivo o invalidación", "Vigencia del CRT (plan)", options = ["Hasta objetivo o invalidación", "Solo durante la vela 3"], group = G1, tooltip = "Define hasta cuándo un CRT cuenta como 'activo' para el plan. La estadística siempre sigue cada CRT hasta objetivo o invalidación.", display = display.none)
-bool   soloClave = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. Sirve en el oro (OANDA). En BTC las velas de 4H abren a otras horas: ahí el filtro se ignora solo.", display = display.none)
-string noAli     = input.string("Punto", "CRT de 4H no alineados", options = ["Punto", "Etiqueta", "Ocultar"], group = G1, tooltip = "Cómo se muestran los CRT de 4H que NO van con el diario. Siempre se cuentan en la estadística.", display = display.none)
+bool   soloClaveIn = input.bool(false, "Solo CRT de 4H en velas clave (1 · 5 · 9 NY)", group = G1, tooltip = "La vela 2 del CRT de 4H tiene que abrir a la 1, 5 o 9 de Nueva York. Sirve en el oro (OANDA). En BTC las velas de 4H abren a otras horas: ahí el filtro se ignora solo.", display = display.none)
+string noAliIn     = input.string("Punto", "CRT de 4H no alineados", options = ["Punto", "Etiqueta", "Ocultar"], group = G1, tooltip = "Cómo se muestran los CRT de 4H que NO van con el diario. Siempre se cuentan en la estadística.", display = display.none)
 
 string G2 = "Vista"
 bool   verObjD = input.bool(true, "Objetivo del CRT diario", group = G2, display = display.none)
@@ -37,10 +40,10 @@ string posP    = input.string("Arriba derecha", "Posición del panel", options =
 string tamP    = input.string("Muy chico", "Tamaño del panel", options = ["Muy chico", "Chico", "Normal"], group = G2, display = display.none)
 
 string G3 = "Rango del CRT (CRH · CRL)"
-bool   verObjW = input.bool(true, "Objetivo del CRT semanal", group = G3, tooltip = "Línea del objetivo del CRT semanal activo (el destino de la semana). Suele estar lejos del precio: si no la ves, alejá el zoom.", display = display.none)
+bool   verObjWIn = input.bool(true, "Objetivo del CRT semanal", group = G3, tooltip = "Línea del objetivo del CRT semanal activo (el destino de la semana). Suele estar lejos del precio: si no la ves, alejá el zoom.", display = display.none)
 bool   verRD   = input.bool(true, "Rango del CRT diario", group = G3, tooltip = "Marca el máximo (CRH) y el mínimo (CRL) de la vela 1 del CRT diario activo. El extremo que es objetivo va más marcado.", display = display.none)
-bool   verR4   = input.bool(true, "Rango del CRT de 4H", group = G3, display = display.none)
-bool   ver50   = input.bool(true, "Línea 50% del rango", group = G3, display = display.none)
+bool   verR4In   = input.bool(true, "Rango del CRT de 4H", group = G3, display = display.none)
+bool   ver50In   = input.bool(true, "Línea 50% del rango", group = G3, display = display.none)
 bool   txtR    = input.bool(true, "Texto CRH / CRL", group = G3, display = display.none)
 string estR    = input.string("Puntos", "Estilo", options = ["Puntos", "Rayas", "Sólida"], group = G3, display = display.none)
 
@@ -53,7 +56,7 @@ color  cEnt   = input.color(#29B6F6, "Entrada", inline = "t", group = G5, displa
 color  cTP    = input.color(#3949AB, "TP", inline = "t", group = G5, display = display.none)
 
 string G6 = "Sesión de Asia"
-bool   verAsia = input.bool(true, "Máximo y mínimo de Asia", group = G6, tooltip = "Rango de Asia (20:00 a 00:00 de Nueva York = 22:00 a 02:00 de Argentina). Es la liquidez que Londres y Nueva York suelen ir a buscar. Cuando el precio la barre, la etiqueta dice 'barrida'.", display = display.none)
+bool   verAsiaIn = input.bool(true, "Máximo y mínimo de Asia", group = G6, tooltip = "Rango de Asia (20:00 a 00:00 de Nueva York = 22:00 a 02:00 de Argentina). Es la liquidez que Londres y Nueva York suelen ir a buscar. Cuando el precio la barre, la etiqueta dice 'barrida'.", display = display.none)
 string sesAsia = input.session("2000-0000", "Horario (hora de NY)", group = G6, display = display.none)
 color  cAsia   = input.color(#AB47BC, "Color", group = G6, display = display.none)
 
@@ -63,6 +66,15 @@ bool a4   = input.bool(true, "CRT de 4H alineado con el diario", group = GA, dis
 bool aRes = input.bool(false, "Resultado (objetivo / invalidación) de CRT D y 4H alineados", group = GA, display = display.none)
 
 bool SOLO3 = vig == "Solo durante la vela 3"
+
+// Valores efectivos según el modo
+bool   LIMPIO    = modo == "Oro · velas clave (limpio)"
+bool   soloClave = LIMPIO or soloClaveIn
+string noAli     = LIMPIO ? "Ocultar" : noAliIn
+bool   verObjW   = LIMPIO ? false : verObjWIn
+bool   verR4     = LIMPIO ? false : verR4In
+bool   ver50     = LIMPIO ? false : ver50In
+bool   verAsia   = LIMPIO ? false : verAsiaIn
 
 // ───────────────────────── Utilidades ─────────────────────────
 f(float x) =>
@@ -421,6 +433,12 @@ if hSt == 1
     else if hDir == 1 ? close < hInv : close > hInv
         hSt := 3
 
+// ───────────────────────── Velas clave del oro (4H que abren 1 · 5 · 9 NY) ─────────────────────────
+int  hBar   = hour(time, "America/New_York")
+int  inicioClave = hBar >= 1 and hBar < 5 ? 1 : hBar >= 5 and hBar < 9 ? 5 : hBar >= 9 and hBar < 13 ? 9 : -1
+bool enClave = hayClave and inicioClave > 0 and timeframe.in_seconds() <= 3600
+bgcolor(sombra and enClave ? color.new(#FFB300, inicioClave == 9 ? 88 : 93) : na, title = "Velas clave")
+
 // ───────────────────────── Sesión de Asia: máximo y mínimo ─────────────────────────
 bool enAsia = verAsia and not na(time(timeframe.period, sesAsia, "America/New_York")) and timeframe.in_seconds() <= 3600
 var float aH = na
@@ -600,6 +618,17 @@ if pModo != "Oculto" and barstate.islast
         r := celda(r, "D", cD, dSt == 1 ? colDir(dDir) : dm, ts)
         r := celda(r, "4H", c4, crt4Hoy > 0 and hSt == 1 and hAli ? colDir(hDir) : dm, ts)
         r := celda(r, "Plan", cP, ya ? colDir(dDir) : fg, ts)
+        if hayClave
+            int  hN  = hour(timenow, "America/New_York")
+            int  ini = hN >= 1 and hN < 5 ? 1 : hN >= 5 and hN < 9 ? 5 : hN >= 9 and hN < 13 ? 9 : -1
+            int  dN  = dayofmonth(timenow, "America/New_York")
+            int  mN  = month(timenow, "America/New_York")
+            int  yN  = year(timenow, "America/New_York")
+            int  prox = hN < 1 ? 1 : hN < 5 ? 5 : hN < 9 ? 9 : 25
+            int  tProx = prox == 25 ? timestamp("America/New_York", yN, mN, dN, 1, 0) + 86400000 : timestamp("America/New_York", yN, mN, dN, prox, 0)
+            int  tIni  = ini > 0 ? timestamp("America/New_York", yN, mN, dN, ini, 0) : na
+            string cK = ini > 0 ? "▶ En vela clave " + str.format("{0,number,00}", hour(tIni, "America/Argentina/Buenos_Aires")) + "h AR · confirma " + str.format("{0,number,00}", hour(tIni + 4 * 3600000, "America/Argentina/Buenos_Aires")) + "h" : "Próxima vela clave " + str.format("{0,number,00}", hour(tProx, "America/Argentina/Buenos_Aires")) + "h AR"
+            r := celda(r, "Clave", cK, ini == 9 ? color.new(#FFB300, 0) : fg, ts)
         if verAsia and not na(aH)
             string cAs = "H " + f(aH) + (bAH ? " ✓" : "") + " · L " + f(aL) + (bAL ? " ✓" : "") + (aFin ? "" : " (en curso)")
             r := celda(r, "Asia", cAs, cAsia, ts)
