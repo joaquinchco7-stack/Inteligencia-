@@ -436,7 +436,7 @@ if hSt == 1
 // ───────────────────────── Velas clave del oro (4H que abren 1 · 5 · 9 NY) ─────────────────────────
 int  hBar   = hour(time, "America/New_York")
 int  inicioClave = hBar >= 1 and hBar < 5 ? 1 : hBar >= 5 and hBar < 9 ? 5 : hBar >= 9 and hBar < 13 ? 9 : -1
-bool enClave = hayClave and inicioClave > 0 and timeframe.in_seconds() <= 3600
+bool enClave = hayClave and inicioClave > 0 and timeframe.in_seconds() <= 3600 and time >= timenow - 36 * 3600000   // solo hoy/ayer, para no ensuciar
 bgcolor(sombra and enClave ? color.new(#FFB300, inicioClave == 9 ? 88 : 93) : na, title = "Velas clave")
 
 // ───────────────────────── Sesión de Asia: máximo y mínimo ─────────────────────────
