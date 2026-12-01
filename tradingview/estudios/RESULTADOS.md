@@ -49,3 +49,8 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - Mejor gestión: 50% en TP2 + stop a la entrada + 50% al objetivo diario → oro +0.08R, BTC +0.06R.
 - Stop detrás del CRT H/L (en vez de la mecha): duplica el R:R pero baja el acierto (TP2 47%→34% oro,
   46%→35% BTC; TP3 24%→14% oro) y el resultado empeora (oro −0.02R vs +0.08R; BTC +0.02R vs +0.06R).
+
+## Entrada límite en retroceso hacia la mecha (`entrada_limite.py`, stop igual en la Liquidez, gestión 50/50)
+- Oro (velas clave): cierre vela 2 +0.08R · límite 25% +0.10R (se llena 75%) · límite 50% −0.07R (62%).
+- BTC: cierre vela 2 +0.06R · límite 25% +0.09R (78%) · límite 50% +0.24R IC95 [0.00,+0.51] (65%),
+  positivo en los tres tercios pero cayendo (+0.54 / +0.17 / +0.01).
