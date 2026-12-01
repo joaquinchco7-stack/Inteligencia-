@@ -51,6 +51,7 @@ string G5 = "Niveles de trade (CRT de 4H)"
 string trMod  = input.string("4H alineado", "Mostrar niveles en", options = ["4H alineado", "Todo CRT de 4H", "Apagado"], group = G5, tooltip = "Dibuja sobre el CRT de 4H: Liquidez (SL), CRT H, CRT L, Entrada 1 (retesteo del extremo barrido), Entrada 2 (cierre de la vela 2), TP1 (50% del rango) y TP2 (extremo opuesto), con zonas de riesgo y beneficio. Solo niveles: la entrada la decidís vos.", display = display.none)
 bool   trE1   = input.bool(false, "Marcar Entrada 1 (retesteo de CRT H / CRT L)", group = G5, tooltip = "En 2 años de datos (oro y BTC), esperar el retesteo del extremo barrido rindió PEOR que entrar al cierre de la vela 2: muchas veces el precio vuelve, sigue de largo y toca el stop. Por eso viene apagada.", display = display.none)
 bool   trZon  = input.bool(true, "Zonas de riesgo / beneficio", group = G5, display = display.none)
+bool   trTP3  = input.bool(true, "TP3 = objetivo del CRT diario", group = G5, tooltip = "En los CRT de 4H a favor del diario, marca el objetivo diario como TP3. En 11 años (oro en vela clave) y 8 años (BTC), la mejor gestión fue: 50% en TP2, mover el stop a la entrada y dejar el otro 50% hacia el objetivo diario. El objetivo diario se alcanza en ~1 de cada 4-5 operaciones.", display = display.none)
 color  cLiq   = input.color(#F9A825, "Liquidez", inline = "t", group = G5, display = display.none)
 color  cEnt   = input.color(#29B6F6, "Entrada", inline = "t", group = G5, display = display.none)
 color  cTP    = input.color(#3949AB, "TP", inline = "t", group = G5, display = display.none)
@@ -253,7 +254,7 @@ type Trade
 etqT(float y, string tx, color c) =>
     label.new(bar_index + 3, y, tx, style = label.style_label_left, color = c, textcolor = color.white, size = size.tiny)
 
-nuevoTrade(int bIni, float h1, float l1, float liq, float e2, int dir) =>
+nuevoTrade(int bIni, float h1, float l1, float liq, float e2, int dir, float tp3In) =>
     int   x1  = math.max(math.min(bIni, bar_index), bar_index - 4999)
     int   xe  = bar_index
     int   x2  = bar_index + 3
@@ -278,6 +279,11 @@ nuevoTrade(int bIni, float h1, float l1, float liq, float e2, int dir) =>
     lbs.push(etqT(l1, nL, dir == 1 ? cEnt : cTP))
     lbs.push(etqT(e2, "Entrada 2 " + f(e2), cEnt))
     lbs.push(etqT(tp1, "TP1 " + f(tp1) + r1, cTP))
+    // TP3 = objetivo del CRT diario (solo si está más allá del TP2)
+    bool  hay3 = not na(tp3In) and (dir == 1 ? tp3In > tp2 : tp3In < tp2)
+    if hay3
+        ls.push(line.new(xe, tp3In, x2, tp3In, color = cTP, style = line.style_dashed, width = 2))
+        lbs.push(etqT(tp3In, "TP3 · Obj D " + f(tp3In) + (rsk > 0 ? " · 1:" + str.tostring(math.abs(tp3In - e2) / rsk, "#.#") : "") + " · tras TP2: stop a entrada", cTP))
     box bR = trZon ? box.new(xe, math.max(e2, liq), x2, math.min(e2, liq), border_color = na, bgcolor = color.new(cDn, 82)) : na
     box bG = trZon ? box.new(xe, math.max(e2, tp2), x2, math.min(e2, tp2), border_color = na, bgcolor = color.new(cEnt, 85)) : na
     Trade.new(ls, lbs, bR, bG)
@@ -418,12 +424,12 @@ if ev4 != 0
         rg4 := na
         tr4 := na
     if conTrade
-        tr4 := nuevoTrade(bi4, hi4, lo4, in4, ci4, ev4)
+        tr4 := nuevoTrade(bi4, hi4, lo4, in4, ci4, ev4, trTP3 and alineado ? dTgt : na)
     else if verR4 and (alineado or noAli != "Ocultar")
         rg4 := nuevoRango(bi4, hi4, lo4, ev4, "4H", alineado ? colDir(ev4) : color.new(chart.fg_color, 40))
     sets.push(Set.new(ev4, tg4, in4, alineado ? 1 : 2, estrella, clave, 0, lb, noAli == "Punto" and not alineado ? "" : tx, ci4, riesgo))
     if alineado and a4 and barstate.isconfirmed
-        alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · entrada " + f(ci4) + " · SL " + f(in4) + " · TP1 " + f(((ev4 == 1 ? (hi4 + lo4) / 2 > ci4 : (hi4 + lo4) / 2 < ci4) ? (hi4 + lo4) / 2 : (ci4 + tg4) / 2)) + " · TP2 " + f(tg4) + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
+        alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · entrada " + f(ci4) + " · SL " + f(in4) + " · TP1 " + f(((ev4 == 1 ? (hi4 + lo4) / 2 > ci4 : (hi4 + lo4) / 2 < ci4) ? (hi4 + lo4) / 2 : (ci4 + tg4) / 2)) + " · TP2 " + f(tg4) + (trTP3 and alineado and (ev4 == 1 ? dTgt > tg4 : dTgt < tg4) ? " · TP3 (obj D) " + f(dTgt) : "") + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar_close)
 
 if hSt == 1
     rg4.mover()
