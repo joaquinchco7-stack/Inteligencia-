@@ -73,3 +73,8 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - Combinado: oro barrido < 1/3 → +0.16R (vs +0.08R); BTC barrido < 1/3 + 1er 4H → +0.24R IC95 [+0.04,+0.48]
   (tercios +0.35/+0.30/+0.09); los descartados −0.05R.
 - Dónde cierra la vela 2 y rango vs ATR: sin regla clara. Salida por tiempo: no cambia nada. Viernes: casi nada.
+
+## Key level (`key_level.py`): el barrido de la vela 2 además tomó PDH/PDL o PWH/PWL
+- Oro (vela clave, barrido < 1/3): no suma (pocos casos: 24 con PDH/PDL, inestables).
+- BTC: barrió PDH/PDL +0.29R (105) y PWH/PWL +0.19R (172) vs +0.08R sin nivel; los 3 tercios positivos
+  pero IC95 incluye 0 y el último tercio cae (+0.04). Tendencia, no regla.
