@@ -1,0 +1,35 @@
+
+== XAUUSD
+  a favor         : llega al objetivo diario   47% ±  8 (n=133) · después gira a la vela 2 en 5 días   70% ± 11 (n=63)
+  sin CRT semanal : llega al objetivo diario   48% ±  4 (n=615) · después gira a la vela 2 en 5 días   66% ±  5 (n=294)
+  en contra       : llega al objetivo diario   47% ±  7 (n=176) · después gira a la vela 2 en 5 días   61% ± 10 (n=83) · llega al objetivo SEMANAL en 10 días   25% ±  9 (n=83)
+
+== BTCUSD
+  a favor         : llega al objetivo diario   47% ± 10 (n=100) · después gira a la vela 2 en 5 días   62% ± 14 (n=47)
+  sin CRT semanal : llega al objetivo diario   49% ±  4 (n=579) · después gira a la vela 2 en 5 días   65% ±  6 (n=281)
+  en contra       : llega al objetivo diario   48% ± 10 (n=102) · después gira a la vela 2 en 5 días   63% ± 13 (n=49) · llega al objetivo SEMANAL en 10 días   24% ± 12 (n=49)
+
+== XAGUSD
+  a favor         : llega al objetivo diario   54% ±  9 (n=121) · después gira a la vela 2 en 5 días   58% ± 12 (n=65)
+  sin CRT semanal : llega al objetivo diario   50% ±  4 (n=664) · después gira a la vela 2 en 5 días   64% ±  5 (n=331)
+  en contra       : llega al objetivo diario   43% ±  8 (n=153) · después gira a la vela 2 en 5 días   59% ± 12 (n=66) · llega al objetivo SEMANAL en 10 días   26% ± 11 (n=66)
+
+== ETHUSD
+  a favor         : llega al objetivo diario   45% ±  9 (n=107) · después gira a la vela 2 en 5 días   67% ± 13 (n=48)
+  sin CRT semanal : llega al objetivo diario   46% ±  4 (n=649) · después gira a la vela 2 en 5 días   64% ±  5 (n=301)
+  en contra       : llega al objetivo diario   55% ±  9 (n=120) · después gira a la vela 2 en 5 días   62% ± 12 (n=66) · llega al objetivo SEMANAL en 10 días   18% ±  9 (n=66)
+
+== EURUSD
+  a favor         : llega al objetivo diario   49% ±  9 (n=124) · después gira a la vela 2 en 5 días   66% ± 12 (n=61)
+  sin CRT semanal : llega al objetivo diario   47% ±  4 (n=642) · después gira a la vela 2 en 5 días   66% ±  5 (n=301)
+  en contra       : llega al objetivo diario   47% ±  8 (n=155) · después gira a la vela 2 en 5 días   66% ± 11 (n=73) · llega al objetivo SEMANAL en 10 días   32% ± 11 (n=73)
+
+== GBPUSD
+  a favor         : llega al objetivo diario   47% ± 10 (n=103) · después gira a la vela 2 en 5 días   73% ± 13 (n=48)
+  sin CRT semanal : llega al objetivo diario   46% ±  4 (n=669) · después gira a la vela 2 en 5 días   65% ±  5 (n=309)
+  en contra       : llega al objetivo diario   39% ±  9 (n=117) · después gira a la vela 2 en 5 días   65% ± 14 (n=46) · llega al objetivo SEMANAL en 10 días   39% ± 14 (n=46)
+
+== LOS 6 ACTIVOS JUNTOS
+  a favor         : llega al objetivo diario   48% ±  4 (n=688) · después gira a la vela 2 en 5 días   66% ±  5 (n=332)
+  sin CRT semanal : llega al objetivo diario   48% ±  2 (n=3818) · después gira a la vela 2 en 5 días   65% ±  2 (n=1817)
+  en contra       : llega al objetivo diario   47% ±  3 (n=823) · después gira a la vela 2 en 5 días   63% ±  5 (n=383) · llega al objetivo SEMANAL en 10 días   27% ±  4 (n=383)
