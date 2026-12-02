@@ -1,0 +1,37 @@
+Referencia: una moneda sin ventaja (Ø 0R) pasa F1+F2 ~33% con cualquier objetivo.
+
+===== costos normales (oro 0.40 USD · BTC 0.10%)
+  XAUUSD todo    objetivo 0.3R: 231 ops · gana  59% (empata con  89%) · Ø -0.332R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD todo    objetivo 0.5R: 231 ops · gana  55% (empata con  77%) · Ø -0.310R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD todo    objetivo 0.7R: 231 ops · gana  52% (empata con  68%) · Ø -0.249R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD todo    objetivo 1.0R: 231 ops · gana  46% (empata con  58%) · Ø -0.236R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   2%
+  XAUUSD 2023-26 objetivo 0.3R:  67 ops · gana  63% (empata con  82%) · Ø -0.252R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD 2023-26 objetivo 0.5R:  67 ops · gana  55% (empata con  71%) · Ø -0.239R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD 2023-26 objetivo 0.7R:  67 ops · gana  51% (empata con  63%) · Ø -0.204R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   1%
+  XAUUSD 2023-26 objetivo 1.0R:  67 ops · gana  42% (empata con  53%) · Ø -0.231R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   2%
+  BTCUSD todo    objetivo 0.3R: 338 ops · gana  58% (empata con  95%) · Ø -0.254R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  BTCUSD todo    objetivo 0.5R: 338 ops · gana  60% (empata con  83%) · Ø -0.239R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  BTCUSD todo    objetivo 0.7R: 338 ops · gana  58% (empata con  73%) · Ø -0.199R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   2%
+  BTCUSD todo    objetivo 1.0R: 338 ops · gana  52% (empata con  62%) · Ø -0.167R · pasa F1+F2 riesgo 0.5%   0% · 1%   1% · 2%   6%
+  BTCUSD 2023-26 objetivo 0.3R: 166 ops · gana  57% (empata con  97%) · Ø -0.177R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   1%
+  BTCUSD 2023-26 objetivo 0.5R: 166 ops · gana  64% (empata con  84%) · Ø -0.161R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   2%
+  BTCUSD 2023-26 objetivo 0.7R: 166 ops · gana  61% (empata con  74%) · Ø -0.143R · pasa F1+F2 riesgo 0.5%   0% · 1%   1% · 2%   5%
+  BTCUSD 2023-26 objetivo 1.0R: 166 ops · gana  55% (empata con  63%) · Ø -0.122R · pasa F1+F2 riesgo 0.5%   0% · 1%   3% · 2%  10%
+
+===== costos bajos (oro 0.20 USD · BTC 0.04%)
+  XAUUSD todo    objetivo 0.3R: 231 ops · gana  62% (empata con  83%) · Ø -0.255R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD todo    objetivo 0.5R: 231 ops · gana  56% (empata con  72%) · Ø -0.233R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD todo    objetivo 0.7R: 231 ops · gana  53% (empata con  63%) · Ø -0.172R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   2%
+  XAUUSD todo    objetivo 1.0R: 231 ops · gana  46% (empata con  54%) · Ø -0.159R · pasa F1+F2 riesgo 0.5%   0% · 1%   1% · 2%   6%
+  XAUUSD 2023-26 objetivo 0.3R:  67 ops · gana  63% (empata con  79%) · Ø -0.219R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD 2023-26 objetivo 0.5R:  67 ops · gana  55% (empata con  69%) · Ø -0.205R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   0%
+  XAUUSD 2023-26 objetivo 0.7R:  67 ops · gana  51% (empata con  61%) · Ø -0.171R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   1%
+  XAUUSD 2023-26 objetivo 1.0R:  67 ops · gana  42% (empata con  52%) · Ø -0.198R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   3%
+  BTCUSD todo    objetivo 0.3R: 338 ops · gana  72% (empata con  84%) · Ø -0.110R · pasa F1+F2 riesgo 0.5%   0% · 1%   0% · 2%   1%
+  BTCUSD todo    objetivo 0.5R: 338 ops · gana  65% (empata con  73%) · Ø -0.094R · pasa F1+F2 riesgo 0.5%   0% · 1%   1% · 2%   5%
+  BTCUSD todo    objetivo 0.7R: 338 ops · gana  60% (empata con  64%) · Ø -0.054R · pasa F1+F2 riesgo 0.5%   1% · 1%   9% · 2%  16%
+  BTCUSD todo    objetivo 1.0R: 338 ops · gana  53% (empata con  55%) · Ø -0.022R · pasa F1+F2 riesgo 0.5%  16% · 1%  22% · 2%  27%
+  BTCUSD 2023-26 objetivo 0.3R: 166 ops · gana  79% (empata con  85%) · Ø -0.020R · pasa F1+F2 riesgo 0.5%   6% · 1%  14% · 2%  17%
+  BTCUSD 2023-26 objetivo 0.5R: 166 ops · gana  71% (empata con  74%) · Ø -0.004R · pasa F1+F2 riesgo 0.5%  25% · 1%  28% · 2%  28%
+  BTCUSD 2023-26 objetivo 0.7R: 166 ops · gana  64% (empata con  65%) · Ø +0.014R · pasa F1+F2 riesgo 0.5%  50% · 1%  41% · 2%  37%
+  BTCUSD 2023-26 objetivo 1.0R: 166 ops · gana  55% (empata con  55%) · Ø +0.035R · pasa F1+F2 riesgo 0.5%  65% · 1%  49% · 2%  41%
