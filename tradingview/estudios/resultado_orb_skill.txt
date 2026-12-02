@@ -1,0 +1,21 @@
+Datos: 42 símbolos · 2026-09-08 a 2026-12-01 · 78 sesiones completas
+
+== Objetivo 1R (costo acciones 0.02 USD por acción ida y vuelta)
+  Compra · acciones                      n= 1180 · días 59 · objetivo  35% · stop  40% · cierre  25% · Ø bruto -0.063R · costo 0.024R · Ø neto -0.087R · IC95 (bootstrap por día) [-0.160, -0.018] · P(Ø>0) 1%
+  Compra · ETF (SPY QQQ IWM)             n=  115 · días 49 · objetivo  48% · stop  47% · cierre   5% · Ø bruto -0.004R · costo 0.016R · Ø neto -0.020R · IC95 (bootstrap por día) [-0.223, +0.184] · P(Ø>0) 43%
+  Compra · oro GC=F                      n=   22 · días 22 · objetivo  45% · stop  41% · cierre  14% · Ø bruto +0.069R · costo 0.049R · Ø neto +0.020R · IC95 (bootstrap por día) [-0.367, +0.396] · P(Ø>0) 54%
+  Compra · BTC-USD                       n=   36 · días 36 · objetivo  58% · stop  42% · cierre   0% · Ø bruto +0.167R · costo 0.491R · Ø neto -0.324R · IC95 (bootstrap por día) [-0.668, +0.023] · P(Ø>0) 3%
+  Control: venta · acciones              n= 1237 · días 59 · objetivo  40% · stop  35% · cierre  25% · Ø bruto +0.045R · costo 0.030R · Ø neto +0.015R · IC95 (bootstrap por día) [-0.092, +0.118] · P(Ø>0) 60%
+  Compra · acciones · costo 0.01         n= 1180 · días 59 · objetivo  35% · stop  40% · cierre  25% · Ø bruto -0.063R · costo 0.012R · Ø neto -0.075R · IC95 (bootstrap por día) [-0.148, -0.006] · P(Ø>0) 2%
+  Compra · acciones · costo 0.05         n= 1180 · días 59 · objetivo  35% · stop  40% · cierre  25% · Ø bruto -0.063R · costo 0.061R · Ø neto -0.123R · IC95 (bootstrap por día) [-0.196, -0.055] · P(Ø>0) 0%
+  Por acción: Ø neto positivo en 11 de 37 (cada una con ~20-40 trades: ruido alto)
+
+== Objetivo 2R (costo acciones 0.02 USD por acción ida y vuelta)
+  Compra · acciones                      n= 1180 · días 59 · objetivo  14% · stop  44% · cierre  42% · Ø bruto -0.041R · costo 0.024R · Ø neto -0.065R · IC95 (bootstrap por día) [-0.162, +0.027] · P(Ø>0) 8%
+  Compra · ETF (SPY QQQ IWM)             n=  115 · días 49 · objetivo  29% · stop  56% · cierre  16% · Ø bruto +0.088R · costo 0.016R · Ø neto +0.072R · IC95 (bootstrap por día) [-0.244, +0.397] · P(Ø>0) 67%
+  Compra · oro GC=F                      n=   22 · días 22 · objetivo  32% · stop  45% · cierre  23% · Ø bruto +0.196R · costo 0.049R · Ø neto +0.147R · IC95 (bootstrap por día) [-0.380, +0.709] · P(Ø>0) 69%
+  Compra · BTC-USD                       n=   36 · días 36 · objetivo  25% · stop  67% · cierre   8% · Ø bruto -0.070R · costo 0.491R · Ø neto -0.561R · IC95 (bootstrap por día) [-1.021, -0.087] · P(Ø>0) 1%
+  Control: venta · acciones              n= 1237 · días 59 · objetivo  20% · stop  39% · cierre  42% · Ø bruto +0.115R · costo 0.030R · Ø neto +0.085R · IC95 (bootstrap por día) [-0.075, +0.246] · P(Ø>0) 85%
+  Compra · acciones · costo 0.01         n= 1180 · días 59 · objetivo  14% · stop  44% · cierre  42% · Ø bruto -0.041R · costo 0.012R · Ø neto -0.053R · IC95 (bootstrap por día) [-0.150, +0.039] · P(Ø>0) 13%
+  Compra · acciones · costo 0.05         n= 1180 · días 59 · objetivo  14% · stop  44% · cierre  42% · Ø bruto -0.041R · costo 0.061R · Ø neto -0.101R · IC95 (bootstrap por día) [-0.198, -0.009] · P(Ø>0) 2%
+  Por acción: Ø neto positivo en 11 de 37 (cada una con ~20-40 trades: ruido alto)
