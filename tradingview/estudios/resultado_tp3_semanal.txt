@@ -1,0 +1,20 @@
+
+== XAUUSD
+  a favor         : n= 35 · llega al TP2  43% · llega al TP3   9% (± 9) · Ø neto -0.36R
+  sin CRT semanal : n=138 · llega al TP2  41% · llega al TP3  12% (± 5) · Ø neto -0.05R
+  en contra       : n= 58 · llega al TP2  48% · llega al TP3  16% (± 9) · Ø neto +0.04R
+
+== BTCUSD
+  a favor         : n= 39 · llega al TP2  33% · llega al TP3   8% (± 8) · Ø neto -0.57R
+  sin CRT semanal : n=262 · llega al TP2  49% · llega al TP3  10% (± 4) · Ø neto -0.09R
+  en contra       : n= 37 · llega al TP2  46% · llega al TP3  19% (± 13) · Ø neto +0.09R
+
+== XAGUSD
+  a favor         : n= 41 · llega al TP2  41% · llega al TP3   7% (± 8) · Ø neto -0.54R
+  sin CRT semanal : n=159 · llega al TP2  41% · llega al TP3   6% (± 4) · Ø neto -0.73R
+  en contra       : n= 40 · llega al TP2  32% · llega al TP3   5% (± 7) · Ø neto -0.84R
+
+== ETHUSD
+  a favor         : n= 37 · llega al TP2  30% · llega al TP3   5% (± 7) · Ø neto +1.00R
+  sin CRT semanal : n=283 · llega al TP2  46% · llega al TP3   7% (± 3) · Ø neto -0.26R
+  en contra       : n= 41 · llega al TP2  34% · llega al TP3  12% (± 10) · Ø neto -0.47R
