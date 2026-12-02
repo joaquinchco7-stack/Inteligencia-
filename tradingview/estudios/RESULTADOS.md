@@ -99,3 +99,10 @@ CRT diario activo a las 07 NY (+ variante con 4H alineado), gatillo CRT de M5 en
   consistente, pero con 0.7 pips de costo queda +0.04R / −0.01R → fondeo 21-43%, igual que una moneda (30-34%).
 - Stop en la mecha de M5 (4-5 pips): el costo se come 0.15R por trade → todo negativo.
 Conclusión: el CRT D/4H no le da a la entrada de NY a 1:1 una ventaja que sobreviva a los costos.
+
+## Patrón del trader: barrido en NY y reversión, 10/10 pips (fx_barrido.py, resultado_fx_barrido.txt)
+Niveles Asia / Londres / día anterior, gatillo M5 que barre y cierra adentro entre 07 y 11 NY, 1:1 de 10 pips, costo 0.7 pips.
+24 combinaciones (par × nivel × filtro CRT D): NINGUNA positiva con costos en 2020-22 Y en 2023-26 a la vez.
+Mejor en desarrollo: GBPUSD cualquier nivel a favor del CRT D, 59% / +0.11R → 2023-26 49% / −0.10R (se da vuelta).
+Mejor en 2023-26: GBPUSD Londres en contra, 55% / +0.03R → 2020-22 51% / −0.06R.
+Conclusión: el barrido en NY a 1:1 fijo, medido mecánicamente, gana ~45-55% (azar) y pierde el costo.

@@ -1,0 +1,150 @@
+
+===== stop 10 / objetivo 10 pips · costo 0.0 pips
+  EURUSD Asia         sin filtro          2020-22:  147 ops · gana  45% · Ø -0.097R · PF 0.82 · DD 21.3R · stop medio 10.0 pips
+  EURUSD Asia         sin filtro          2023-26:  200 ops · gana  44% · Ø -0.130R · PF 0.77 · DD 34.0R · stop medio 10.0 pips
+  EURUSD Asia         a favor del CRT D   2020-22:   71 ops · gana  48% · Ø -0.034R · PF 0.93 · DD 8.4R · stop medio 10.0 pips
+  EURUSD Asia         a favor del CRT D   2023-26:   96 ops · gana  46% · Ø -0.091R · PF 0.83 · DD 14.0R · stop medio 10.0 pips
+  EURUSD Asia         en contra del CRT D 2020-22:   76 ops · gana  42% · Ø -0.156R · PF 0.73 · DD 14.8R · stop medio 10.0 pips
+  EURUSD Asia         en contra del CRT D 2023-26:  104 ops · gana  41% · Ø -0.165R · PF 0.71 · DD 22.2R · stop medio 10.0 pips
+  EURUSD Londres      sin filtro          2020-22:  177 ops · gana  52% · Ø +0.040R · PF 1.08 · DD 14.0R · stop medio 10.0 pips
+  EURUSD Londres      sin filtro          2023-26:  226 ops · gana  47% · Ø -0.046R · PF 0.91 · DD 23.1R · stop medio 10.0 pips
+  EURUSD Londres      a favor del CRT D   2020-22:   89 ops · gana  48% · Ø -0.030R · PF 0.94 · DD 10.7R · stop medio 10.0 pips
+  EURUSD Londres      a favor del CRT D   2023-26:  126 ops · gana  47% · Ø -0.045R · PF 0.91 · DD 13.1R · stop medio 10.0 pips
+  EURUSD Londres      en contra del CRT D 2020-22:   88 ops · gana  56% · Ø +0.111R · PF 1.25 · DD 9.0R · stop medio 10.0 pips
+  EURUSD Londres      en contra del CRT D 2023-26:  100 ops · gana  48% · Ø -0.048R · PF 0.91 · DD 12.8R · stop medio 10.0 pips
+  EURUSD Día anterior sin filtro          2020-22:  120 ops · gana  49% · Ø -0.017R · PF 0.97 · DD 9.0R · stop medio 10.0 pips
+  EURUSD Día anterior sin filtro          2023-26:  146 ops · gana  49% · Ø -0.031R · PF 0.94 · DD 16.6R · stop medio 10.0 pips
+  EURUSD Día anterior a favor del CRT D   2020-22:   49 ops · gana  39% · Ø -0.224R · PF 0.63 · DD 14.0R · stop medio 10.0 pips
+  EURUSD Día anterior a favor del CRT D   2023-26:   51 ops · gana  53% · Ø +0.042R · PF 1.09 · DD 8.0R · stop medio 10.0 pips
+  EURUSD Día anterior en contra del CRT D 2020-22:   71 ops · gana  56% · Ø +0.127R · PF 1.29 · DD 5.0R · stop medio 10.0 pips
+  EURUSD Día anterior en contra del CRT D 2023-26:   95 ops · gana  47% · Ø -0.071R · PF 0.87 · DD 15.7R · stop medio 10.0 pips
+  EURUSD Cualquiera   sin filtro          2020-22:  213 ops · gana  46% · Ø -0.070R · PF 0.87 · DD 21.0R · stop medio 10.0 pips
+  EURUSD Cualquiera   sin filtro          2023-26:  262 ops · gana  50% · Ø +0.005R · PF 1.01 · DD 20.9R · stop medio 10.0 pips
+  EURUSD Cualquiera   a favor del CRT D   2020-22:  109 ops · gana  47% · Ø -0.064R · PF 0.88 · DD 16.0R · stop medio 10.0 pips
+  EURUSD Cualquiera   a favor del CRT D   2023-26:  126 ops · gana  50% · Ø +0.002R · PF 1.00 · DD 12.0R · stop medio 10.0 pips
+  EURUSD Cualquiera   en contra del CRT D 2020-22:  104 ops · gana  46% · Ø -0.077R · PF 0.86 · DD 13.0R · stop medio 10.0 pips
+  EURUSD Cualquiera   en contra del CRT D 2023-26:  136 ops · gana  51% · Ø +0.008R · PF 1.02 · DD 11.9R · stop medio 10.0 pips
+  GBPUSD Asia         sin filtro          2020-22:  141 ops · gana  56% · Ø +0.121R · PF 1.27 · DD 11.0R · stop medio 10.0 pips
+  GBPUSD Asia         sin filtro          2023-26:  182 ops · gana  48% · Ø -0.044R · PF 0.92 · DD 18.0R · stop medio 10.0 pips
+  GBPUSD Asia         a favor del CRT D   2020-22:   69 ops · gana  57% · Ø +0.130R · PF 1.30 · DD 9.0R · stop medio 10.0 pips
+  GBPUSD Asia         a favor del CRT D   2023-26:   90 ops · gana  47% · Ø -0.067R · PF 0.88 · DD 11.0R · stop medio 10.0 pips
+  GBPUSD Asia         en contra del CRT D 2020-22:   72 ops · gana  56% · Ø +0.111R · PF 1.25 · DD 7.0R · stop medio 10.0 pips
+  GBPUSD Asia         en contra del CRT D 2023-26:   92 ops · gana  49% · Ø -0.022R · PF 0.96 · DD 15.0R · stop medio 10.0 pips
+  GBPUSD Londres      sin filtro          2020-22:  162 ops · gana  50% · Ø +0.000R · PF 1.00 · DD 14.0R · stop medio 10.0 pips
+  GBPUSD Londres      sin filtro          2023-26:  214 ops · gana  55% · Ø +0.093R · PF 1.21 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Londres      a favor del CRT D   2020-22:   73 ops · gana  49% · Ø -0.014R · PF 0.97 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Londres      a favor del CRT D   2023-26:  118 ops · gana  54% · Ø +0.085R · PF 1.19 · DD 6.0R · stop medio 10.0 pips
+  GBPUSD Londres      en contra del CRT D 2020-22:   89 ops · gana  51% · Ø +0.011R · PF 1.02 · DD 12.0R · stop medio 10.0 pips
+  GBPUSD Londres      en contra del CRT D 2023-26:   96 ops · gana  55% · Ø +0.104R · PF 1.23 · DD 6.0R · stop medio 10.0 pips
+  GBPUSD Día anterior sin filtro          2020-22:  115 ops · gana  47% · Ø -0.061R · PF 0.89 · DD 11.0R · stop medio 10.0 pips
+  GBPUSD Día anterior sin filtro          2023-26:  157 ops · gana  46% · Ø -0.070R · PF 0.87 · DD 17.0R · stop medio 10.0 pips
+  GBPUSD Día anterior a favor del CRT D   2020-22:   34 ops · gana  41% · Ø -0.176R · PF 0.70 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Día anterior a favor del CRT D   2023-26:   72 ops · gana  40% · Ø -0.194R · PF 0.67 · DD 16.0R · stop medio 10.0 pips
+  GBPUSD Día anterior en contra del CRT D 2020-22:   81 ops · gana  49% · Ø -0.012R · PF 0.98 · DD 6.0R · stop medio 10.0 pips
+  GBPUSD Día anterior en contra del CRT D 2023-26:   85 ops · gana  52% · Ø +0.035R · PF 1.07 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   sin filtro          2020-22:  193 ops · gana  54% · Ø +0.078R · PF 1.17 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   sin filtro          2023-26:  263 ops · gana  50% · Ø +0.004R · PF 1.01 · DD 14.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   a favor del CRT D   2020-22:   93 ops · gana  59% · Ø +0.183R · PF 1.45 · DD 5.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   a favor del CRT D   2023-26:  136 ops · gana  49% · Ø -0.029R · PF 0.94 · DD 11.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   en contra del CRT D 2020-22:  100 ops · gana  49% · Ø -0.020R · PF 0.96 · DD 9.0R · stop medio 10.0 pips
+  GBPUSD Cualquiera   en contra del CRT D 2023-26:  127 ops · gana  52% · Ø +0.039R · PF 1.08 · DD 8.0R · stop medio 10.0 pips
+
+===== stop 10 / objetivo 10 pips · costo 0.7 pips
+  EURUSD Asia         sin filtro          2020-22:  147 ops · gana  45% · Ø -0.167R · PF 0.71 · DD 30.2R · stop medio 10.0 pips
+  EURUSD Asia         sin filtro          2023-26:  200 ops · gana  43% · Ø -0.200R · PF 0.66 · DD 47.0R · stop medio 10.0 pips
+  EURUSD Asia         a favor del CRT D   2020-22:   71 ops · gana  48% · Ø -0.104R · PF 0.81 · DD 11.7R · stop medio 10.0 pips
+  EURUSD Asia         a favor del CRT D   2023-26:   96 ops · gana  45% · Ø -0.161R · PF 0.72 · DD 18.0R · stop medio 10.0 pips
+  EURUSD Asia         en contra del CRT D 2020-22:   76 ops · gana  42% · Ø -0.226R · PF 0.63 · DD 19.5R · stop medio 10.0 pips
+  EURUSD Asia         en contra del CRT D 2023-26:  104 ops · gana  41% · Ø -0.235R · PF 0.61 · DD 29.0R · stop medio 10.0 pips
+  EURUSD Londres      sin filtro          2020-22:  177 ops · gana  52% · Ø -0.030R · PF 0.94 · DD 16.4R · stop medio 10.0 pips
+  EURUSD Londres      sin filtro          2023-26:  226 ops · gana  47% · Ø -0.116R · PF 0.79 · DD 32.1R · stop medio 10.0 pips
+  EURUSD Londres      a favor del CRT D   2020-22:   89 ops · gana  48% · Ø -0.100R · PF 0.82 · DD 14.5R · stop medio 10.0 pips
+  EURUSD Londres      a favor del CRT D   2023-26:  126 ops · gana  47% · Ø -0.115R · PF 0.79 · DD 17.6R · stop medio 10.0 pips
+  EURUSD Londres      en contra del CRT D 2020-22:   88 ops · gana  56% · Ø +0.041R · PF 1.09 · DD 10.5R · stop medio 10.0 pips
+  EURUSD Londres      en contra del CRT D 2023-26:  100 ops · gana  48% · Ø -0.118R · PF 0.79 · DD 18.4R · stop medio 10.0 pips
+  EURUSD Día anterior sin filtro          2020-22:  120 ops · gana  49% · Ø -0.087R · PF 0.84 · DD 14.1R · stop medio 10.0 pips
+  EURUSD Día anterior sin filtro          2023-26:  146 ops · gana  49% · Ø -0.101R · PF 0.81 · DD 24.3R · stop medio 10.0 pips
+  EURUSD Día anterior a favor del CRT D   2020-22:   49 ops · gana  39% · Ø -0.294R · PF 0.55 · DD 17.2R · stop medio 10.0 pips
+  EURUSD Día anterior a favor del CRT D   2023-26:   51 ops · gana  53% · Ø -0.028R · PF 0.95 · DD 9.3R · stop medio 10.0 pips
+  EURUSD Día anterior en contra del CRT D 2020-22:   71 ops · gana  56% · Ø +0.057R · PF 1.12 · DD 5.8R · stop medio 10.0 pips
+  EURUSD Día anterior en contra del CRT D 2023-26:   95 ops · gana  47% · Ø -0.141R · PF 0.75 · DD 20.2R · stop medio 10.0 pips
+  EURUSD Cualquiera   sin filtro          2020-22:  213 ops · gana  46% · Ø -0.140R · PF 0.75 · DD 32.9R · stop medio 10.0 pips
+  EURUSD Cualquiera   sin filtro          2023-26:  262 ops · gana  50% · Ø -0.065R · PF 0.88 · DD 29.3R · stop medio 10.0 pips
+  EURUSD Cualquiera   a favor del CRT D   2020-22:  109 ops · gana  47% · Ø -0.134R · PF 0.76 · DD 21.4R · stop medio 10.0 pips
+  EURUSD Cualquiera   a favor del CRT D   2023-26:  126 ops · gana  50% · Ø -0.068R · PF 0.87 · DD 15.3R · stop medio 10.0 pips
+  EURUSD Cualquiera   en contra del CRT D 2020-22:  104 ops · gana  46% · Ø -0.147R · PF 0.74 · DD 17.4R · stop medio 10.0 pips
+  EURUSD Cualquiera   en contra del CRT D 2023-26:  136 ops · gana  51% · Ø -0.062R · PF 0.88 · DD 18.5R · stop medio 10.0 pips
+  GBPUSD Asia         sin filtro          2020-22:  141 ops · gana  56% · Ø +0.051R · PF 1.11 · DD 14.2R · stop medio 10.0 pips
+  GBPUSD Asia         sin filtro          2023-26:  182 ops · gana  48% · Ø -0.114R · PF 0.80 · DD 27.0R · stop medio 10.0 pips
+  GBPUSD Asia         a favor del CRT D   2020-22:   69 ops · gana  57% · Ø +0.060R · PF 1.13 · DD 10.5R · stop medio 10.0 pips
+  GBPUSD Asia         a favor del CRT D   2023-26:   90 ops · gana  47% · Ø -0.137R · PF 0.76 · DD 13.9R · stop medio 10.0 pips
+  GBPUSD Asia         en contra del CRT D 2020-22:   72 ops · gana  56% · Ø +0.041R · PF 1.09 · DD 8.8R · stop medio 10.0 pips
+  GBPUSD Asia         en contra del CRT D 2023-26:   92 ops · gana  49% · Ø -0.092R · PF 0.83 · DD 16.6R · stop medio 10.0 pips
+  GBPUSD Londres      sin filtro          2020-22:  162 ops · gana  50% · Ø -0.070R · PF 0.87 · DD 17.8R · stop medio 10.0 pips
+  GBPUSD Londres      sin filtro          2023-26:  214 ops · gana  55% · Ø +0.023R · PF 1.05 · DD 10.4R · stop medio 10.0 pips
+  GBPUSD Londres      a favor del CRT D   2020-22:   73 ops · gana  49% · Ø -0.084R · PF 0.85 · DD 12.1R · stop medio 10.0 pips
+  GBPUSD Londres      a favor del CRT D   2023-26:  118 ops · gana  54% · Ø +0.015R · PF 1.03 · DD 8.8R · stop medio 10.0 pips
+  GBPUSD Londres      en contra del CRT D 2020-22:   89 ops · gana  51% · Ø -0.059R · PF 0.89 · DD 14.1R · stop medio 10.0 pips
+  GBPUSD Londres      en contra del CRT D 2023-26:   96 ops · gana  55% · Ø +0.034R · PF 1.07 · DD 8.0R · stop medio 10.0 pips
+  GBPUSD Día anterior sin filtro          2020-22:  115 ops · gana  47% · Ø -0.131R · PF 0.77 · DD 18.6R · stop medio 10.0 pips
+  GBPUSD Día anterior sin filtro          2023-26:  157 ops · gana  46% · Ø -0.140R · PF 0.76 · DD 26.7R · stop medio 10.0 pips
+  GBPUSD Día anterior a favor del CRT D   2020-22:   34 ops · gana  41% · Ø -0.246R · PF 0.61 · DD 9.3R · stop medio 10.0 pips
+  GBPUSD Día anterior a favor del CRT D   2023-26:   72 ops · gana  40% · Ø -0.264R · PF 0.59 · DD 20.9R · stop medio 10.0 pips
+  GBPUSD Día anterior en contra del CRT D 2020-22:   81 ops · gana  49% · Ø -0.082R · PF 0.85 · DD 10.9R · stop medio 10.0 pips
+  GBPUSD Día anterior en contra del CRT D 2023-26:   85 ops · gana  52% · Ø -0.035R · PF 0.93 · DD 11.1R · stop medio 10.0 pips
+  GBPUSD Cualquiera   sin filtro          2020-22:  193 ops · gana  54% · Ø +0.008R · PF 1.02 · DD 9.8R · stop medio 10.0 pips
+  GBPUSD Cualquiera   sin filtro          2023-26:  263 ops · gana  50% · Ø -0.066R · PF 0.88 · DD 20.4R · stop medio 10.0 pips
+  GBPUSD Cualquiera   a favor del CRT D   2020-22:   93 ops · gana  59% · Ø +0.113R · PF 1.26 · DD 6.2R · stop medio 10.0 pips
+  GBPUSD Cualquiera   a favor del CRT D   2023-26:  136 ops · gana  49% · Ø -0.099R · PF 0.82 · DD 14.5R · stop medio 10.0 pips
+  GBPUSD Cualquiera   en contra del CRT D 2020-22:  100 ops · gana  49% · Ø -0.090R · PF 0.84 · DD 12.7R · stop medio 10.0 pips
+  GBPUSD Cualquiera   en contra del CRT D 2023-26:  127 ops · gana  52% · Ø -0.031R · PF 0.94 · DD 12.6R · stop medio 10.0 pips
+
+===== Prueba de fondeo (F1 +10%, F2 +5%, diaria 5%, total 10%), costo 0.7 pips · Monte Carlo · moneda al aire ≈ 30-34%
+  EURUSD Asia         sin filtro          2020-22: riesgo 0.5% → pasa   0% · 1% →   1%
+  EURUSD Asia         sin filtro          2023-26: riesgo 0.5% → pasa   0% · 1% →   0%
+  EURUSD Asia         a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   3%
+  EURUSD Asia         a favor del CRT D   2023-26: riesgo 0.5% → pasa   0% · 1% →   0%
+  EURUSD Asia         en contra del CRT D 2020-22: riesgo 0.5% → pasa   0% · 1% →   0%
+  EURUSD Asia         en contra del CRT D 2023-26: riesgo 0.5% → pasa   0% · 1% →   0%
+  EURUSD Londres      sin filtro          2020-22: riesgo 0.5% → pasa   9% · 1% →  19%
+  EURUSD Londres      sin filtro          2023-26: riesgo 0.5% → pasa   0% · 1% →   2%
+  EURUSD Londres      a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   4%
+  EURUSD Londres      a favor del CRT D   2023-26: riesgo 0.5% → pasa   0% · 1% →   2%
+  EURUSD Londres      en contra del CRT D 2020-22: riesgo 0.5% → pasa  74% · 1% →  56%
+  EURUSD Londres      en contra del CRT D 2023-26: riesgo 0.5% → pasa   0% · 1% →   2%
+  EURUSD Día anterior sin filtro          2020-22: riesgo 0.5% → pasa   1% · 1% →   5%
+  EURUSD Día anterior sin filtro          2023-26: riesgo 0.5% → pasa   0% · 1% →   3%
+  EURUSD Día anterior a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   0%
+  EURUSD Día anterior a favor del CRT D   2023-26: riesgo 0.5% → pasa  10% · 1% →  21%
+  EURUSD Día anterior en contra del CRT D 2020-22: riesgo 0.5% → pasa  86% · 1% →  65%
+  EURUSD Día anterior en contra del CRT D 2023-26: riesgo 0.5% → pasa   0% · 1% →   1%
+  EURUSD Cualquiera   sin filtro          2020-22: riesgo 0.5% → pasa   0% · 1% →   1%
+  EURUSD Cualquiera   sin filtro          2023-26: riesgo 0.5% → pasa   1% · 1% →   9%
+  EURUSD Cualquiera   a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   2%
+  EURUSD Cualquiera   a favor del CRT D   2023-26: riesgo 0.5% → pasa   1% · 1% →   9%
+  EURUSD Cualquiera   en contra del CRT D 2020-22: riesgo 0.5% → pasa   0% · 1% →   1%
+  EURUSD Cualquiera   en contra del CRT D 2023-26: riesgo 0.5% → pasa   2% · 1% →   9%
+  GBPUSD Asia         sin filtro          2020-22: riesgo 0.5% → pasa  80% · 1% →  61%
+  GBPUSD Asia         sin filtro          2023-26: riesgo 0.5% → pasa   0% · 1% →   2%
+  GBPUSD Asia         a favor del CRT D   2020-22: riesgo 0.5% → pasa  87% · 1% →  67%
+  GBPUSD Asia         a favor del CRT D   2023-26: riesgo 0.5% → pasa   0% · 1% →   1%
+  GBPUSD Asia         en contra del CRT D 2020-22: riesgo 0.5% → pasa  73% · 1% →  55%
+  GBPUSD Asia         en contra del CRT D 2023-26: riesgo 0.5% → pasa   0% · 1% →   4%
+  GBPUSD Londres      sin filtro          2020-22: riesgo 0.5% → pasa   1% · 1% →   9%
+  GBPUSD Londres      sin filtro          2023-26: riesgo 0.5% → pasa  58% · 1% →  46%
+  GBPUSD Londres      a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   6%
+  GBPUSD Londres      a favor del CRT D   2023-26: riesgo 0.5% → pasa  48% · 1% →  43%
+  GBPUSD Londres      en contra del CRT D 2020-22: riesgo 0.5% → pasa   2% · 1% →  10%
+  GBPUSD Londres      en contra del CRT D 2023-26: riesgo 0.5% → pasa  68% · 1% →  51%
+  GBPUSD Día anterior sin filtro          2020-22: riesgo 0.5% → pasa   0% · 1% →   2%
+  GBPUSD Día anterior sin filtro          2023-26: riesgo 0.5% → pasa   0% · 1% →   1%
+  GBPUSD Día anterior a favor del CRT D   2020-22: riesgo 0.5% → pasa   0% · 1% →   0%
+  GBPUSD Día anterior a favor del CRT D   2023-26: riesgo 0.5% → pasa   0% · 1% →   0%
+  GBPUSD Día anterior en contra del CRT D 2020-22: riesgo 0.5% → pasa   0% · 1% →   5%
+  GBPUSD Día anterior en contra del CRT D 2023-26: riesgo 0.5% → pasa   7% · 1% →  17%
+  GBPUSD Cualquiera   sin filtro          2020-22: riesgo 0.5% → pasa  40% · 1% →  38%
+  GBPUSD Cualquiera   sin filtro          2023-26: riesgo 0.5% → pasa   1% · 1% →   8%
+  GBPUSD Cualquiera   a favor del CRT D   2020-22: riesgo 0.5% → pasa  98% · 1% →  86%
+  GBPUSD Cualquiera   a favor del CRT D   2023-26: riesgo 0.5% → pasa   0% · 1% →   3%
+  GBPUSD Cualquiera   en contra del CRT D 2020-22: riesgo 0.5% → pasa   0% · 1% →   4%
+  GBPUSD Cualquiera   en contra del CRT D 2023-26: riesgo 0.5% → pasa   8% · 1% →  17%
