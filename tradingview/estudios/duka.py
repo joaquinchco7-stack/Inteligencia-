@@ -29,5 +29,6 @@ def cargar_min(carpeta, sym, fecha):
     for i in range(len(d)//24):
         t,o,c,l,h,vol=struct.unpack(">5if", d[i*24:(i+1)*24])
         if vol==0 and o==c==l==h: continue
-        out.append({"t":int(base+t),"o":o/1e5,"h":h/1e5,"l":l/1e5,"c":c/1e5})
+        esc = 1000.0 if sym=="XAUUSD" else 10.0 if sym=="BTCUSD" else 1e5
+        out.append({"t":int(base+t),"o":o/esc,"h":h/esc,"l":l/esc,"c":c/esc})
     return out

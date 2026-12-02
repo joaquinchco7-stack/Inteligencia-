@@ -34,6 +34,20 @@
 //  · Operaciones descartadas por memoria o todavía abiertas se informan por modalidad: los
 //    resultados son de una muestra incompleta cuando hay alguna.
 //
+//  Revisión v2.2 (sin cambiar reglas):
+//  · Sin anticipación: el CRT de 4H se evalúa con el estado del CRT diario y semanal conocido al
+//    ABRIR la vela de detección (un CRT nuevo que se confirma en esa apertura sí cuenta). La
+//    resolución (objetivo / invalidación) de esa vela se procesa DESPUÉS de la señal.
+//  · Resolución única para W, D, 4H y estadística: solo con vela cerrada; si la vela cierra más
+//    allá de la invalidación → ✗, aunque también haya tocado el objetivo.
+//  · Vencimiento de la límite: solo pueden llenarla velas que TERMINAN antes o justo al vencer
+//    (time_close <= vencimiento). Una vela que empieza antes y termina después cuenta como vencida
+//    (sin recorrido intrabar no se puede saber si el toque fue antes): en H1 no ocurre, porque el
+//    vencimiento cae justo en el cierre de una vela.
+//  · Panel: pendientes, abiertas, cerradas, no ejecutadas, ambiguas y censuradas por separado.
+//    "DD (cerradas)" usa solo operaciones cerradas. Aparte: exposición simultánea y DD con flotante
+//    (peor precio de cada vela sobre las abiertas). No se mezclan.
+//
 //  Datos HTF: request.security con [1]/[2] + lookahead_on = solo velas HTF cerradas (no repinta).
 //  Sesiones: la vela diaria es la del proveedor del gráfico (OANDA oro: cierre 17:00 NY;
 //  cripto: 00:00 UTC). Las horas clave se calculan en America/New_York (horario de verano incluido)
@@ -189,16 +203,7 @@ if wSt == 1
         line.set_x2(wLin, bar_index + 3)
     if not na(wLb)
         label.set_x(wLb, bar_index + 3)
-    if wDir == 1 ? high >= wTgt : low <= wTgt
-        wSt := 2
-        if not na(wLb)
-            label.set_text(wLb, "Obj W ✓")
-    else if wDir == 1 ? close < wInv : close > wInv
-        wSt := 3
-        if not na(wLin)
-            line.set_color(wLin, color.new(chart.fg_color, 70))
-        if not na(wLb)
-            label.set_text(wLb, "Obj W ✗")
+// (la resolución del semanal se hace después de evaluar el CRT de 4H: ver "Resolución del plan")
 
 // ───────────────────────── Seguimiento de cada CRT (estadística) ─────────────────────────
 type Set
@@ -259,7 +264,10 @@ type Est
     float gL  = 0.0
     float eq  = 0.0
     float pk  = 0.0
-    float dd  = 0.0
+    float dd  = 0.0     // drawdown máximo sobre operaciones CERRADAS (R)
+    int   maxAb = 0     // máx. operaciones abiertas a la vez
+    float maxRk = 0.0   // máx. riesgo abierto a la vez (R; tras el TP2 el resto está en BE = 0R)
+    float ddMtm = 0.0   // drawdown con flotante: pico de lo cerrado − (cerrado + flotante al peor precio de la vela)
 
 method cerrar(Est e, float r) =>
     e.n  := e.n + 1
@@ -275,6 +283,11 @@ method cerrar(Est e, float r) =>
     e.eq := e.eq + r
     e.pk := math.max(e.pk, e.eq)
     e.dd := math.max(e.dd, e.pk - e.eq)
+
+method registrar(Est e, int a, float k, float w) =>
+    e.maxAb := math.max(e.maxAb, a)
+    e.maxRk := math.max(e.maxRk, k)
+    e.ddMtm := math.max(e.ddMtm, e.pk - (e.eq + w))
 
 var array<Op> ops = array.new<Op>()
 var Est est0 = Est.new()
@@ -482,22 +495,7 @@ if nuevaD and okD
             line.set_extend(dLin, extend.none)
             line.set_x2(dLin, bar_index)
 
-if dSt == 1
-    rgD.mover()
-    if dDir == 1 ? high >= dTgt : low <= dTgt
-        dSt := 2
-    else if dDir == 1 ? close < dInv : close > dInv
-        dSt := 3
-    if dSt != 1
-        if not na(dLin)
-            line.set_extend(dLin, extend.none)
-            line.set_x2(dLin, bar_index)
-        if borrarFin
-            rgD.borrar()
-            rgD := na
-            if not na(dLin)
-                line.delete(dLin)
-            dLin := na
+// (la resolución del diario se hace después de evaluar el CRT de 4H: ver "Resolución del plan")
 
 // ───────────────────────── CRT de 4H: el movimiento del día ─────────────────────────
 int  hNY   = na(t24) ? -1 : hour(t24, "America/New_York")
@@ -601,6 +599,42 @@ if ev4 != 0
     if valido and a4
         alert("CRT Ritmo · " + syminfo.ticker + " · CRT 4H " + (ev4 == 1 ? "ALCISTA ▲" : "BAJISTA ▼") + " alineado con el diario" + (estrella ? " y el semanal ★" : "") + (clave ? " · vela clave " + hHora : "") + " · entrada " + f(ci4) + " · SL " + f(in4) + " · TP1 (50%) " + f((hi4 + lo4) / 2) + " · TP2 " + f(tg4) + (trTP3 and valido and (ev4 == 1 ? dTgt > tg4 : dTgt < tg4) ? " · TP3 (obj D) " + f(dTgt) : "") + (na(rr) ? "" : " · R:R 1:" + str.tostring(rr, "#.#")), alert.freq_once_per_bar)
 
+// ───────────────────────── Resolución del plan (W · D), DESPUÉS de evaluar la señal de 4H ─────────────────────────
+// Solo con vela cerrada. Misma regla que la estadística: cierre más allá de la invalidación → ✗,
+// aunque la vela también haya tocado el objetivo.
+if wSt == 1 and barstate.isconfirmed
+    bool wIv = wDir == 1 ? close < wInv : close > wInv
+    bool wTg = wDir == 1 ? high >= wTgt : low <= wTgt
+    if wIv
+        wSt := 3
+        if not na(wLin)
+            line.set_color(wLin, color.new(chart.fg_color, 70))
+        if not na(wLb)
+            label.set_text(wLb, "Obj W ✗")
+    else if wTg
+        wSt := 2
+        if not na(wLb)
+            label.set_text(wLb, "Obj W ✓")
+if dSt == 1
+    rgD.mover()
+    if barstate.isconfirmed
+        bool dIv = dDir == 1 ? close < dInv : close > dInv
+        bool dTg = dDir == 1 ? high >= dTgt : low <= dTgt
+        if dIv
+            dSt := 3
+        else if dTg
+            dSt := 2
+    if dSt != 1
+        if not na(dLin)
+            line.set_extend(dLin, extend.none)
+            line.set_x2(dLin, bar_index)
+        if borrarFin
+            rgD.borrar()
+            rgD := na
+            if not na(dLin)
+                line.delete(dLin)
+            dLin := na
+
 // Seguimiento del trade dibujado (desde la vela siguiente a su creación)
 if tFase > 0 and ev4 == 0
     bool tocaSL  = tDir == 1 ? low <= tSL : high >= tSL
@@ -623,10 +657,13 @@ if tFase > 0 or (not borrarFin and (hSt == 1 or (hSt == 2 and hAli and trTP3 and
     tr4.mover()
 if hSt == 1
     rg4.mover()
-    if hDir == 1 ? high >= hTgt : low <= hTgt
-        hSt := 2
-    else if hDir == 1 ? close < hInv : close > hInv
-        hSt := 3
+    if barstate.isconfirmed
+        bool hIv = hDir == 1 ? close < hInv : close > hInv
+        bool hTg = hDir == 1 ? high >= hTgt : low <= hTgt
+        if hIv
+            hSt := 3
+        else if hTg
+            hSt := 2
     if hSt != 1 and borrarFin
         rg4.borrar()
         rg4 := na
@@ -742,6 +779,7 @@ while sets.size() > 500
 // Escenarios: stop antes de TP2 → −1R · TP2 y vuelve a la entrada → ½·R2 · TP2 y TP3 → ½·R2 + ½·R3
 // Sin TP3 → todo en TP2 (R2). Misma vela de H1 con stop y objetivo → stop. Costos descontados en R.
 // Reglas intrabar: ver encabezado (fill+TP2 → ambigua · TP2+entrada → BE · TP2+TP3 sin entrada → TP3).
+// Límite: vence al cierre de la vela que termina justo en el vencimiento (time_close > vence → vencida).
 if barstate.isconfirmed and ops.size() > 0
     for i = ops.size() - 1 to 0
         Op o = ops.get(i)
@@ -755,15 +793,17 @@ if barstate.isconfirmed and ops.size() > 0
         float r3    = na(o.tp3) ? na : math.abs(o.tp3 - o.ent) / math.abs(o.ent - o.sl)
         if o.fase == 0
             bool fill = o.dir == 1 ? low <= o.ent : high >= o.ent
-            if fill
+            if time_close > o.vence
+                noEj := true                // la vela termina después del vencimiento: la orden ya no vale
+            else if fill
                 if slHit
                     res := -1.0             // fill y stop en la misma vela → pérdida
                 else if tp2Hit
                     amb := true             // fill y TP2 en la misma vela: orden desconocido → no se cuenta
                 else
                     o.fase := 1
-            else if tp2Hit or time >= o.vence
-                noEj := true
+            else if tp2Hit
+                noEj := true                // llegó al TP2 sin llenar la orden
         else if o.fase == 1
             if slHit
                 res := -1.0                 // stop y TP2 en la misma vela → stop
@@ -796,6 +836,32 @@ if barstate.isconfirmed and ops.size() > 0
             else
                 est1.cerrar(rNeto)
             ops.remove(i)
+// Exposición simultánea y flotante al peor precio de la vela (separado del DD de cerradas)
+if barstate.isconfirmed
+    int   a0 = 0
+    int   a1 = 0
+    float k0 = 0.0
+    float k1 = 0.0
+    float w0 = 0.0
+    float w1 = 0.0
+    for o in ops
+        if o.fase > 0
+            float rk   = math.abs(o.ent - o.sl)
+            float peor = o.dir == 1 ? low : high
+            float fr   = o.fase == 1 ? 1.0 : 0.5
+            float flot = (o.fase == 2 ? 0.5 * o.r2 : 0.0) + fr * o.dir * (peor - o.ent) / rk - costoP(o.ent) / rk
+            float rAb  = o.fase == 1 ? 1.0 : 0.0
+            if o.modo == 0
+                a0 += 1
+                k0 += rAb
+                w0 += flot
+            else
+                a1 += 1
+                k1 += rAb
+                w1 += flot
+    est0.registrar(a0, k0, w0)
+    est1.registrar(a1, k1, w1)
+
 while ops.size() > 300
     Op viejo = ops.shift()
     if viejo.modo == 0
@@ -852,9 +918,12 @@ celda(int r, string k, string v, color cv, string ts) =>
     table.cell(tb, 1, r, v, text_color = cv, text_size = ts, text_halign = text.align_left)
     r + 1
 
-txtEst(Est e, bool lim, int abiertas) =>
-    string a = (lim ? str.tostring(e.n) + " ejec. · " + str.tostring(e.nNo) + " no ejec. · " + str.tostring(e.nAmb) + " ambiguas" : str.tostring(e.n) + " ops") + (abiertas > 0 ? " · " + str.tostring(abiertas) + " abiertas" : "") + (e.nCens > 0 ? " · ⚠ " + str.tostring(e.nCens) + " censuradas: muestra incompleta" : "")
-    e.n == 0 ? a : a + " · " + str.tostring(e.nW) + "G/" + str.tostring(e.nL) + "P/" + str.tostring(e.nBE) + "BE · gana " + str.tostring(math.round(100.0 * e.nW / e.n)) + "% · Ø " + (e.sR >= 0 ? "+" : "") + str.tostring(e.sR / e.n, "#.##") + "R · acum " + str.tostring(e.sR, "#.#") + "R · PF " + (e.gL > 0 ? str.tostring(e.gW / e.gL, "#.##") : "∞") + " · DD " + str.tostring(e.dd, "#.#") + "R"
+txtEst(Est e, bool lim, int pend, int abiertas) =>
+    string a = (lim ? str.tostring(pend) + " pend. · " + str.tostring(e.n + abiertas + e.nAmb) + " ejec. (" + str.tostring(e.n) + " cerradas · " + str.tostring(abiertas) + " abiertas · " + str.tostring(e.nAmb) + " ambiguas) · " + str.tostring(e.nNo) + " no ejec." : str.tostring(e.n) + " cerradas · " + str.tostring(abiertas) + " abiertas") + (e.nCens > 0 ? " · ⚠ " + str.tostring(e.nCens) + " censuradas: muestra incompleta" : "")
+    e.n == 0 ? a : a + " · " + str.tostring(e.nW) + "G/" + str.tostring(e.nL) + "P/" + str.tostring(e.nBE) + "BE · gana " + str.tostring(math.round(100.0 * e.nW / e.n)) + "% · Ø " + (e.sR >= 0 ? "+" : "") + str.tostring(e.sR / e.n, "#.##") + "R · acum " + str.tostring(e.sR, "#.#") + "R · PF " + (e.gL > 0 ? str.tostring(e.gW / e.gL, "#.##") : "∞") + " · DD (cerradas) " + str.tostring(e.dd, "#.#") + "R"
+
+txtExp(Est e) =>
+    "máx. " + str.tostring(e.maxAb) + " abiertas a la vez · riesgo abierto máx. " + str.tostring(e.maxRk, "#.#") + "R · DD con flotante " + str.tostring(e.ddMtm, "#.#") + "R"
 
 estado(int st) =>
     st == 1 ? "Activo" : st == 2 ? "Objetivo ✓" : st == 3 ? "Invalidado ✗" : st == 4 ? "Venció" : ""
@@ -931,14 +1000,18 @@ if pModo != "Oculto" and barstate.islast
         r := celda(r, "Señales 4H", str.tostring(nDet) + " detect. · " + str.tostring(nAliT) + " alin. · " + str.tostring(nRech) + " rechaz. · " + str.tostring(nValT) + " válidas", fg, ts)
         int ab0 = 0
         int ab1 = 0
+        int pe1 = 0
         for o in ops
             if o.modo == 0
                 ab0 += 1
             else if o.fase > 0
                 ab1 += 1
-        r := celda(r, "Ops · cierre vela 2", txtEst(est0, false, ab0), est0.n == 0 ? dm : fg, ts)
+            else
+                pe1 += 1
+        r := celda(r, "Ops · cierre vela 2", txtEst(est0, false, 0, ab0), est0.n == 0 ? dm : fg, ts)
         if not na(pctLim)
-            r := celda(r, "Ops · límite " + str.tostring(pctLim, "#") + "%", txtEst(est1, true, ab1), est1.n == 0 ? dm : fg, ts)
+            r := celda(r, "Ops · límite " + str.tostring(pctLim, "#") + "%", txtEst(est1, true, pe1, ab1), est1.n == 0 ? dm : fg, ts)
+        r := celda(r, "Exposición", "Cierre: " + txtExp(est0) + (na(pctLim) ? "" : " | Límite: " + txtExp(est1)), dm, ts)
         r := celda(r, "Muestra", "CRT sin resolver " + str.tostring(sets.size()) + " · ambiguos (✗) " + str.tostring(ambEst) + (setCens > 0 ? " · ⚠ " + str.tostring(setCens) + " CRT censurados" : "") + " · costos incluidos · el gráfico dibuja solo el último trade", dm, ts)
         // Mejor día para el CRT diario (mínimo 3 casos)
         float mejor = -1.0

@@ -12,10 +12,11 @@ from estudio_largo import Motor, tipos_crt
 from datetime import timezone
 
 LIM_H = 8
+VERSION = os.environ.get("CRT_VERSION", "v2.2")   # v2.1 = como estaba · v2.2 = sin anticipación + vencimiento estricto
 CORTE = datetime.datetime(2023, 1, 1, tzinfo=timezone.utc).timestamp()
 TV_DESDE = datetime.datetime(2025, 12, 29, tzinfo=timezone.utc).timestamp()   # ~47 semanas antes del 27/11/2026
 
-def sim(h1, i0, d, ent, sl, tp2, tp3, fase, vence):
+def sim(h1, i0, d, ent, sl, tp2, tp3, fase, vence, dur=3600):
     """Devuelve (estado, R bruto, t_fill, t_cierre). estado: ok · amb · noej · abierta"""
     ries = abs(ent - sl); r2 = abs(tp2 - ent) / ries
     r3 = abs(tp3 - ent) / ries if tp3 is not None else None
@@ -27,23 +28,25 @@ def sim(h1, i0, d, ent, sl, tp2, tp3, fase, vence):
         beH = v["l"] <= ent if up else v["h"] >= ent
         t3H = tp3 is not None and (v["h"] >= tp3 if up else v["l"] <= tp3)
         if fase == 0:
+            if VERSION != "v2.1" and os.environ.get("CRT_VENCE") != "viejo" and v["t"] + dur > vence:   # v2.2: la vela termina después del vencimiento
+                return "noej", None, None, v["t"] + dur
             if beH:                        # fill
                 tfill = v["t"]
-                if slH: return "ok", -1.0, tfill, v["t"] + 3600
-                if t2H: return "amb", None, tfill, v["t"] + 3600
+                if slH: return "ok", -1.0, tfill, v["t"] + dur
+                if t2H: return "amb", None, tfill, v["t"] + dur
                 fase = 1
-            elif t2H or v["t"] >= vence:
-                return "noej", None, None, v["t"] + 3600
+            elif t2H or ((VERSION == "v2.1" or os.environ.get("CRT_VENCE") == "viejo") and v["t"] >= vence):
+                return "noej", None, None, v["t"] + dur
         elif fase == 1:
-            if slH: return "ok", -1.0, tfill, v["t"] + 3600
+            if slH: return "ok", -1.0, tfill, v["t"] + dur
             if t2H:
-                if tp3 is None: return "ok", r2, tfill, v["t"] + 3600
-                if beH: return "ok", 0.5 * r2, tfill, v["t"] + 3600
-                if t3H: return "ok", 0.5 * r2 + 0.5 * r3, tfill, v["t"] + 3600
+                if tp3 is None: return "ok", r2, tfill, v["t"] + dur
+                if beH: return "ok", 0.5 * r2, tfill, v["t"] + dur
+                if t3H: return "ok", 0.5 * r2 + 0.5 * r3, tfill, v["t"] + dur
                 fase = 2
         else:
-            if beH: return "ok", 0.5 * r2, tfill, v["t"] + 3600
-            if t3H: return "ok", 0.5 * r2 + 0.5 * r3, tfill, v["t"] + 3600
+            if beH: return "ok", 0.5 * r2, tfill, v["t"] + dur
+            if t3H: return "ok", 0.5 * r2 + 0.5 * r3, tfill, v["t"] + dur
     return "abierta", None, tfill, None
 
 def operaciones(carpeta):
@@ -64,7 +67,8 @@ def operaciones(carpeta):
             k = bisect.bisect_right(cf, T) - 1
             if k < 0: continue
             st = cd[k]
-            if st["fin_act"] <= T + 3600: continue          # Pine: resuelto en o antes de la vela de detección
+            # v2.1: el diario se resolvía con la misma vela de detección (anticipación) · v2.2: estado al abrir la vela
+            if st["fin_act"] <= (T + 3600 if VERSION == "v2.1" else T): continue
             if st["dir"] != x["dir"]: continue
             pine_vs_py = st["fin_act"] <= T + 3600            # (siempre False aquí)
             if clave and datetime.datetime.fromtimestamp(x["ini2"], C.NY).hour not in (1, 5, 9): continue
@@ -83,7 +87,7 @@ def operaciones(carpeta):
                 est, r, tfill, tcie = sim(h1, i0, d, ent, x["inv"], x["tgt"], tp3, 1 if p == 0 else 0, T + LIM_H * 3600)
                 cR = costo(ent) / abs(ent - x["inv"])
                 ops.append(dict(sym=sym, modo=modo, t=T, crtD=st["conf"], dir=d, est=est, r=r, rn=None if r is None else r - cR,
-                                cR=cR, ent=ent, sl=x["inv"], tfill=tfill, tcie=tcie, atr=atr, tp3=tp3 is not None,
+                                cR=cR, ent=ent, sl=x["inv"], tp2=x["tgt"], tp3v=tp3, tfill=tfill, tcie=tcie, atr=atr, tp3=tp3 is not None,
                                 ries_pct=abs(ent - x["inv"]) / ent * 100))
     return ops
 
@@ -247,5 +251,5 @@ def _noches(t0, t1):
 
 if __name__ == "__main__":
     ops = operaciones(sys.argv[1])
-    json.dump(ops, open(os.path.join(os.path.dirname(__file__), "auditoria_ops.json"), "w"))
+    json.dump(ops, open(os.path.join(os.path.dirname(__file__), f"auditoria_ops_{VERSION}.json"), "w"))
     informe(ops)
