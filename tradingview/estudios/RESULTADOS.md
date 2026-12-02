@@ -106,3 +106,9 @@ Niveles Asia / Londres / día anterior, gatillo M5 que barre y cierra adentro en
 Mejor en desarrollo: GBPUSD cualquier nivel a favor del CRT D, 59% / +0.11R → 2023-26 49% / −0.10R (se da vuelta).
 Mejor en 2023-26: GBPUSD Londres en contra, 55% / +0.03R → 2020-22 51% / −0.06R.
 Conclusión: el barrido en NY a 1:1 fijo, medido mecánicamente, gana ~45-55% (azar) y pierde el costo.
+
+## FVG de 1H como reentrada hacia el objetivo diario (fvg.py, resultado_fvg.txt)
+Entrada límite en el borde del FVG, stop más allá de las velas que lo forman (costo ≤ 0.15R), objetivo diario o 2R.
+- Oro: a favor del CRT D rinde mejor que en contra (2R: +0.04 / −0.02R vs −0.15 / −0.12R), pero 2023-26 no es positivo.
+- BTC: a favor del CRT D rinde PEOR que en contra. Ninguna variante positiva en los dos períodos.
+Conclusión: el FVG mecánico no da ventaja; sirve como zona visual para la ejecución discrecional.

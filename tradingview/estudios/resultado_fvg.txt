@@ -1,0 +1,16 @@
+
+== XAUUSD  (costo medio y R:R teórico mediano hacia el objetivo diario: 1:3.2)
+  a favor del CRT D · 2R fijo · 2023-26               :  463 ops · gana  34% · Ø -0.024R · PF 0.97 · R acum  -11.0
+  a favor del CRT D · 2R fijo · desarrollo            :  649 ops · gana  38% · Ø +0.042R · PF 1.06 · R acum  +27.5
+  a favor del CRT D · objetivo diario · 2023-26       :  463 ops · gana  24% · Ø -0.170R · PF 0.79 · R acum  -78.6
+  a favor del CRT D · objetivo diario · desarrollo    :  649 ops · gana  30% · Ø +0.101R · PF 1.13 · R acum  +65.8
+  en contra (control) · 2R fijo · 2023-26             :  480 ops · gana  31% · Ø -0.116R · PF 0.84 · R acum  -55.9
+  en contra (control) · 2R fijo · desarrollo          :  612 ops · gana  31% · Ø -0.147R · PF 0.80 · R acum  -89.8
+
+== BTCUSD  (costo medio y R:R teórico mediano hacia el objetivo diario: 1:4.1)
+  a favor del CRT D · 2R fijo · 2023-26               :  722 ops · gana  34% · Ø -0.068R · PF 0.91 · R acum  -49.1
+  a favor del CRT D · 2R fijo · desarrollo            :  707 ops · gana  28% · Ø -0.196R · PF 0.74 · R acum -138.2
+  a favor del CRT D · objetivo diario · 2023-26       :  722 ops · gana  24% · Ø -0.099R · PF 0.88 · R acum  -71.7
+  a favor del CRT D · objetivo diario · desarrollo    :  707 ops · gana  21% · Ø -0.228R · PF 0.73 · R acum -161.4
+  en contra (control) · 2R fijo · 2023-26             :  650 ops · gana  36% · Ø +0.031R · PF 1.04 · R acum  +20.1
+  en contra (control) · 2R fijo · desarrollo          :  763 ops · gana  35% · Ø -0.009R · PF 0.99 · R acum   -7.1
