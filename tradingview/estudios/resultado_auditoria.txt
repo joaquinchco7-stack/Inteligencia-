@@ -1,0 +1,108 @@
+
+====================================================================================================
+XAUUSD
+====================================================================================================
+
+--- Entrada: cierre  · señales 223 · ejecutadas y cerradas 223 · no ejecutadas 0 · ambiguas 0 · abiertas al final 0
+  TODO                          : n=223 · CRT D=191 · Ø bruto +0.101 · Ø neto -0.050 · DE 1.879 · EE 0.126 · IC95 [-0.297, +0.197] · EE agrup. 0.123 · IC95 agrup. [-0.292, +0.192]
+  2016/19-2022                  : n=157 · CRT D=135 · Ø bruto +0.166 · Ø neto -0.021 · DE 1.943 · EE 0.155 · IC95 [-0.325, +0.283] · EE agrup. 0.151 · IC95 agrup. [-0.317, +0.275]
+  2023-2026                     : n= 66 · CRT D= 56 · Ø bruto -0.052 · Ø neto -0.119 · DE 1.729 · EE 0.213 · IC95 [-0.541, +0.302] · EE agrup. 0.213 · IC95 agrup. [-0.538, +0.299]
+  Últimas ~47 sem (periodo TV)  : n= 23 · CRT D= 16 · Ø bruto +0.608 · Ø neto +0.573 · DE 2.594 · EE 0.541 · IC95 [-0.532, +1.678] · EE agrup. 0.568 · IC95 agrup. [-0.540, +1.686]
+  Dependencia: 223 ops en 191 CRT diarios · tamaños {1: 164, 2: 22, 3: 5} · ops en CRT con >1 op: 59 (26%)
+  Por CRT diario (Ø de cada día como 1 obs.): n=191 · Ø +0.006 · DE 1.835 · IC95 [-0.254, +0.267]
+  Correlación 1ª vs 2ª op del mismo CRT D: -0.23 (n=27)
+  Bootstrap por CRT diario (10.000): p2.5 -0.278 · p5 -0.245 · mediana -0.056 · p95 +0.158 · p97.5 +0.201 · P(Ø>0) 33%
+  Bootstrap 2023-26:                p2.5 -0.480 · mediana -0.134 · p97.5 +0.351 · P(Ø>0) 28%
+  Por año: 2016: n=25 Ø +0.16 · 2017: n=26 Ø -0.60 · 2018: n=25 Ø +0.32 · 2019: n=17 Ø +0.41 · 2020: n=25 Ø +0.14 · 2021: n=23 Ø -0.12 · 2022: n=16 Ø -0.46 · 2023: n=12 Ø -0.36 · 2024: n=20 Ø -0.54 · 2025: n=11 Ø -0.54 · 2026: n=23 Ø +0.57
+  Por trimestre del año (todos los años juntos): T1: n=49 Ø +0.63 · T2: n=63 Ø -0.04 · T3: n=56 Ø -0.54 · T4: n=55 Ø -0.16
+  Trimestres calendario: 43 con operaciones · Ø>0 en 17 (40%) · mejor +6.19 · peor -1.35
+  Volatilidad (ATR14 diario / precio, tercios de la muestra: <1.14% · <1.60%): baja: n=74 Ø -0.09 · media: n=74 Ø -0.33 · alta: n=75 Ø +0.26
+  Racha máx. de pérdidas (orden de cierre): 12 · DD máx. histórico 40.0R · R acumulado -11.2R
+  Distribución neta: ≈ −1R (stop): 126 · −1..0: 4 · ≈ 0 (BE): 0 · 0..1R: 54 · 1..2R: 21 · 2..4R: 10 · >4R: 8 · máx +10.3R
+  Riesgo en 1 año (~21 ops, bootstrap por CRT D): P(DD≥5R) 81% · P(DD≥10R) 28% · P(DD≥15R) 4% · P(DD≥20R) 0% · racha de pérdidas mediana 4, p95 8
+  Costo medio 0.151R (mediana 0.126R, p90 0.274R) · riesgo mediano 0.21% del precio · tenencia mediana 3 h (p90 24 h) · noches (17:00 NY) medias 0.42
+    Sensibilidad: costo +50% → Ø -0.126
+    Sensibilidad: costo +100% → Ø -0.201
+    Sensibilidad: deslizamiento de 0.10R en cada stop → Ø -0.107
+
+--- Entrada: limite  · señales 223 · ejecutadas y cerradas 176 · no ejecutadas 36 · ambiguas 11 · abiertas al final 0
+  TODO                          : n=176 · CRT D=152 · Ø bruto +0.185 · Ø neto -0.030 · DE 2.519 · EE 0.190 · IC95 [-0.402, +0.343] · EE agrup. 0.186 · IC95 agrup. [-0.395, +0.335]
+  2016/19-2022                  : n=126 · CRT D=109 · Ø bruto +0.284 · Ø neto +0.022 · DE 2.523 · EE 0.225 · IC95 [-0.419, +0.462] · EE agrup. 0.218 · IC95 agrup. [-0.406, +0.450]
+  2023-2026                     : n= 50 · CRT D= 43 · Ø bruto -0.065 · Ø neto -0.159 · DE 2.532 · EE 0.358 · IC95 [-0.875, +0.557] · EE agrup. 0.358 · IC95 agrup. [-0.861, +0.544]
+  Últimas ~47 sem (periodo TV)  : n= 19 · CRT D= 14 · Ø bruto +1.057 · Ø neto +1.008 · DE 3.792 · EE 0.870 · IC95 [-0.807, +2.822] · EE agrup. 0.910 · IC95 agrup. [-0.776, +2.791]
+  Dependencia: 176 ops en 152 CRT diarios · tamaños {1: 131, 2: 18, 3: 3} · ops en CRT con >1 op: 45 (26%)
+  Por CRT diario (Ø de cada día como 1 obs.): n=152 · Ø +0.011 · DE 2.418 · IC95 [-0.373, +0.396]
+  Correlación 1ª vs 2ª op del mismo CRT D: -0.11 (n=21)
+  Bootstrap por CRT diario (10.000): p2.5 -0.376 · p5 -0.323 · mediana -0.035 · p95 +0.289 · p97.5 +0.350 · P(Ø>0) 42%
+  Bootstrap 2023-26:                p2.5 -0.746 · mediana -0.196 · p97.5 +0.646 · P(Ø>0) 30%
+  Por año: 2016: n=18 Ø +0.50 · 2017: n=23 Ø -0.66 · 2018: n=16 Ø -0.34 · 2019: n=15 Ø +0.82 · 2020: n=24 Ø +0.62 · 2021: n=18 Ø -0.29 · 2022: n=12 Ø -0.63 · 2023: n=7 Ø -0.90 · 2024: n=15 Ø -0.97 · 2025: n=9 Ø -0.70 · 2026: n=19 Ø +1.01
+  Por trimestre del año (todos los años juntos): T1: n=36 Ø +0.90 · T2: n=47 Ø -0.03 · T3: n=48 Ø -0.60 · T4: n=45 Ø -0.16
+  Trimestres calendario: 43 con operaciones · Ø>0 en 13 (30%) · mejor +8.50 · peor -1.46
+  Volatilidad (ATR14 diario / precio, tercios de la muestra: <1.15% · <1.63%): baja: n=58 Ø -0.28 · media: n=59 Ø -0.50 · alta: n=59 Ø +0.69
+  Racha máx. de pérdidas (orden de cierre): 16 · DD máx. histórico 43.5R · R acumulado -5.2R
+  Distribución neta: ≈ −1R (stop): 125 · −1..0: 0 · ≈ 0 (BE): 0 · 0..1R: 17 · 1..2R: 6 · 2..4R: 16 · >4R: 12 · máx +14.1R
+  Riesgo en 1 año (~16 ops, bootstrap por CRT D): P(DD≥5R) 86% · P(DD≥10R) 34% · P(DD≥15R) 7% · P(DD≥20R) 0% · racha de pérdidas mediana 5, p95 11
+  Costo medio 0.214R (mediana 0.172R, p90 0.387R) · riesgo mediano 0.15% del precio · tenencia mediana 3 h (p90 23 h) · noches (17:00 NY) medias 0.45
+    Sensibilidad: costo +50% → Ø -0.137
+    Sensibilidad: costo +100% → Ø -0.244
+    Sensibilidad: deslizamiento de 0.10R en cada stop → Ø -0.101
+
+--- Comparación cierre vs límite sobre las MISMAS señales (XAUUSD)
+  Límite 'amb': 11 señales · Ø de esas mismas al cierre +0.427 (n=11)
+  Límite 'noej': 36 señales · Ø de esas mismas al cierre +0.973 (n=36)
+  Límite 'ok': 176 señales · Ø de esas mismas al cierre -0.289 (n=176) · Ø con límite -0.030
+  Ejecutadas en las dos: n=176 · diferencia límite − cierre Ø +0.260 · IC95 [+0.145, +0.374] · mismo resultado de signo en 175 de 176
+  Por oportunidad (no ejecutada/ambigua = 0R): cierre Ø -0.050 · límite Ø -0.023 · R total cierre -11.2 · límite -5.2
+
+====================================================================================================
+BTCUSD
+====================================================================================================
+
+--- Entrada: cierre  · señales 326 · ejecutadas y cerradas 326 · no ejecutadas 0 · ambiguas 0 · abiertas al final 0
+  TODO                          : n=326 · CRT D=326 · Ø bruto +0.147 · Ø neto -0.094 · DE 1.847 · EE 0.102 · IC95 [-0.294, +0.107] · EE agrup. 0.102 · IC95 agrup. [-0.294, +0.107]
+  2016/19-2022                  : n=164 · CRT D=164 · Ø bruto +0.136 · Ø neto -0.083 · DE 1.842 · EE 0.144 · IC95 [-0.365, +0.199] · EE agrup. 0.144 · IC95 agrup. [-0.365, +0.199]
+  2023-2026                     : n=162 · CRT D=162 · Ø bruto +0.158 · Ø neto -0.105 · DE 1.858 · EE 0.146 · IC95 [-0.391, +0.181] · EE agrup. 0.146 · IC95 agrup. [-0.391, +0.181]
+  Últimas ~47 sem (periodo TV)  : n= 37 · CRT D= 37 · Ø bruto -0.557 · Ø neto -0.821 · DE 0.744 · EE 0.122 · IC95 [-1.068, -0.574] · EE agrup. 0.122 · IC95 agrup. [-1.061, -0.582]
+  Dependencia: 326 ops en 326 CRT diarios · tamaños {1: 326} · ops en CRT con >1 op: 0 (0%)
+  Por CRT diario (Ø de cada día como 1 obs.): n=326 · Ø -0.094 · DE 1.847 · IC95 [-0.294, +0.107]
+  Bootstrap por CRT diario (10.000): p2.5 -0.287 · p5 -0.257 · mediana -0.094 · p95 +0.079 · p97.5 +0.112 · P(Ø>0) 18%
+  Bootstrap 2023-26:                p2.5 -0.379 · mediana -0.112 · p97.5 +0.206 · P(Ø>0) 24%
+  Por año: 2019: n=33 Ø -0.01 · 2020: n=29 Ø -0.02 · 2021: n=46 Ø -0.09 · 2022: n=56 Ø -0.15 · 2023: n=39 Ø +0.48 · 2024: n=44 Ø -0.51 · 2025: n=42 Ø +0.41 · 2026: n=37 Ø -0.82
+  Por trimestre del año (todos los años juntos): T1: n=87 Ø -0.03 · T2: n=86 Ø -0.05 · T3: n=74 Ø -0.49 · T4: n=79 Ø +0.16
+  Trimestres calendario: 32 con operaciones · Ø>0 en 12 (38%) · mejor +2.26 · peor -1.31
+  Volatilidad (ATR14 diario / precio, tercios de la muestra: <3.52% · <5.01%): baja: n=108 Ø -0.13 · media: n=109 Ø -0.24 · alta: n=109 Ø +0.08
+  Racha máx. de pérdidas (orden de cierre): 11 · DD máx. histórico 40.8R · R acumulado -30.5R
+  Distribución neta: ≈ −1R (stop): 171 · −1..0: 12 · ≈ 0 (BE): 2 · 0..1R: 99 · 1..2R: 17 · 2..4R: 12 · >4R: 13 · máx +11.9R
+  Riesgo en 1 año (~41 ops, bootstrap por CRT D): P(DD≥5R) 98% · P(DD≥10R) 70% · P(DD≥15R) 36% · P(DD≥20R) 15% · racha de pérdidas mediana 5, p95 10
+  Costo medio 0.241R (mediana 0.177R, p90 0.487R) · riesgo mediano 0.56% del precio · tenencia mediana 5 h (p90 32 h) · noches (17:00 NY) medias 0.34
+    Sensibilidad: costo +50% → Ø -0.214
+    Sensibilidad: costo +100% → Ø -0.334
+    Sensibilidad: deslizamiento de 0.10R en cada stop → Ø -0.146
+
+--- Entrada: limite  · señales 326 · ejecutadas y cerradas 210 · no ejecutadas 115 · ambiguas 1 · abiertas al final 0
+  TODO                          : n=210 · CRT D=210 · Ø bruto +0.499 · Ø neto -0.024 · DE 3.567 · EE 0.246 · IC95 [-0.507, +0.458] · EE agrup. 0.246 · IC95 agrup. [-0.507, +0.458]
+  2016/19-2022                  : n=104 · CRT D=104 · Ø bruto +0.759 · Ø neto +0.273 · DE 4.061 · EE 0.398 · IC95 [-0.515, +1.062] · EE agrup. 0.398 · IC95 agrup. [-0.507, +1.054]
+  2023-2026                     : n=106 · CRT D=106 · Ø bruto +0.245 · Ø neto -0.316 · DE 2.997 · EE 0.291 · IC95 [-0.892, +0.260] · EE agrup. 0.291 · IC95 agrup. [-0.887, +0.254]
+  Últimas ~47 sem (periodo TV)  : n= 27 · CRT D= 27 · Ø bruto -0.839 · Ø neto -1.384 · DE 0.699 · EE 0.135 · IC95 [-1.659, -1.109] · EE agrup. 0.135 · IC95 agrup. [-1.648, -1.120]
+  Dependencia: 210 ops en 210 CRT diarios · tamaños {1: 210} · ops en CRT con >1 op: 0 (0%)
+  Por CRT diario (Ø de cada día como 1 obs.): n=210 · Ø -0.024 · DE 3.567 · IC95 [-0.507, +0.458]
+  Bootstrap por CRT diario (10.000): p2.5 -0.467 · p5 -0.401 · mediana -0.038 · p95 +0.396 · p97.5 +0.478 · P(Ø>0) 44%
+  Bootstrap 2023-26:                p2.5 -0.817 · mediana -0.332 · p97.5 +0.291 · P(Ø>0) 14%
+  Por año: 2019: n=23 Ø +0.04 · 2020: n=19 Ø -0.05 · 2021: n=31 Ø +0.54 · 2022: n=31 Ø +0.38 · 2023: n=24 Ø +1.00 · 2024: n=30 Ø -0.70 · 2025: n=25 Ø +0.03 · 2026: n=27 Ø -1.38
+  Por trimestre del año (todos los años juntos): T1: n=53 Ø +0.18 · T2: n=57 Ø -0.08 · T3: n=47 Ø -0.93 · T4: n=53 Ø +0.64
+  Trimestres calendario: 32 con operaciones · Ø>0 en 15 (47%) · mejor +5.03 · peor -1.89
+  Volatilidad (ATR14 diario / precio, tercios de la muestra: <3.61% · <5.05%): baja: n=70 Ø -0.24 · media: n=70 Ø -0.32 · alta: n=70 Ø +0.49
+  Racha máx. de pérdidas (orden de cierre): 16 · DD máx. histórico 59.8R · R acumulado -5.1R
+  Distribución neta: ≈ −1R (stop): 156 · −1..0: 0 · ≈ 0 (BE): 0 · 0..1R: 12 · 1..2R: 12 · 2..4R: 10 · >4R: 20 · máx +19.7R
+  Riesgo en 1 año (~27 ops, bootstrap por CRT D): P(DD≥5R) 100% · P(DD≥10R) 86% · P(DD≥15R) 57% · P(DD≥20R) 32% · racha de pérdidas mediana 7, p95 14
+  Costo medio 0.524R (mediana 0.403R, p90 1.045R) · riesgo mediano 0.25% del precio · tenencia mediana 3 h (p90 24 h) · noches (17:00 NY) medias 0.21
+    Sensibilidad: costo +50% → Ø -0.286
+    Sensibilidad: costo +100% → Ø -0.548
+    Sensibilidad: deslizamiento de 0.10R en cada stop → Ø -0.099
+
+--- Comparación cierre vs límite sobre las MISMAS señales (BTCUSD)
+  Límite 'amb': 1 señales · Ø de esas mismas al cierre +0.886 (n=1)
+  Límite 'noej': 115 señales · Ø de esas mismas al cierre +0.714 (n=115)
+  Límite 'ok': 210 señales · Ø de esas mismas al cierre -0.541 (n=210) · Ø con límite -0.024
+  Ejecutadas en las dos: n=210 · diferencia límite − cierre Ø +0.516 · IC95 [+0.259, +0.774] · mismo resultado de signo en 208 de 210
+  Por oportunidad (no ejecutada/ambigua = 0R): cierre Ø -0.094 · límite Ø -0.016 · R total cierre -30.5 · límite -5.1
