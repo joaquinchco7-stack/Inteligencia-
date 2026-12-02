@@ -1,0 +1,28 @@
+
+===== válido
+  XAUUSD                             2019-22:  1.8 ops/mes · gana  48% · costo 0.13R · Ø -0.164R · pasa F1+F2 0.5%   0% · 1%   0%
+  XAUUSD                             2023-26:  1.4 ops/mes · gana  42% · costo 0.07R · Ø -0.231R · pasa F1+F2 0.5%   0% · 1%   0%
+  BTCUSD                             2019-22:  3.6 ops/mes · gana  51% · costo 0.09R · Ø -0.077R · pasa F1+F2 0.5%   1% · 1%   6%
+  BTCUSD                             2023-26:  3.5 ops/mes · gana  55% · costo 0.10R · Ø +0.035R · pasa F1+F2 0.5%  66% · 1%  50%
+  EURUSD                             2019-22:  4.5 ops/mes · gana  49% · costo 0.12R · Ø -0.148R · pasa F1+F2 0.5%   0% · 1%   1%
+  EURUSD                             2023-26:  4.0 ops/mes · gana  49% · costo 0.12R · Ø -0.138R · pasa F1+F2 0.5%   0% · 1%   1%
+  GBPUSD                             2019-22:  3.5 ops/mes · gana  47% · costo 0.07R · Ø -0.133R · pasa F1+F2 0.5%   0% · 1%   2%
+  GBPUSD                             2023-26:  4.3 ops/mes · gana  46% · costo 0.07R · Ø -0.164R · pasa F1+F2 0.5%   0% · 1%   1%
+  CARTERA (los 4 activos)            2019-22: 13.3 ops/mes · gana  49% · costo 0.10R · Ø -0.127R · pasa F1+F2 0.5%   0% · 1%   2%
+  CARTERA (los 4 activos)            2023-26: 13.2 ops/mes · gana  49% · costo 0.09R · Ø -0.110R · pasa F1+F2 0.5%   0% · 1%   3%
+  CARTERA sin oro                    2019-22: 11.5 ops/mes · gana  49% · costo 0.10R · Ø -0.121R · pasa F1+F2 0.5%   0% · 1%   2%
+  CARTERA sin oro                    2023-26: 11.8 ops/mes · gana  50% · costo 0.10R · Ø -0.096R · pasa F1+F2 0.5%   0% · 1%   5%
+
+===== todo 4H alineado
+  XAUUSD                             2019-22:  6.4 ops/mes · gana  41% · costo 0.16R · Ø -0.328R · pasa F1+F2 0.5%   0% · 1%   0%
+  XAUUSD                             2023-26:  4.9 ops/mes · gana  47% · costo 0.09R · Ø -0.159R · pasa F1+F2 0.5%   0% · 1%   1%
+  BTCUSD                             2019-22:  9.4 ops/mes · gana  49% · costo 0.08R · Ø -0.091R · pasa F1+F2 0.5%   0% · 1%   5%
+  BTCUSD                             2023-26:  9.5 ops/mes · gana  50% · costo 0.11R · Ø -0.101R · pasa F1+F2 0.5%   0% · 1%   4%
+  EURUSD                             2019-22:  6.2 ops/mes · gana  48% · costo 0.10R · Ø -0.133R · pasa F1+F2 0.5%   0% · 1%   2%
+  EURUSD                             2023-26:  5.7 ops/mes · gana  49% · costo 0.10R · Ø -0.122R · pasa F1+F2 0.5%   0% · 1%   2%
+  GBPUSD                             2019-22:  5.2 ops/mes · gana  48% · costo 0.06R · Ø -0.101R · pasa F1+F2 0.5%   0% · 1%   3%
+  GBPUSD                             2023-26:  6.1 ops/mes · gana  48% · costo 0.06R · Ø -0.110R · pasa F1+F2 0.5%   0% · 1%   2%
+  CARTERA (los 4 activos)            2019-22: 27.1 ops/mes · gana  47% · costo 0.10R · Ø -0.158R · pasa F1+F2 0.5%   0% · 1%   1%
+  CARTERA (los 4 activos)            2023-26: 26.1 ops/mes · gana  49% · costo 0.09R · Ø -0.119R · pasa F1+F2 0.5%   0% · 1%   2%
+  CARTERA sin oro                    2019-22: 20.7 ops/mes · gana  49% · costo 0.08R · Ø -0.106R · pasa F1+F2 0.5%   0% · 1%   2%
+  CARTERA sin oro                    2023-26: 21.3 ops/mes · gana  49% · costo 0.09R · Ø -0.109R · pasa F1+F2 0.5%   0% · 1%   4%
