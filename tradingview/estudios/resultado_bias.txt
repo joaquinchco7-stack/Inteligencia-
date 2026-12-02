@@ -1,0 +1,320 @@
+
+####################################################################################################
+OBJETIVO 1: ¿se toma primero el PDH o el PDL?
+####################################################################################################
+
+== XAUUSD: 2795 días
+  2016/19–2022: 1785 días · con resultado: 85% · ambiguos 4 · gana el lado alcista 53.3% (base)
+    Nivel más cercano (control)  acierta  81.1% ±  2.0 · días con señal 100% · decididos 1515 · ambiguos 4
+    CRT D                        acierta  64.3% ±  3.5 · días con señal  45% · decididos 709 · ambiguos 4
+    Cierre                       acierta  86.8% ±  2.0 · días con señal  70% · decididos 1072 · ambiguos 2
+    Color                        acierta  74.1% ±  2.2 · días con señal 100% · decididos 1515 · ambiguos 4
+    SMA20                        acierta  58.2% ±  2.5 · días con señal 100% · decididos 1515 · ambiguos 4
+    Sem                          acierta  60.2% ±  2.5 · días con señal 100% · decididos 1514 · ambiguos 4
+    CRT W                        acierta  51.9% ±  4.0 · días con señal  39% · decididos 597 · ambiguos 2
+    Votos ≥3 de 6                acierta  81.2% ±  2.7 · días con señal  51% · decididos 781 · ambiguos 1
+    Votos ≥4 de 6                acierta  87.8% ±  3.0 · días con señal  31% · decididos 469 · ambiguos 0
+    Votos ≥5 de 6                acierta  86.9% ±  6.0 · días con señal   8% · decididos 122 · ambiguos 0
+    Votos ≥6 de 6                acierta  75.0% ± 19.0 · días con señal   1% · decididos 20 · ambiguos 0
+  2023–2026: 1010 días · con resultado: 85% · ambiguos 3 · gana el lado alcista 55.6% (base)
+    Nivel más cercano (control)  acierta  79.3% ±  2.7 · días con señal 100% · decididos 863 · ambiguos 3
+    CRT D                        acierta  58.2% ±  5.1 · días con señal  41% · decididos 364 · ambiguos 2
+    Cierre                       acierta  86.7% ±  2.7 · días con señal  69% · decididos 607 · ambiguos 2
+    Color                        acierta  72.8% ±  3.0 · días con señal 100% · decididos 863 · ambiguos 3
+    SMA20                        acierta  59.3% ±  3.3 · días con señal 100% · decididos 863 · ambiguos 3
+    Sem                          acierta  61.5% ±  3.2 · días con señal 100% · decididos 863 · ambiguos 3
+    CRT W                        acierta  55.4% ±  6.2 · días con señal  29% · decididos 249 · ambiguos 0
+    Votos ≥3 de 6                acierta  81.6% ±  3.6 · días con señal  52% · decididos 452 · ambiguos 2
+    Votos ≥4 de 6                acierta  88.9% ±  3.7 · días con señal  32% · decididos 279 · ambiguos 1
+    Votos ≥5 de 6                acierta  88.7% ±  8.5 · días con señal   7% · decididos 53 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=3)
+
+== BTCUSD: 2633 días
+  2016/19–2022: 1325 días · con resultado: 79% · ambiguos 9 · gana el lado alcista 53.4% (base)
+    Nivel más cercano (control)  acierta  77.2% ±  2.5 · días con señal 100% · decididos 1052 · ambiguos 9
+    CRT D                        acierta  59.1% ±  4.4 · días con señal  45% · decididos 477 · ambiguos 4
+    Cierre                       acierta  82.8% ±  2.7 · días con señal  68% · decididos 738 · ambiguos 6
+    Color                        acierta  69.6% ±  2.8 · días con señal 100% · decididos 1052 · ambiguos 9
+    SMA20                        acierta  58.2% ±  3.0 · días con señal 100% · decididos 1052 · ambiguos 9
+    Sem                          acierta  59.7% ±  3.0 · días con señal  96% · decididos 995 · ambiguos 9
+    CRT W                        acierta  50.1% ±  5.3 · días con señal  31% · decididos 339 · ambiguos 3
+    Votos ≥3 de 6                acierta  80.7% ±  3.5 · días con señal  46% · decididos 488 · ambiguos 2
+    Votos ≥4 de 6                acierta  83.6% ±  4.2 · días con señal  27% · decididos 299 · ambiguos 2
+    Votos ≥5 de 6                acierta  83.5% ±  7.9 · días con señal   7% · decididos 85 · ambiguos 2
+    Votos ≥6 de 6                pocos casos (n=6)
+  2023–2026: 1308 días · con resultado: 79% · ambiguos 0 · gana el lado alcista 52.0% (base)
+    Nivel más cercano (control)  acierta  77.5% ±  2.5 · días con señal 100% · decididos 1037 · ambiguos 0
+    CRT D                        acierta  63.7% ±  4.3 · días con señal  45% · decididos 487 · ambiguos 0
+    Cierre                       acierta  85.9% ±  2.6 · días con señal  65% · decididos 695 · ambiguos 0
+    Color                        acierta  71.3% ±  2.8 · días con señal 100% · decididos 1037 · ambiguos 0
+    SMA20                        acierta  56.9% ±  3.0 · días con señal 100% · decididos 1037 · ambiguos 0
+    Sem                          acierta  59.6% ±  3.0 · días con señal  97% · decididos 997 · ambiguos 0
+    CRT W                        acierta  49.3% ±  5.9 · días con señal  26% · decididos 276 · ambiguos 0
+    Votos ≥3 de 6                acierta  83.0% ±  3.4 · días con señal  47% · decididos 470 · ambiguos 0
+    Votos ≥4 de 6                acierta  86.5% ±  4.1 · días con señal  27% · decididos 266 · ambiguos 0
+    Votos ≥5 de 6                acierta  87.5% ±  8.7 · días con señal   6% · decididos 56 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=5)
+
+== XAGUSD: 2773 días
+  2016/19–2022: 1763 días · con resultado: 83% · ambiguos 9 · gana el lado alcista 53.6% (base)
+    Nivel más cercano (control)  acierta  79.2% ±  2.1 · días con señal 100% · decididos 1463 · ambiguos 9
+    CRT D                        acierta  64.6% ±  3.5 · días con señal  46% · decididos 712 · ambiguos 6
+    Cierre                       acierta  86.6% ±  2.1 · días con señal  66% · decididos 993 · ambiguos 1
+    Color                        acierta  73.2% ±  2.3 · días con señal 100% · decididos 1460 · ambiguos 9
+    SMA20                        acierta  57.6% ±  2.5 · días con señal 100% · decididos 1463 · ambiguos 9
+    Sem                          acierta  59.6% ±  2.5 · días con señal 100% · decididos 1459 · ambiguos 9
+    CRT W                        acierta  52.9% ±  4.6 · días con señal  31% · decididos 450 · ambiguos 6
+    Votos ≥3 de 6                acierta  82.7% ±  2.7 · días con señal  50% · decididos 735 · ambiguos 4
+    Votos ≥4 de 6                acierta  86.2% ±  3.2 · días con señal  30% · decididos 449 · ambiguos 1
+    Votos ≥5 de 6                acierta  82.5% ±  7.0 · días con señal   7% · decididos 114 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=10)
+  2023–2026: 1010 días · con resultado: 86% · ambiguos 1 · gana el lado alcista 53.3% (base)
+    Nivel más cercano (control)  acierta  77.1% ±  2.8 · días con señal 100% · decididos 870 · ambiguos 1
+    CRT D                        acierta  65.3% ±  4.7 · días con señal  43% · decididos 386 · ambiguos 1
+    Cierre                       acierta  85.1% ±  2.8 · días con señal  68% · decididos 611 · ambiguos 0
+    Color                        acierta  71.9% ±  3.0 · días con señal 100% · decididos 869 · ambiguos 1
+    SMA20                        acierta  56.0% ±  3.3 · días con señal 100% · decididos 870 · ambiguos 1
+    Sem                          acierta  60.7% ±  3.2 · días con señal 100% · decididos 870 · ambiguos 1
+    CRT W                        acierta  57.1% ±  5.7 · días con señal  33% · decididos 287 · ambiguos 0
+    Votos ≥3 de 6                acierta  81.5% ±  3.7 · días con señal  50% · decididos 433 · ambiguos 0
+    Votos ≥4 de 6                acierta  86.6% ±  4.1 · días con señal  30% · decididos 262 · ambiguos 0
+    Votos ≥5 de 6                acierta  84.1% ±  9.0 · días con señal   7% · decididos 63 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=5)
+
+== ETHUSD: 2786 días
+  2016/19–2022: 1356 días · con resultado: 81% · ambiguos 8 · gana el lado alcista 54.0% (base)
+    Nivel más cercano (control)  acierta  78.9% ±  2.4 · días con señal 100% · decididos 1103 · ambiguos 8
+    CRT D                        acierta  62.4% ±  4.3 · días con señal  42% · decididos 482 · ambiguos 3
+    Cierre                       acierta  84.2% ±  2.6 · días con señal  69% · decididos 779 · ambiguos 5
+    Color                        acierta  70.7% ±  2.7 · días con señal 100% · decididos 1099 · ambiguos 8
+    SMA20                        acierta  58.8% ±  2.9 · días con señal 100% · decididos 1103 · ambiguos 8
+    Sem                          acierta  59.6% ±  3.0 · días con señal  95% · decididos 1049 · ambiguos 5
+    CRT W                        acierta  53.0% ±  5.9 · días con señal  24% · decididos 279 · ambiguos 4
+    Votos ≥3 de 6                acierta  81.8% ±  3.3 · días con señal  48% · decididos 521 · ambiguos 4
+    Votos ≥4 de 6                acierta  86.8% ±  3.7 · días con señal  28% · decididos 319 · ambiguos 2
+    Votos ≥5 de 6                acierta  92.2% ±  6.0 · días con señal   7% · decididos 77 · ambiguos 1
+    Votos ≥6 de 6                pocos casos (n=4)
+  2023–2026: 1430 días · con resultado: 79% · ambiguos 1 · gana el lado alcista 52.0% (base)
+    Nivel más cercano (control)  acierta  75.3% ±  2.5 · días con señal 100% · decididos 1128 · ambiguos 1
+    CRT D                        acierta  60.4% ±  4.0 · días con señal  49% · decididos 571 · ambiguos 0
+    Cierre                       acierta  84.2% ±  2.7 · días con señal  62% · decididos 701 · ambiguos 0
+    Color                        acierta  69.2% ±  2.7 · días con señal 100% · decididos 1127 · ambiguos 1
+    SMA20                        acierta  55.2% ±  2.9 · días con señal 100% · decididos 1128 · ambiguos 1
+    Sem                          acierta  59.5% ±  2.9 · días con señal  97% · decididos 1086 · ambiguos 1
+    CRT W                        acierta  45.7% ±  5.6 · días con señal  26% · decididos 304 · ambiguos 0
+    Votos ≥3 de 6                acierta  81.3% ±  3.4 · días con señal  45% · decididos 509 · ambiguos 0
+    Votos ≥4 de 6                acierta  86.8% ±  4.0 · días con señal  25% · decididos 281 · ambiguos 0
+    Votos ≥5 de 6                acierta  88.1% ±  8.3 · días con señal   5% · decididos 59 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=7)
+
+== EURUSD: 2819 días
+  2016/19–2022: 1801 días · con resultado: 87% · ambiguos 5 · gana el lado alcista 49.1% (base)
+    Nivel más cercano (control)  acierta  80.3% ±  2.0 · días con señal 100% · decididos 1561 · ambiguos 5
+    CRT D                        acierta  59.8% ±  3.7 · días con señal  43% · decididos 681 · ambiguos 5
+    Cierre                       acierta  87.1% ±  2.0 · días con señal  71% · decididos 1132 · ambiguos 3
+    Color                        acierta  76.2% ±  2.1 · días con señal 100% · decididos 1557 · ambiguos 5
+    SMA20                        acierta  58.6% ±  2.4 · días con señal 100% · decididos 1561 · ambiguos 5
+    Sem                          acierta  63.9% ±  2.4 · días con señal 100% · decididos 1558 · ambiguos 5
+    CRT W                        acierta  52.6% ±  3.9 · días con señal  41% · decididos 644 · ambiguos 3
+    Votos ≥3 de 6                acierta  83.8% ±  2.6 · días con señal  52% · decididos 802 · ambiguos 2
+    Votos ≥4 de 6                acierta  88.9% ±  2.8 · días con señal  31% · decididos 485 · ambiguos 1
+    Votos ≥5 de 6                acierta  89.3% ±  5.3 · días con señal   9% · decididos 131 · ambiguos 1
+    Votos ≥6 de 6                pocos casos (n=15)
+  2023–2026: 1018 días · con resultado: 85% · ambiguos 2 · gana el lado alcista 50.9% (base)
+    Nivel más cercano (control)  acierta  78.6% ±  2.7 · días con señal 100% · decididos 868 · ambiguos 2
+    CRT D                        acierta  63.4% ±  4.9 · días con señal  41% · decididos 374 · ambiguos 2
+    Cierre                       acierta  86.5% ±  2.7 · días con señal  69% · decididos 609 · ambiguos 0
+    Color                        acierta  73.2% ±  2.9 · días con señal 100% · decididos 868 · ambiguos 2
+    SMA20                        acierta  58.2% ±  3.3 · días con señal 100% · decididos 868 · ambiguos 2
+    Sem                          acierta  60.6% ±  3.3 · días con señal 100% · decididos 868 · ambiguos 2
+    CRT W                        acierta  55.3% ±  6.6 · días con señal  25% · decididos 219 · ambiguos 1
+    Votos ≥3 de 6                acierta  80.9% ±  3.6 · días con señal  53% · decididos 465 · ambiguos 0
+    Votos ≥4 de 6                acierta  87.4% ±  4.1 · días con señal  29% · decididos 253 · ambiguos 0
+    Votos ≥5 de 6                acierta  88.7% ±  7.9 · días con señal   7% · decididos 62 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=4)
+
+== GBPUSD: 2818 días
+  2016/19–2022: 1800 días · con resultado: 85% · ambiguos 6 · gana el lado alcista 50.7% (base)
+    Nivel más cercano (control)  acierta  80.5% ±  2.0 · días con señal 100% · decididos 1530 · ambiguos 6
+    CRT D                        acierta  62.9% ±  3.7 · días con señal  40% · decididos 645 · ambiguos 3
+    Cierre                       acierta  86.3% ±  2.0 · días con señal  71% · decididos 1113 · ambiguos 2
+    Color                        acierta  74.9% ±  2.2 · días con señal 100% · decididos 1530 · ambiguos 6
+    SMA20                        acierta  57.3% ±  2.5 · días con señal 100% · decididos 1530 · ambiguos 6
+    Sem                          acierta  64.1% ±  2.4 · días con señal 100% · decididos 1530 · ambiguos 6
+    CRT W                        acierta  53.2% ±  4.6 · días con señal  29% · decididos 447 · ambiguos 0
+    Votos ≥3 de 6                acierta  81.8% ±  2.7 · días con señal  53% · decididos 813 · ambiguos 0
+    Votos ≥4 de 6                acierta  86.1% ±  3.0 · días con señal  33% · decididos 504 · ambiguos 0
+    Votos ≥5 de 6                acierta  79.8% ±  7.2 · días con señal   7% · decididos 119 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=14)
+  2023–2026: 1018 días · con resultado: 85% · ambiguos 3 · gana el lado alcista 50.3% (base)
+    Nivel más cercano (control)  acierta  78.9% ±  2.7 · días con señal 100% · decididos 861 · ambiguos 3
+    CRT D                        acierta  54.3% ±  5.0 · días con señal  42% · decididos 374 · ambiguos 1
+    Cierre                       acierta  86.7% ±  2.7 · días con señal  70% · decididos 618 · ambiguos 1
+    Color                        acierta  74.4% ±  2.9 · días con señal 100% · decididos 860 · ambiguos 3
+    SMA20                        acierta  57.7% ±  3.3 · días con señal 100% · decididos 861 · ambiguos 3
+    Sem                          acierta  61.5% ±  3.3 · días con señal 100% · decididos 860 · ambiguos 3
+    CRT W                        acierta  55.8% ±  6.4 · días con señal  27% · decididos 231 · ambiguos 2
+    Votos ≥3 de 6                acierta  81.5% ±  3.7 · días con señal  50% · decididos 428 · ambiguos 0
+    Votos ≥4 de 6                acierta  87.7% ±  4.0 · días con señal  30% · decididos 253 · ambiguos 0
+    Votos ≥5 de 6                acierta  82.5% ±  9.9 · días con señal   7% · decididos 57 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=6)
+
+####################################################################################################
+OBJETIVO 2 (simétrico): ¿llega primero a +0,5 ATR o a −0,5 ATR desde la apertura de hoy?
+####################################################################################################
+
+== XAUUSD: 2795 días
+  2016/19–2022: 1785 días · con resultado: 74% · ambiguos 2 · gana el lado alcista 51.9% (base)
+    Nivel más cercano (control)  acierta  50.1% ±  2.7 · días con señal 100% · decididos 1312 · ambiguos 2
+    CRT D                        acierta  51.2% ±  4.0 · días con señal  45% · decididos 592 · ambiguos 2
+    Cierre                       acierta  48.7% ±  3.2 · días con señal  70% · decididos 911 · ambiguos 2
+    Color                        acierta  48.3% ±  2.7 · días con señal 100% · decididos 1312 · ambiguos 2
+    SMA20                        acierta  50.6% ±  2.7 · días con señal 100% · decididos 1312 · ambiguos 2
+    Sem                          acierta  50.2% ±  2.7 · días con señal 100% · decididos 1311 · ambiguos 2
+    CRT W                        acierta  48.9% ±  4.5 · días con señal  39% · decididos 481 · ambiguos 1
+    Votos ≥3 de 6                acierta  49.2% ±  3.8 · días con señal  51% · decididos 679 · ambiguos 0
+    Votos ≥4 de 6                acierta  51.6% ±  4.9 · días con señal  31% · decididos 407 · ambiguos 0
+    Votos ≥5 de 6                acierta  49.5% ±  9.7 · días con señal   8% · decididos 103 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=14)
+  2023–2026: 1010 días · con resultado: 75% · ambiguos 1 · gana el lado alcista 56.3% (base)
+    Nivel más cercano (control)  acierta  52.3% ±  3.6 · días con señal 100% · decididos 755 · ambiguos 1
+    CRT D                        acierta  46.3% ±  5.5 · días con señal  41% · decididos 311 · ambiguos 0
+    Cierre                       acierta  51.4% ±  4.3 · días con señal  69% · decididos 523 · ambiguos 0
+    Color                        acierta  50.9% ±  3.6 · días con señal 100% · decididos 755 · ambiguos 1
+    SMA20                        acierta  52.1% ±  3.6 · días con señal 100% · decididos 755 · ambiguos 1
+    Sem                          acierta  51.0% ±  3.6 · días con señal 100% · decididos 755 · ambiguos 1
+    CRT W                        acierta  54.7% ±  7.0 · días con señal  29% · decididos 192 · ambiguos 0
+    Votos ≥3 de 6                acierta  51.3% ±  5.0 · días con señal  52% · decididos 384 · ambiguos 1
+    Votos ≥4 de 6                acierta  54.5% ±  6.3 · días con señal  32% · decididos 242 · ambiguos 0
+    Votos ≥5 de 6                acierta  47.4% ± 15.9 · días con señal   7% · decididos 38 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=1)
+
+== BTCUSD: 2633 días
+  2016/19–2022: 1325 días · con resultado: 65% · ambiguos 3 · gana el lado alcista 49.1% (base)
+    Nivel más cercano (control)  acierta  49.1% ±  3.3 · días con señal 100% · decididos 857 · ambiguos 3
+    CRT D                        acierta  49.2% ±  5.1 · días con señal  45% · decididos 368 · ambiguos 1
+    Cierre                       acierta  49.3% ±  4.0 · días con señal  68% · decididos 596 · ambiguos 1
+    Color                        acierta  48.5% ±  3.3 · días con señal 100% · decididos 857 · ambiguos 3
+    SMA20                        acierta  51.6% ±  3.3 · días con señal 100% · decididos 857 · ambiguos 3
+    Sem                          acierta  48.8% ±  3.4 · días con señal  96% · decididos 812 · ambiguos 3
+    CRT W                        acierta  50.0% ±  6.0 · días con señal  31% · decididos 270 · ambiguos 1
+    Votos ≥3 de 6                acierta  49.9% ±  4.7 · días con señal  46% · decididos 429 · ambiguos 1
+    Votos ≥4 de 6                acierta  50.2% ±  6.0 · días con señal  27% · decididos 263 · ambiguos 1
+    Votos ≥5 de 6                acierta  50.7% ± 11.8 · días con señal   7% · decididos 69 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=6)
+  2023–2026: 1308 días · con resultado: 67% · ambiguos 0 · gana el lado alcista 48.8% (base)
+    Nivel más cercano (control)  acierta  52.3% ±  3.3 · días con señal 100% · decididos 882 · ambiguos 0
+    CRT D                        acierta  52.3% ±  5.1 · días con señal  45% · decididos 373 · ambiguos 0
+    Cierre                       acierta  52.1% ±  4.0 · días con señal  65% · decididos 595 · ambiguos 0
+    Color                        acierta  51.1% ±  3.3 · días con señal 100% · decididos 882 · ambiguos 0
+    SMA20                        acierta  52.4% ±  3.3 · días con señal 100% · decididos 882 · ambiguos 0
+    Sem                          acierta  52.2% ±  3.4 · días con señal  97% · decididos 850 · ambiguos 0
+    CRT W                        acierta  44.2% ±  6.3 · días con señal  26% · decididos 240 · ambiguos 0
+    Votos ≥3 de 6                acierta  54.0% ±  4.7 · días con señal  47% · decididos 435 · ambiguos 0
+    Votos ≥4 de 6                acierta  51.5% ±  6.1 · días con señal  27% · decididos 260 · ambiguos 0
+    Votos ≥5 de 6                acierta  47.9% ± 14.1 · días con señal   6% · decididos 48 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=4)
+
+== XAGUSD: 2773 días
+  2016/19–2022: 1763 días · con resultado: 72% · ambiguos 2 · gana el lado alcista 54.2% (base)
+    Nivel más cercano (control)  acierta  50.0% ±  2.8 · días con señal 100% · decididos 1265 · ambiguos 2
+    CRT D                        acierta  51.0% ±  4.0 · días con señal  46% · decididos 594 · ambiguos 2
+    Cierre                       acierta  48.9% ±  3.4 · días con señal  66% · decididos 834 · ambiguos 0
+    Color                        acierta  49.4% ±  2.8 · días con señal 100% · decididos 1262 · ambiguos 2
+    SMA20                        acierta  50.3% ±  2.8 · días con señal 100% · decididos 1265 · ambiguos 2
+    Sem                          acierta  48.5% ±  2.8 · días con señal 100% · decididos 1261 · ambiguos 2
+    CRT W                        acierta  51.5% ±  5.1 · días con señal  31% · decididos 373 · ambiguos 2
+    Votos ≥3 de 6                acierta  50.3% ±  3.9 · días con señal  50% · decididos 636 · ambiguos 1
+    Votos ≥4 de 6                acierta  49.5% ±  5.0 · días con señal  30% · decididos 384 · ambiguos 0
+    Votos ≥5 de 6                acierta  50.5% ± 10.2 · días con señal   7% · decididos 93 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=8)
+  2023–2026: 1010 días · con resultado: 74% · ambiguos 3 · gana el lado alcista 53.2% (base)
+    Nivel más cercano (control)  acierta  49.2% ±  3.6 · días con señal 100% · decididos 748 · ambiguos 3
+    CRT D                        acierta  53.1% ±  5.5 · días con señal  43% · decididos 322 · ambiguos 1
+    Cierre                       acierta  51.0% ±  4.4 · días con señal  68% · decididos 504 · ambiguos 1
+    Color                        acierta  49.3% ±  3.6 · días con señal 100% · decididos 747 · ambiguos 3
+    SMA20                        acierta  51.7% ±  3.6 · días con señal 100% · decididos 748 · ambiguos 3
+    Sem                          acierta  50.3% ±  3.6 · días con señal 100% · decididos 748 · ambiguos 3
+    CRT W                        acierta  55.4% ±  6.3 · días con señal  33% · decididos 242 · ambiguos 1
+    Votos ≥3 de 6                acierta  50.8% ±  5.0 · días con señal  50% · decididos 378 · ambiguos 1
+    Votos ≥4 de 6                acierta  53.2% ±  6.4 · días con señal  30% · decididos 233 · ambiguos 0
+    Votos ≥5 de 6                acierta  58.6% ± 12.7 · días con señal   7% · decididos 58 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=5)
+
+== ETHUSD: 2786 días
+  2016/19–2022: 1356 días · con resultado: 67% · ambiguos 1 · gana el lado alcista 48.5% (base)
+    Nivel más cercano (control)  acierta  49.7% ±  3.3 · días con señal 100% · decididos 909 · ambiguos 1
+    CRT D                        acierta  53.8% ±  5.2 · días con señal  42% · decididos 357 · ambiguos 0
+    Cierre                       acierta  48.0% ±  3.9 · días con señal  69% · decididos 629 · ambiguos 1
+    Color                        acierta  47.3% ±  3.2 · días con señal 100% · decididos 907 · ambiguos 1
+    SMA20                        acierta  51.7% ±  3.2 · días con señal 100% · decididos 909 · ambiguos 1
+    Sem                          acierta  49.5% ±  3.3 · días con señal  95% · decididos 856 · ambiguos 1
+    CRT W                        acierta  48.6% ±  6.7 · días con señal  24% · decididos 216 · ambiguos 0
+    Votos ≥3 de 6                acierta  49.3% ±  4.7 · días con señal  48% · decididos 444 · ambiguos 1
+    Votos ≥4 de 6                acierta  50.7% ±  5.9 · días con señal  28% · decididos 274 · ambiguos 1
+    Votos ≥5 de 6                acierta  61.8% ± 12.8 · días con señal   7% · decididos 55 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=1)
+  2023–2026: 1430 días · con resultado: 69% · ambiguos 2 · gana el lado alcista 49.2% (base)
+    Nivel más cercano (control)  acierta  54.2% ±  3.1 · días con señal 100% · decididos 981 · ambiguos 2
+    CRT D                        acierta  50.8% ±  4.6 · días con señal  49% · decididos 453 · ambiguos 0
+    Cierre                       acierta  53.8% ±  3.9 · días con señal  62% · decididos 617 · ambiguos 1
+    Color                        acierta  52.4% ±  3.1 · días con señal 100% · decididos 980 · ambiguos 2
+    SMA20                        acierta  51.3% ±  3.1 · días con señal 100% · decididos 981 · ambiguos 2
+    Sem                          acierta  52.0% ±  3.2 · días con señal  97% · decididos 941 · ambiguos 2
+    CRT W                        acierta  44.9% ±  6.2 · días con señal  26% · decididos 245 · ambiguos 1
+    Votos ≥3 de 6                acierta  54.9% ±  4.5 · días con señal  45% · decididos 472 · ambiguos 1
+    Votos ≥4 de 6                acierta  56.5% ±  6.0 · días con señal  25% · decididos 260 · ambiguos 1
+    Votos ≥5 de 6                acierta  53.2% ± 14.3 · días con señal   5% · decididos 47 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=6)
+
+== EURUSD: 2819 días
+  2016/19–2022: 1801 días · con resultado: 74% · ambiguos 7 · gana el lado alcista 53.2% (base)
+    Nivel más cercano (control)  acierta  50.6% ±  2.7 · días con señal 100% · decididos 1341 · ambiguos 7
+    CRT D                        acierta  46.4% ±  4.1 · días con señal  43% · decididos 580 · ambiguos 4
+    Cierre                       acierta  51.6% ±  3.2 · días con señal  71% · decididos 947 · ambiguos 4
+    Color                        acierta  51.3% ±  2.7 · días con señal 100% · decididos 1338 · ambiguos 7
+    SMA20                        acierta  50.9% ±  2.7 · días con señal 100% · decididos 1341 · ambiguos 7
+    Sem                          acierta  52.9% ±  2.7 · días con señal 100% · decididos 1339 · ambiguos 7
+    CRT W                        acierta  49.0% ±  4.2 · días con señal  41% · decididos 537 · ambiguos 2
+    Votos ≥3 de 6                acierta  51.2% ±  3.8 · días con señal  52% · decididos 681 · ambiguos 4
+    Votos ≥4 de 6                acierta  52.9% ±  4.9 · días con señal  31% · decididos 403 · ambiguos 3
+    Votos ≥5 de 6                acierta  46.5% ±  9.8 · días con señal   9% · decididos 99 · ambiguos 3
+    Votos ≥6 de 6                pocos casos (n=11)
+  2023–2026: 1018 días · con resultado: 74% · ambiguos 2 · gana el lado alcista 51.7% (base)
+    Nivel más cercano (control)  acierta  47.7% ±  3.6 · días con señal 100% · decididos 757 · ambiguos 2
+    CRT D                        acierta  51.8% ±  5.5 · días con señal  41% · decididos 313 · ambiguos 0
+    Cierre                       acierta  48.4% ±  4.3 · días con señal  69% · decididos 519 · ambiguos 2
+    Color                        acierta  51.1% ±  3.6 · días con señal 100% · decididos 757 · ambiguos 2
+    SMA20                        acierta  50.3% ±  3.6 · días con señal 100% · decididos 757 · ambiguos 2
+    Sem                          acierta  47.6% ±  3.6 · días con señal 100% · decididos 757 · ambiguos 2
+    CRT W                        acierta  52.0% ±  7.0 · días con señal  25% · decididos 198 · ambiguos 0
+    Votos ≥3 de 6                acierta  50.2% ±  4.8 · días con señal  53% · decididos 410 · ambiguos 2
+    Votos ≥4 de 6                acierta  48.9% ±  6.5 · días con señal  29% · decididos 225 · ambiguos 2
+    Votos ≥5 de 6                acierta  51.9% ± 13.6 · días con señal   7% · decididos 52 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=4)
+
+== GBPUSD: 2818 días
+  2016/19–2022: 1800 días · con resultado: 76% · ambiguos 2 · gana el lado alcista 53.1% (base)
+    Nivel más cercano (control)  acierta  51.2% ±  2.7 · días con señal 100% · decididos 1366 · ambiguos 2
+    CRT D                        acierta  48.5% ±  4.1 · días con señal  40% · decididos 559 · ambiguos 1
+    Cierre                       acierta  50.4% ±  3.1 · días con señal  71% · decididos 973 · ambiguos 1
+    Color                        acierta  49.6% ±  2.7 · días con señal 100% · decididos 1366 · ambiguos 2
+    SMA20                        acierta  50.1% ±  2.7 · días con señal 100% · decididos 1366 · ambiguos 2
+    Sem                          acierta  51.7% ±  2.7 · días con señal 100% · decididos 1366 · ambiguos 2
+    CRT W                        acierta  48.4% ±  5.0 · días con señal  29% · decididos 386 · ambiguos 0
+    Votos ≥3 de 6                acierta  50.5% ±  3.6 · días con señal  53% · decididos 727 · ambiguos 0
+    Votos ≥4 de 6                acierta  50.2% ±  4.6 · días con señal  33% · decididos 456 · ambiguos 0
+    Votos ≥5 de 6                acierta  43.8% ±  9.5 · días con señal   7% · decididos 105 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=12)
+  2023–2026: 1018 días · con resultado: 77% · ambiguos 1 · gana el lado alcista 54.6% (base)
+    Nivel más cercano (control)  acierta  47.6% ±  3.5 · días con señal 100% · decididos 785 · ambiguos 1
+    CRT D                        acierta  48.5% ±  5.4 · días con señal  42% · decididos 328 · ambiguos 0
+    Cierre                       acierta  49.2% ±  4.2 · días con señal  70% · decididos 551 · ambiguos 1
+    Color                        acierta  48.0% ±  3.5 · días con señal 100% · decididos 784 · ambiguos 1
+    SMA20                        acierta  50.4% ±  3.5 · días con señal 100% · decididos 785 · ambiguos 1
+    Sem                          acierta  50.8% ±  3.5 · días con señal 100% · decididos 784 · ambiguos 1
+    CRT W                        acierta  48.2% ±  6.5 · días con señal  27% · decididos 226 · ambiguos 0
+    Votos ≥3 de 6                acierta  49.5% ±  4.9 · días con señal  50% · decididos 406 · ambiguos 1
+    Votos ≥4 de 6                acierta  48.3% ±  6.3 · días con señal  30% · decididos 240 · ambiguos 1
+    Votos ≥5 de 6                acierta  43.1% ± 12.7 · días con señal   7% · decididos 58 · ambiguos 0
+    Votos ≥6 de 6                pocos casos (n=6)
