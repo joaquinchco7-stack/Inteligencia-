@@ -13,7 +13,7 @@ def cargar(carpeta, sym):
             if vol==0 and o==c==l==h: continue      # velas vacías (mercado cerrado)
             out.append({"t":int(base+t),"o":o,"h":h,"l":l,"c":c})
     # escala: Dukascopy guarda enteros (oro /1000, BTC /10, forex /100000)
-    esc = 1000.0 if sym=="XAUUSD" else 10.0 if sym=="BTCUSD" else 100000.0
+    esc = 1000.0 if sym in ("XAUUSD","XAGUSD") else 10.0 if sym in ("BTCUSD","ETHUSD") else 100000.0
     for v in out:
         for k in "ohlc": v[k]/=esc
     return out

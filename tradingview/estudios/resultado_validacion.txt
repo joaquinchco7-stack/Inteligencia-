@@ -1,0 +1,64 @@
+
+== XAGUSD (NUEVO: nunca usado) · 2016-01-03 a 2026-11-30
+ Entrada cierre:
+  Base (reglas actuales)             n= 240 · gana  30% · Ø neto -0.719 · IC95 [-0.883, -0.555] · P(Ø>0) 0%
+  A · costo ≤ 20% del riesgo         n=  64 · gana  50% · Ø neto -0.244 · IC95 [-0.491, +0.003] · P(Ø>0) 3%
+     descartadas por A               n= 176 · gana  23% · Ø neto -0.892 · IC95 [-1.092, -0.692] · P(Ø>0) 0%
+  Base desde que hay 1 año de ATR    n= 209 · gana  31% · Ø neto -0.701 · IC95 [-0.873, -0.528] · P(Ø>0) 0%
+  B · solo volatilidad alta          n=  79 · gana  29% · Ø neto -0.663 · IC95 [-0.946, -0.380] · P(Ø>0) 0%
+     descartadas por B               n= 130 · gana  32% · Ø neto -0.723 · IC95 [-0.943, -0.504] · P(Ø>0) 0%
+ Entrada limite:
+  Base (reglas actuales)             n= 187 · gana  22% · Ø neto -0.971 · IC95 [-1.219, -0.722] · P(Ø>0) 0%
+  A · costo ≤ 20% del riesgo         n=  31 · gana  45% · Ø neto +0.017 · IC95 [-0.547, +0.581] · P(Ø>0) 51%
+     descartadas por A               n= 156 · gana  18% · Ø neto -1.167 · IC95 [-1.435, -0.899] · P(Ø>0) 0%
+  Base desde que hay 1 año de ATR    n= 160 · gana  22% · Ø neto -0.963 · IC95 [-1.226, -0.700] · P(Ø>0) 0%
+  B · solo volatilidad alta          n=  60 · gana  18% · Ø neto -0.880 · IC95 [-1.328, -0.433] · P(Ø>0) 0%
+     descartadas por B               n= 100 · gana  24% · Ø neto -1.012 · IC95 [-1.346, -0.679] · P(Ø>0) 0%
+
+== ETHUSD (NUEVO: nunca usado) · 2019-01-01 a 2026-11-30
+ Entrada cierre:
+  Base (reglas actuales)             n= 361 · gana  42% · Ø neto -0.153 · IC95 [-0.544, +0.238] · P(Ø>0) 21%
+  A · costo ≤ 20% del riesgo         n= 262 · gana  50% · Ø neto -0.178 · IC95 [-0.330, -0.025] · P(Ø>0) 2%
+     descartadas por A               n=  99 · gana  22% · Ø neto -0.088 · IC95 [-1.475, +1.299] · P(Ø>0) 37%
+  Base desde que hay 1 año de ATR    n= 333 · gana  43% · Ø neto -0.110 · IC95 [-0.533, +0.314] · P(Ø>0) 28%
+  B · solo volatilidad alta          n= 107 · gana  40% · Ø neto -0.271 · IC95 [-0.591, +0.050] · P(Ø>0) 6%
+     descartadas por B               n= 226 · gana  44% · Ø neto -0.033 · IC95 [-0.639, +0.572] · P(Ø>0) 39%
+ Entrada limite:
+  Base (reglas actuales)             n= 248 · gana  22% · Ø neto -0.509 · IC95 [-0.788, -0.229] · P(Ø>0) 0%
+  A · costo ≤ 20% del riesgo         n=  84 · gana  31% · Ø neto +0.149 · IC95 [-0.372, +0.670] · P(Ø>0) 70%
+     descartadas por A               n= 164 · gana  17% · Ø neto -0.846 · IC95 [-1.165, -0.527] · P(Ø>0) 0%
+  Base desde que hay 1 año de ATR    n= 228 · gana  22% · Ø neto -0.487 · IC95 [-0.787, -0.186] · P(Ø>0) 0%
+  B · solo volatilidad alta          n=  75 · gana  19% · Ø neto -0.508 · IC95 [-1.004, -0.013] · P(Ø>0) 3%
+     descartadas por B               n= 153 · gana  24% · Ø neto -0.476 · IC95 [-0.855, -0.097] · P(Ø>0) 1%
+
+== XAUUSD (referencia: ya usado para elegir) · 2016-01-03 a 2026-11-30
+ Entrada cierre:
+  Base (reglas actuales)             n= 231 · gana  42% · Ø neto -0.076 · IC95 [-0.315, +0.163] · P(Ø>0) 26%
+  A · costo ≤ 20% del riesgo         n= 191 · gana  45% · Ø neto -0.053 · IC95 [-0.286, +0.179] · P(Ø>0) 31%
+     descartadas por A               n=  40 · gana  25% · Ø neto -0.185 · IC95 [-1.044, +0.674] · P(Ø>0) 32%
+  Base desde que hay 1 año de ATR    n= 205 · gana  40% · Ø neto -0.106 · IC95 [-0.358, +0.147] · P(Ø>0) 19%
+  B · solo volatilidad alta          n=  71 · gana  45% · Ø neto +0.150 · IC95 [-0.370, +0.671] · P(Ø>0) 72%
+     descartadas por B               n= 134 · gana  38% · Ø neto -0.241 · IC95 [-0.513, +0.030] · P(Ø>0) 5%
+ Entrada limite:
+  Base (reglas actuales)             n= 178 · gana  29% · Ø neto -0.050 · IC95 [-0.419, +0.319] · P(Ø>0) 38%
+  A · costo ≤ 20% del riesgo         n= 112 · gana  34% · Ø neto +0.152 · IC95 [-0.331, +0.634] · P(Ø>0) 73%
+     descartadas por A               n=  66 · gana  20% · Ø neto -0.392 · IC95 [-0.971, +0.187] · P(Ø>0) 11%
+  Base desde que hay 1 año de ATR    n= 160 · gana  28% · Ø neto -0.112 · IC95 [-0.489, +0.265] · P(Ø>0) 26%
+  B · solo volatilidad alta          n=  56 · gana  30% · Ø neto +0.236 · IC95 [-0.598, +1.070] · P(Ø>0) 70%
+     descartadas por B               n= 104 · gana  27% · Ø neto -0.299 · IC95 [-0.680, +0.081] · P(Ø>0) 7%
+
+== BTCUSD (referencia: ya usado para elegir) · 2019-01-01 a 2026-11-30
+ Entrada cierre:
+  Base (reglas actuales)             n= 338 · gana  43% · Ø neto -0.122 · IC95 [-0.317, +0.073] · P(Ø>0) 11%
+  A · costo ≤ 20% del riesgo         n= 192 · gana  48% · Ø neto -0.053 · IC95 [-0.259, +0.153] · P(Ø>0) 30%
+     descartadas por A               n= 146 · gana  35% · Ø neto -0.213 · IC95 [-0.574, +0.147] · P(Ø>0) 13%
+  Base desde que hay 1 año de ATR    n= 310 · gana  43% · Ø neto -0.096 · IC95 [-0.301, +0.110] · P(Ø>0) 18%
+  B · solo volatilidad alta          n= 113 · gana  42% · Ø neto -0.062 · IC95 [-0.406, +0.282] · P(Ø>0) 34%
+     descartadas por B               n= 197 · gana  44% · Ø neto -0.115 · IC95 [-0.373, +0.143] · P(Ø>0) 19%
+ Entrada limite:
+  Base (reglas actuales)             n= 213 · gana  25% · Ø neto -0.060 · IC95 [-0.536, +0.417] · P(Ø>0) 38%
+  A · costo ≤ 20% del riesgo         n=  50 · gana  28% · Ø neto +0.281 · IC95 [-0.507, +1.068] · P(Ø>0) 76%
+     descartadas por A               n= 163 · gana  24% · Ø neto -0.164 · IC95 [-0.741, +0.412] · P(Ø>0) 27%
+  Base desde que hay 1 año de ATR    n= 197 · gana  26% · Ø neto -0.017 · IC95 [-0.513, +0.479] · P(Ø>0) 46%
+  B · solo volatilidad alta          n=  73 · gana  22% · Ø neto +0.144 · IC95 [-0.754, +1.041] · P(Ø>0) 61%
+     descartadas por B               n= 124 · gana  28% · Ø neto -0.111 · IC95 [-0.703, +0.480] · P(Ø>0) 33%
