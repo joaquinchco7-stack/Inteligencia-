@@ -1,0 +1,142 @@
+
+===== stop mecha · costo ida y vuelta 0.0 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.090R · PF 0.83 · DD 27.0R · stop medio 4.9 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  52% · Ø +0.032R · PF 1.07 · DD 13.0R · stop medio 4.5 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.273R · PF 0.57 · DD 10.0R · stop medio 5.4 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  77% · Ø +0.545R · PF 3.40 · DD 2.0R · stop medio 3.8 pips
+  EURUSD contra         2020-22     :  214 ops · gana  56% · Ø +0.112R · PF 1.25 · DD 7.0R · stop medio 4.7 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  44% · Ø -0.124R · PF 0.78 · DD 45.0R · stop medio 4.3 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  52% · Ø +0.031R · PF 1.06 · DD 14.0R · stop medio 4.4 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  46% · Ø -0.088R · PF 0.84 · DD 42.0R · stop medio 4.1 pips
+  GBPUSD D              2020-22     :  206 ops · gana  53% · Ø +0.058R · PF 1.12 · DD 7.0R · stop medio 5.2 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  51% · Ø +0.026R · PF 1.05 · DD 12.0R · stop medio 5.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  40% · Ø -0.200R · PF 0.67 · DD 9.0R · stop medio 4.8 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  58% · Ø +0.158R · PF 1.38 · DD 3.0R · stop medio 5.2 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.129R · PF 0.77 · DD 31.0R · stop medio 5.6 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  48% · Ø -0.044R · PF 0.91 · DD 35.0R · stop medio 4.6 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  48% · Ø -0.049R · PF 0.91 · DD 20.0R · stop medio 5.2 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  52% · Ø +0.039R · PF 1.08 · DD 13.0R · stop medio 4.4 pips
+
+===== stop mecha · costo ida y vuelta 0.7 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.251R · PF 0.60 · DD 54.6R · stop medio 4.9 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  52% · Ø -0.137R · PF 0.76 · DD 43.9R · stop medio 4.5 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.426R · PF 0.41 · DD 12.6R · stop medio 5.4 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  77% · Ø +0.356R · PF 2.31 · DD 2.4R · stop medio 3.8 pips
+  EURUSD contra         2020-22     :  214 ops · gana  56% · Ø -0.053R · PF 0.90 · DD 18.0R · stop medio 4.7 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  44% · Ø -0.300R · PF 0.54 · DD 79.8R · stop medio 4.3 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  52% · Ø -0.141R · PF 0.75 · DD 32.8R · stop medio 4.4 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  46% · Ø -0.270R · PF 0.58 · DD 82.6R · stop medio 4.1 pips
+  GBPUSD D              2020-22     :  206 ops · gana  53% · Ø -0.093R · PF 0.83 · DD 26.9R · stop medio 5.2 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  51% · Ø -0.133R · PF 0.76 · DD 43.4R · stop medio 5.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  40% · Ø -0.360R · PF 0.48 · DD 11.1R · stop medio 4.8 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  58% · Ø +0.006R · PF 1.01 · DD 4.0R · stop medio 5.2 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.275R · PF 0.58 · DD 57.3R · stop medio 5.6 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  48% · Ø -0.211R · PF 0.65 · DD 60.8R · stop medio 4.6 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  48% · Ø -0.203R · PF 0.67 · DD 48.7R · stop medio 5.2 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  52% · Ø -0.133R · PF 0.76 · DD 43.7R · stop medio 4.4 pips
+
+===== stop mecha · costo ida y vuelta 1.2 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.365R · PF 0.47 · DD 78.6R · stop medio 4.9 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  52% · Ø -0.258R · PF 0.58 · DD 70.7R · stop medio 4.5 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.536R · PF 0.32 · DD 14.5R · stop medio 5.4 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  77% · Ø +0.220R · PF 1.72 · DD 2.6R · stop medio 3.8 pips
+  EURUSD contra         2020-22     :  214 ops · gana  56% · Ø -0.171R · PF 0.70 · DD 37.3R · stop medio 4.7 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  44% · Ø -0.425R · PF 0.41 · DD 109.6R · stop medio 4.3 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  52% · Ø -0.264R · PF 0.58 · DD 60.2R · stop medio 4.4 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  46% · Ø -0.400R · PF 0.44 · DD 115.2R · stop medio 4.1 pips
+  GBPUSD D              2020-22     :  206 ops · gana  53% · Ø -0.202R · PF 0.66 · DD 47.5R · stop medio 5.2 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  51% · Ø -0.247R · PF 0.60 · DD 71.4R · stop medio 5.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  40% · Ø -0.475R · PF 0.38 · DD 12.6R · stop medio 4.8 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  58% · Ø -0.102R · PF 0.81 · DD 5.5R · stop medio 5.2 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.379R · PF 0.46 · DD 78.2R · stop medio 5.6 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  48% · Ø -0.329R · PF 0.51 · DD 90.4R · stop medio 4.6 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  48% · Ø -0.313R · PF 0.53 · DD 69.9R · stop medio 5.2 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  52% · Ø -0.256R · PF 0.59 · DD 74.7R · stop medio 4.4 pips
+
+===== stop 10 pips · costo ida y vuelta 0.0 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.108R · PF 0.81 · DD 37.7R · stop medio 10.0 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  49% · Ø -0.021R · PF 0.96 · DD 18.7R · stop medio 10.0 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.259R · PF 0.58 · DD 7.7R · stop medio 10.0 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  55% · Ø +0.063R · PF 1.14 · DD 4.9R · stop medio 10.0 pips
+  EURUSD contra         2020-22     :  214 ops · gana  51% · Ø +0.028R · PF 1.06 · DD 9.0R · stop medio 10.0 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  49% · Ø -0.033R · PF 0.94 · DD 21.1R · stop medio 10.0 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  46% · Ø -0.084R · PF 0.84 · DD 24.0R · stop medio 10.0 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  45% · Ø -0.096R · PF 0.82 · DD 40.7R · stop medio 10.0 pips
+  GBPUSD D              2020-22     :  206 ops · gana  56% · Ø +0.113R · PF 1.26 · DD 14.0R · stop medio 10.0 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  53% · Ø +0.057R · PF 1.12 · DD 14.0R · stop medio 10.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  70% · Ø +0.361R · PF 2.20 · DD 2.0R · stop medio 10.0 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  53% · Ø +0.053R · PF 1.11 · DD 5.0R · stop medio 10.0 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.119R · PF 0.79 · DD 33.0R · stop medio 10.0 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  50% · Ø -0.012R · PF 0.98 · DD 18.0R · stop medio 10.0 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  47% · Ø -0.072R · PF 0.87 · DD 24.8R · stop medio 10.0 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  55% · Ø +0.105R · PF 1.24 · DD 14.0R · stop medio 10.0 pips
+
+===== stop 10 pips · costo ida y vuelta 0.7 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.178R · PF 0.70 · DD 47.8R · stop medio 10.0 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  49% · Ø -0.091R · PF 0.83 · DD 33.9R · stop medio 10.0 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.329R · PF 0.51 · DD 9.1R · stop medio 10.0 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  55% · Ø -0.007R · PF 0.99 · DD 5.3R · stop medio 10.0 pips
+  EURUSD contra         2020-22     :  214 ops · gana  51% · Ø -0.042R · PF 0.92 · DD 12.9R · stop medio 10.0 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  49% · Ø -0.103R · PF 0.81 · DD 34.5R · stop medio 10.0 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  46% · Ø -0.154R · PF 0.73 · DD 38.6R · stop medio 10.0 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  45% · Ø -0.166R · PF 0.71 · DD 55.2R · stop medio 10.0 pips
+  GBPUSD D              2020-22     :  206 ops · gana  56% · Ø +0.043R · PF 1.09 · DD 16.2R · stop medio 10.0 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  53% · Ø -0.013R · PF 0.97 · DD 21.9R · stop medio 10.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  70% · Ø +0.291R · PF 1.91 · DD 2.1R · stop medio 10.0 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  53% · Ø -0.017R · PF 0.97 · DD 5.3R · stop medio 10.0 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.189R · PF 0.68 · DD 42.1R · stop medio 10.0 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  50% · Ø -0.082R · PF 0.85 · DD 29.8R · stop medio 10.0 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  47% · Ø -0.142R · PF 0.75 · DD 38.1R · stop medio 10.0 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  55% · Ø +0.035R · PF 1.07 · DD 22.0R · stop medio 10.0 pips
+
+===== stop 10 pips · costo ida y vuelta 1.2 pips (comisión 5 USD/lote = 0.5 + spread)
+  EURUSD D              2020-22     :  211 ops · gana  45% · Ø -0.228R · PF 0.63 · DD 55.8R · stop medio 10.0 pips
+  EURUSD D              2023-26 (fuera):  248 ops · gana  49% · Ø -0.141R · PF 0.75 · DD 45.1R · stop medio 10.0 pips
+  EURUSD D+4H           2020-22     :   22 ops · gana  36% · Ø -0.379R · PF 0.46 · DD 10.1R · stop medio 10.0 pips
+  EURUSD D+4H           2023-26 (fuera):   22 ops · gana  55% · Ø -0.057R · PF 0.89 · DD 5.5R · stop medio 10.0 pips
+  EURUSD contra         2020-22     :  214 ops · gana  51% · Ø -0.092R · PF 0.83 · DD 20.1R · stop medio 10.0 pips
+  EURUSD contra         2023-26 (fuera):  249 ops · gana  48% · Ø -0.153R · PF 0.73 · DD 44.2R · stop medio 10.0 pips
+  EURUSD sin dirección  2020-22     :  225 ops · gana  46% · Ø -0.204R · PF 0.66 · DD 49.0R · stop medio 10.0 pips
+  EURUSD sin dirección  2023-26 (fuera):  272 ops · gana  45% · Ø -0.216R · PF 0.64 · DD 65.6R · stop medio 10.0 pips
+  GBPUSD D              2020-22     :  206 ops · gana  56% · Ø -0.007R · PF 0.99 · DD 17.8R · stop medio 10.0 pips
+  GBPUSD D              2023-26 (fuera):  273 ops · gana  53% · Ø -0.063R · PF 0.88 · DD 29.6R · stop medio 10.0 pips
+  GBPUSD D+4H           2020-22     :   20 ops · gana  70% · Ø +0.241R · PF 1.72 · DD 2.2R · stop medio 10.0 pips
+  GBPUSD D+4H           2023-26 (fuera):   19 ops · gana  53% · Ø -0.067R · PF 0.87 · DD 5.6R · stop medio 10.0 pips
+  GBPUSD contra         2020-22     :  202 ops · gana  44% · Ø -0.239R · PF 0.62 · DD 51.4R · stop medio 10.0 pips
+  GBPUSD contra         2023-26 (fuera):  270 ops · gana  50% · Ø -0.132R · PF 0.77 · DD 42.4R · stop medio 10.0 pips
+  GBPUSD sin dirección  2020-22     :  206 ops · gana  47% · Ø -0.192R · PF 0.68 · DD 47.6R · stop medio 10.0 pips
+  GBPUSD sin dirección  2023-26 (fuera):  283 ops · gana  55% · Ø -0.015R · PF 0.97 · DD 27.7R · stop medio 10.0 pips
+
+===== Prueba de fondeo (F1 +10%, F2 +5%, diaria 5%, total 10%) · Monte Carlo, costo 0.7 pips
+  EURUSD stop mecha   D              todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   3%
+  EURUSD stop mecha   D              2023-26 : riesgo 0.5% → pasa   0% · 1% →   1% · 2% →   7%
+  EURUSD stop mecha   D+4H           todo    : riesgo 0.5% → pasa   6% · 1% →  17% · 2% →  24%
+  EURUSD stop mecha   D+4H           2023-26 : riesgo 0.5% → pasa 100% · 1% → 100% · 2% →  98%
+  EURUSD stop mecha   contra         todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   4%
+  EURUSD stop mecha   contra         2023-26 : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   0%
+  EURUSD stop mecha   sin dirección  todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   2%
+  EURUSD stop mecha   sin dirección  2023-26 : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   1%
+  EURUSD stop 10 pips D              todo    : riesgo 0.5% → pasa   0% · 1% →   1% · 2% →   8%
+  EURUSD stop 10 pips D              2023-26 : riesgo 0.5% → pasa   0% · 1% →   4% · 2% →  12%
+  EURUSD stop 10 pips D+4H           todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   4%
+  EURUSD stop 10 pips D+4H           2023-26 : riesgo 0.5% → pasa  25% · 1% →  29% · 2% →  32%
+  EURUSD stop 10 pips contra         todo    : riesgo 0.5% → pasa   1% · 1% →   7% · 2% →  16%
+  EURUSD stop 10 pips contra         2023-26 : riesgo 0.5% → pasa   0% · 1% →   3% · 2% →  11%
+  EURUSD stop 10 pips sin dirección  todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   5%
+  EURUSD stop 10 pips sin dirección  2023-26 : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   5%
+  GBPUSD stop mecha   D              todo    : riesgo 0.5% → pasa   0% · 1% →   2% · 2% →  10%
+  GBPUSD stop mecha   D              2023-26 : riesgo 0.5% → pasa   0% · 1% →   2% · 2% →   8%
+  GBPUSD stop mecha   D+4H           todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   4%
+  GBPUSD stop mecha   D+4H           2023-26 : riesgo 0.5% → pasa  38% · 1% →  37% · 2% →  34%
+  GBPUSD stop mecha   contra         todo    : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   2%
+  GBPUSD stop mecha   contra         2023-26 : riesgo 0.5% → pasa   0% · 1% →   0% · 2% →   2%
+  GBPUSD stop mecha   sin dirección  todo    : riesgo 0.5% → pasa   0% · 1% →   1% · 2% →   5%
+  GBPUSD stop mecha   sin dirección  2023-26 : riesgo 0.5% → pasa   0% · 1% →   1% · 2% →   8%
+  GBPUSD stop 10 pips D              todo    : riesgo 0.5% → pasa  43% · 1% →  39% · 2% →  37%
+  GBPUSD stop 10 pips D              2023-26 : riesgo 0.5% → pasa  21% · 1% →  26% · 2% →  29%
+  GBPUSD stop 10 pips D+4H           todo    : riesgo 0.5% → pasa 100% · 1% →  92% · 2% →  73%
+  GBPUSD stop 10 pips D+4H           2023-26 : riesgo 0.5% → pasa  16% · 1% →  25% · 2% →  28%
+  GBPUSD stop 10 pips contra         todo    : riesgo 0.5% → pasa   0% · 1% →   2% · 2% →   8%
+  GBPUSD stop 10 pips contra         2023-26 : riesgo 0.5% → pasa   1% · 1% →   6% · 2% →  15%
+  GBPUSD stop 10 pips sin dirección  todo    : riesgo 0.5% → pasa   6% · 1% →  16% · 2% →  23%
+  GBPUSD stop 10 pips sin dirección  2023-26 : riesgo 0.5% → pasa  70% · 1% →  53% · 2% →  45%

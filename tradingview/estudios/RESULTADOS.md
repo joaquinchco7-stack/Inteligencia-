@@ -89,3 +89,13 @@ Los CRT que se confirman cuando el precio YA se mueve a favor (no barrió Asia c
 - BTC (barrido + 1er 4H): desarrollo +0.25R / +0.03R; fuera de muestra +0.23R sin costos / −0.04R con costos.
   Límite 50%: fuera de muestra +0.23R sin costos / −0.31R con costos (el stop chico hace que los costos pesen mucho).
 - Conclusión: la estructura se sostiene sin costos en BTC, pero con costos realistas ningún modelo mecánico gana.
+
+## EURUSD / GBPUSD · apertura de NY a 1:1 (fx_ny.py, resultado_fx_ny.txt)
+Idea tomada de un trader de Instagram (EURUSD+GBPUSD, 10 pips de stop, 1:1, apertura NY).
+CRT diario activo a las 07 NY (+ variante con 4H alineado), gatillo CRT de M5 entre 07 y 11 NY, 1:1, gestión en M1.
+- EURUSD: sin ventaja. A favor del diario 46% (2020-22) / 52% (2023-26); en contra 56% / 44%: se invierte.
+  D+4H: 36% (22 ops) → 77% (22 ops): ruido de muestra chica.
+- GBPUSD, stop 10 pips: a favor del diario +0.11R / +0.06R bruto vs en contra −0.12R / −0.01R. Única señal de dirección
+  consistente, pero con 0.7 pips de costo queda +0.04R / −0.01R → fondeo 21-43%, igual que una moneda (30-34%).
+- Stop en la mecha de M5 (4-5 pips): el costo se come 0.15R por trade → todo negativo.
+Conclusión: el CRT D/4H no le da a la entrada de NY a 1:1 una ventaja que sobreviva a los costos.
