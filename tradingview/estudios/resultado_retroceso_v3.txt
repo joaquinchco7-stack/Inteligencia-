@@ -1,0 +1,42 @@
+
+== XAUUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  71% ±  2 (n=2474) · profundidad mediana 0.98 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  45% ±  2 (n=2474) · profundidad mediana 0.38 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  75% ±  4 (n=409) · profundidad mediana 1.15 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  49% ±  5 (n=375) · profundidad mediana 0.48 mechas
+
+== BTCUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  70% ±  2 (n=2366) · profundidad mediana 0.86 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  44% ±  2 (n=2762) · profundidad mediana 0.34 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  73% ±  4 (n=407) · profundidad mediana 0.95 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  43% ±  4 (n=490) · profundidad mediana 0.32 mechas
+
+== XAGUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  72% ±  2 (n=2491) · profundidad mediana 1.03 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  48% ±  2 (n=2503) · profundidad mediana 0.46 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  75% ±  4 (n=422) · profundidad mediana 1.13 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  51% ±  5 (n=408) · profundidad mediana 0.51 mechas
+
+== ETHUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  72% ±  2 (n=2586) · profundidad mediana 0.92 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  46% ±  2 (n=2812) · profundidad mediana 0.40 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  74% ±  4 (n=460) · profundidad mediana 1.00 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  50% ±  4 (n=504) · profundidad mediana 0.50 mechas
+
+== EURUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  71% ±  2 (n=2344) · profundidad mediana 1.01 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  48% ±  2 (n=2535) · profundidad mediana 0.42 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  76% ±  4 (n=369) · profundidad mediana 1.21 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  51% ±  5 (n=420) · profundidad mediana 0.53 mechas
+
+== GBPUSD
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  74% ±  2 (n=2439) · profundidad mediana 1.00 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  46% ±  2 (n=2518) · profundidad mediana 0.37 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  72% ±  5 (n=363) · profundidad mediana 1.01 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  47% ±  5 (n=352) · profundidad mediana 0.38 mechas
+
+== LOS 6 ACTIVOS JUNTOS
+  todos               · vela 2 contraria : la vela 3 llega al 50% de la mecha  72% ±  1 (n=14700) · profundidad mediana 0.96 mechas
+  todos               · vela 2 a favor   : la vela 3 llega al 50% de la mecha  46% ±  1 (n=15604) · profundidad mediana 0.39 mechas
+  alineados con el D  · vela 2 contraria : la vela 3 llega al 50% de la mecha  74% ±  2 (n=2430) · profundidad mediana 1.08 mechas
+  alineados con el D  · vela 2 a favor   : la vela 3 llega al 50% de la mecha  49% ±  2 (n=2549) · profundidad mediana 0.45 mechas
