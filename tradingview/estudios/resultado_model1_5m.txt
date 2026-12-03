@@ -1,0 +1,14 @@
+
+== XAUUSD: 231 señales válidas del indicador
+  sin datos de 1 min: 11 · sin cambio de estructura en la vela 3: 43 · orden no ejecutada: 96 · ambigua: 0 · operadas: 81
+  Model #1 en 5 min        : n= 81 · gana  38% · Ø neto -0.254 · IC95 [-0.559, +0.051] · stop mediano 0.70× el del indicador
+  Las MISMAS señales, entrada al cierre de la vela 2 del indicador: Ø neto +0.232 · IC95 [-0.206, +0.670]
+  Diferencia Model #1 − indicador (mismas señales): -0.486 · IC95 [-1.003, +0.032]
+  Por oportunidad (sin MSS / no ejecutada / ambigua = 0R): Model #1 Ø -0.093 sobre 220 señales con datos
+
+== BTCUSD: 338 señales válidas del indicador
+  sin datos de 1 min: 162 · sin cambio de estructura en la vela 3: 30 · orden no ejecutada: 80 · ambigua: 0 · operadas: 66
+  Model #1 en 5 min        : n= 66 · gana  24% · Ø neto -0.812 · IC95 [-1.116, -0.507] · stop mediano 0.62× el del indicador
+  Las MISMAS señales, entrada al cierre de la vela 2 del indicador: Ø neto +0.143 · IC95 [-0.396, +0.683]
+  Diferencia Model #1 − indicador (mismas señales): -0.955 · IC95 [-1.556, -0.354]
+  Por oportunidad (sin MSS / no ejecutada / ambigua = 0R): Model #1 Ø -0.304 sobre 176 señales con datos
