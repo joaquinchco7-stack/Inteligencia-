@@ -58,10 +58,10 @@ def trades(carpeta, sym, tz, sh, costo):
             if ries <= 0 or (d == -1 and obj >= ce) or (d == 1 and obj <= ce): continue
             if abs(ce - obj) / ries < 2: continue
             T = h1[imss]["t"] + 3600
-            est, r, _, _ = sim(h1, imss + 1, d, ce, H, obj, None, 0, T + 12 * 3600)
+            est, r, _, tc = sim(h1, imss + 1, d, ce, H, obj, None, 0, T + 12 * 3600)
             if est != "ok": out.append(dict(t=T, est=est)); continue
             hNY = datetime.datetime.fromtimestamp(h1[imss]["t"], C.NY).hour
-            out.append(dict(t=T, est=est, rn=r - costo(ce) / ries, rr=abs(ce - obj) / ries,
+            out.append(dict(t=T, tc=tc, est=est, rn=r - costo(ce) / ries, rr=abs(ce - obj) / ries,
                             ali="a favor" if crt == d else "en contra" if crt == -d else "sin CRT D", kz=2 <= hNY < 12))
     return out
 def linea(nom, s):
