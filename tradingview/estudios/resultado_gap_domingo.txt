@@ -1,0 +1,24 @@
+
+GBPUSD  2023-01-04 → 2026-01-30   spread FundedNext en la vela del domingo 17:00: mediana 17 puntos, p90 78 (normal: 2)
+  stop 0.2ATR obj 0.5R: Dukascopy n=158 acierto 86% Ø +0.295 | FundedNext costo normal n=126 acierto 80% Ø +0.219 | FundedNext con SPREAD REAL del domingo Ø +0.030 (acierto 68%)
+  stop 0.15ATR obj 1.0R: Dukascopy n=158 acierto 77% Ø +0.487 | FundedNext costo normal n=126 acierto 69% Ø +0.313 | FundedNext con SPREAD REAL del domingo Ø +0.060 (acierto 65%)
+  stop 0.1ATR obj 2.0R: Dukascopy n=158 acierto 64% Ø +0.638 | FundedNext costo normal n=126 acierto 60% Ø +0.495 | FundedNext con SPREAD REAL del domingo Ø +0.116 (acierto 54%)
+  stop 0.3ATR obj 0.33R: Dukascopy n=158 acierto 88% Ø +0.220 | FundedNext costo normal n=126 acierto 83% Ø +0.162 | FundedNext con SPREAD REAL del domingo Ø +0.036 (acierto 68%)
+
+EURUSD  2023-01-04 → 2024-08-20   spread FundedNext en la vela del domingo 17:00: mediana 9 puntos, p90 20 (normal: 0)
+  stop 0.2ATR obj 0.5R: Dukascopy n=83 acierto 78% Ø +0.214 | FundedNext costo normal n=50 acierto 74% Ø +0.190 | FundedNext con SPREAD REAL del domingo Ø +0.126 (acierto 74%)
+  stop 0.15ATR obj 1.0R: Dukascopy n=83 acierto 73% Ø +0.406 | FundedNext costo normal n=50 acierto 68% Ø +0.395 | FundedNext con SPREAD REAL del domingo Ø +0.309 (acierto 68%)
+  stop 0.1ATR obj 2.0R: Dukascopy n=83 acierto 67% Ø +0.621 | FundedNext costo normal n=50 acierto 54% Ø +0.395 | FundedNext con SPREAD REAL del domingo Ø +0.266 (acierto 54%)
+  stop 0.3ATR obj 0.33R: Dukascopy n=83 acierto 78% Ø +0.153 | FundedNext costo normal n=50 acierto 78% Ø +0.155 | FundedNext con SPREAD REAL del domingo Ø +0.113 (acierto 78%)
+
+USDJPY  2023-01-04 → 2024-08-20   spread FundedNext en la vela del domingo 17:00: mediana 18 puntos, p90 39 (normal: 1)
+  stop 0.2ATR obj 0.5R: Dukascopy n=82 acierto 84% Ø +0.272 | FundedNext costo normal n=51 acierto 78% Ø +0.197 | FundedNext con SPREAD REAL del domingo Ø +0.120 (acierto 78%)
+  stop 0.15ATR obj 1.0R: Dukascopy n=82 acierto 76% Ø +0.467 | FundedNext costo normal n=51 acierto 59% Ø +0.163 | FundedNext con SPREAD REAL del domingo Ø +0.060 (acierto 59%)
+  stop 0.1ATR obj 2.0R: Dukascopy n=82 acierto 60% Ø +0.644 | FundedNext costo normal n=51 acierto 51% Ø +0.364 | FundedNext con SPREAD REAL del domingo Ø +0.210 (acierto 51%)
+  stop 0.3ATR obj 0.33R: Dukascopy n=82 acierto 87% Ø +0.184 | FundedNext costo normal n=51 acierto 82% Ø +0.177 | FundedNext con SPREAD REAL del domingo Ø +0.126 (acierto 82%)
+
+GBPJPY  2024-01-03 → 2026-11-30   spread FundedNext en la vela del domingo 17:00: mediana 100 puntos, p90 100 (normal: 12)
+  stop 0.2ATR obj 0.5R: Dukascopy n=152 acierto 88% Ø +0.255 | FundedNext costo normal n=147 acierto 82% Ø +0.172 | FundedNext con SPREAD REAL del domingo Ø -0.069 (acierto 78%)
+  stop 0.15ATR obj 1.0R: Dukascopy n=152 acierto 81% Ø +0.519 | FundedNext costo normal n=147 acierto 69% Ø +0.284 | FundedNext con SPREAD REAL del domingo Ø -0.038 (acierto 68%)
+  stop 0.1ATR obj 2.0R: Dukascopy n=152 acierto 70% Ø +0.919 | FundedNext costo normal n=147 acierto 53% Ø +0.351 | FundedNext con SPREAD REAL del domingo Ø -0.131 (acierto 51%)
+  stop 0.3ATR obj 0.33R: Dukascopy n=152 acierto 91% Ø +0.194 | FundedNext costo normal n=147 acierto 86% Ø +0.132 | FundedNext con SPREAD REAL del domingo Ø -0.029 (acierto 83%)

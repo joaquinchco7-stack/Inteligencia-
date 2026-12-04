@@ -1,0 +1,73 @@
+(sin las horas de entrada 17:00 NY, 18:00 NY, 16:00 NY: rollover / apertura del domingo)
+Estrategias generadas: 13,934,592  ·  con muestra suficiente (≥100 entrenamiento, ≥60 caja): 9,847,040
+  positivas en entrenamiento: 1,563,751 (15.9%)  ·  positivas en la caja: 1,837,055 (18.7%)
+  positivas en las dos: 497,012
+
+1) ¿El entrenamiento predice la caja? Estrategias agrupadas por su Ø de entrenamiento:
+   entrenamiento Ø en [-9.00,-0.20): 1,596,731 estrategias → en la caja Ø -0.244 · positivas 4%
+   entrenamiento Ø en [-0.20,-0.10): 1,769,609 estrategias → en la caja Ø -0.091 · positivas 11%
+   entrenamiento Ø en [-0.10,+0.00): 4,916,949 estrategias → en la caja Ø -0.034 · positivas 22%
+   entrenamiento Ø en [+0.00,+0.05): 1,246,192 estrategias → en la caja Ø -0.023 · positivas 31%
+   entrenamiento Ø en [+0.05,+0.10):   230,190 estrategias → en la caja Ø -0.032 · positivas 34%
+   entrenamiento Ø en [+0.10,+0.20):    78,146 estrategias → en la caja Ø -0.043 · positivas 33%
+   entrenamiento Ø en [+0.20,+9.00):     9,223 estrategias → en la caja Ø -0.049 · positivas 34%
+   por t de entrenamiento:
+   t ≥ 2:   48,052 estrategias → caja Ø -0.016 · positivas 38% · con t caja ≥2: 3%
+   t ≥ 3:    4,153 estrategias → caja Ø -0.003 · positivas 50% · con t caja ≥2: 16%
+   t ≥ 4:      377 estrategias → caja Ø +0.015 · positivas 78% · con t caja ≥2: 52%
+   t ≥ 5:       12 estrategias → caja Ø -0.017 · positivas 25% · con t caja ≥2: 0%
+   t ≥ 6:        2 estrategias → caja Ø +0.016 · positivas 100% · con t caja ≥2: 0%
+
+2) Lo que pediste: estrategias que GANAN entre 80% y 90% de las veces (en entrenamiento):
+   59,133 estrategias. Ø neto entrenamiento -0.012R · caja -0.060R · positivas en la caja 12%
+   ¿siguen ganando 80–90% en la caja? 25%  ·  % que ganan en promedio en la caja: Ø acierto 77%
+     objetivo 0.25R:   53,629 · Ø caja -0.060R · positivas 11%
+     objetivo 0.33R:    5,493 · Ø caja -0.061R · positivas 15%
+     objetivo 0.5R:       11 · Ø caja -0.146R · positivas 0%
+   de esas, las que además ganan plata en entrenamiento: 22,068 → caja Ø -0.042R · positivas 19%
+
+3) Las 25 mejores por t de entrenamiento (≥150 operaciones) — elegidas SIN mirar la caja:
+   GBPUSD   21:00 NY mom_4h(inv) stop 0.75ATR obj 0.25R dia mié/vol↓   | entr n=176 acierto 88% Ø +0.141 t=6.5 | CAJA n=146 acierto 80% Ø +0.016 t=+0.4
+   GBPUSD   21:00 NY vs_apertura(inv) stop 0.75ATR obj 0.25R dia mié/vol↓   | entr n=176 acierto 88% Ø +0.141 t=6.5 | CAJA n=146 acierto 80% Ø +0.016 t=+0.4
+   GBPUSD   21:00 NY vs_cierre_ant(inv) stop 0.75ATR obj 0.25R dia mié/vol↓   | entr n=176 acierto 86% Ø +0.128 t=5.6 | CAJA n=146 acierto 79% Ø +0.009 t=+0.2
+   GBPUSD   21:00 NY mom_4h(inv) stop 0.75ATR obj 0.33R dia mié/vol↓   | entr n=176 acierto 81% Ø +0.152 t=5.5 | CAJA n=146 acierto 70% Ø -0.023 t=-0.5
+   GBPUSD   21:00 NY vs_apertura(inv) stop 0.75ATR obj 0.33R dia mié/vol↓   | entr n=176 acierto 81% Ø +0.152 t=5.5 | CAJA n=146 acierto 70% Ø -0.023 t=-0.5
+   GBPUSD   21:00 NY mom_4h(inv) stop 1.0ATR obj 0.25R dia mié/vol↓   | entr n=176 acierto 81% Ø +0.113 t=5.1 | CAJA n=146 acierto 71% Ø -0.014 t=-0.4
+   GBPUSD   21:00 NY vs_apertura(inv) stop 1.0ATR obj 0.25R dia mié/vol↓   | entr n=176 acierto 81% Ø +0.113 t=5.1 | CAJA n=146 acierto 71% Ø -0.014 t=-0.4
+   USDCAD   13:00 NY siempre(inv) stop 1.0ATR obj 0.25R 4h  vie/todo   | entr n=307 acierto 62% Ø +0.050 t=5.0 | CAJA n=256 acierto 56% Ø +0.001 t=+0.1
+   USDCAD   13:00 NY siempre(inv) stop 1.0ATR obj 0.25R dia vie/todo   | entr n=307 acierto 62% Ø +0.050 t=5.0 | CAJA n=256 acierto 56% Ø +0.001 t=+0.1
+   USDCAD   13:00 NY siempre(inv) stop 0.75ATR obj 0.33R dia vie/todo   | entr n=307 acierto 62% Ø +0.066 t=5.0 | CAJA n=256 acierto 56% Ø +0.004 t=+0.2
+   USDCAD   13:00 NY siempre(inv) stop 0.75ATR obj 0.33R 4h  vie/todo   | entr n=307 acierto 62% Ø +0.066 t=5.0 | CAJA n=256 acierto 56% Ø +0.004 t=+0.2
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.25R dia todos/todo | entr n=1535 acierto 58% Ø +0.016 t=4.9 | CAJA n=1275 acierto 55% Ø +0.012 t=+3.0
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.25R 4h  todos/todo | entr n=1535 acierto 58% Ø +0.016 t=4.9 | CAJA n=1275 acierto 55% Ø +0.012 t=+3.0
+   GBPUSD   20:00 NY rango_hoy      stop 1.0ATR obj 0.33R dia jue/todo   | entr n=308 acierto 76% Ø +0.109 t=4.9 | CAJA n=254 acierto 67% Ø +0.009 t=+0.3
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.33R dia todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.9 | CAJA n=1275 acierto 55% Ø +0.013 t=+3.2
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.33R 4h  todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.9 | CAJA n=1275 acierto 55% Ø +0.013 t=+3.2
+   USDCAD   13:00 NY siempre(inv) stop 0.5ATR obj 0.5R dia vie/todo   | entr n=307 acierto 62% Ø +0.098 t=4.9 | CAJA n=256 acierto 56% Ø +0.011 t=+0.4
+   USDCAD   13:00 NY siempre(inv) stop 0.5ATR obj 0.5R 4h  vie/todo   | entr n=307 acierto 62% Ø +0.098 t=4.9 | CAJA n=256 acierto 56% Ø +0.011 t=+0.4
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.5R 4h  todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.8 | CAJA n=1275 acierto 55% Ø +0.011 t=+2.7
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.5R dia todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.8 | CAJA n=1275 acierto 55% Ø +0.011 t=+2.7
+   GBPUSD   21:00 NY mom_1h(inv) stop 0.5ATR obj 1.0R dia mié/vol↓   | entr n=175 acierto 65% Ø +0.291 t=4.8 | CAJA n=145 acierto 58% Ø +0.115 t=+1.5
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.75R 4h  todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.8 | CAJA n=1275 acierto 55% Ø +0.012 t=+2.7
+   GBPUSD   15:00 NY siempre(inv) stop 0.75ATR obj 0.75R dia todos/todo | entr n=1535 acierto 57% Ø +0.017 t=4.8 | CAJA n=1275 acierto 55% Ø +0.012 t=+2.7
+   USDJPY   14:00 NY siempre(inv) stop 1.0ATR obj 0.25R 4h  vie/todo   | entr n=302 acierto 65% Ø +0.037 t=4.8 | CAJA n=256 acierto 59% Ø +0.013 t=+1.8
+   USDJPY   14:00 NY siempre(inv) stop 1.0ATR obj 0.25R dia vie/todo   | entr n=302 acierto 65% Ø +0.037 t=4.8 | CAJA n=256 acierto 59% Ø +0.013 t=+1.8
+
+4) Prueba de robustez estilo StrategyQuant: entrenamiento t ≥ 3, la estrategia vecina (stop y objetivo un paso al lado) también positiva,
+   y funciona en ≥ 3 mercados con los mismos bloques (sin filtro de día):
+   14 combinaciones pasan
+   13:00 NY siempre(inv) stop 0.75 obj 0.25 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.045 | CAJA Ø +0.016  (n caja 768)
+   13:00 NY siempre(inv) stop 0.75 obj 0.25 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.045 | CAJA Ø +0.016  (n caja 768)
+   13:00 NY siempre(inv) stop 0.75 obj 0.33 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.053 | CAJA Ø +0.020  (n caja 768)
+   13:00 NY siempre(inv) stop 0.75 obj 0.33 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.053 | CAJA Ø +0.020  (n caja 768)
+   13:00 NY siempre(inv) stop 0.75 obj 0.75 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.051 | CAJA Ø +0.022  (n caja 768)
+   13:00 NY siempre(inv) stop 0.75 obj 0.75 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.051 | CAJA Ø +0.022  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.25 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.040 | CAJA Ø +0.014  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.25 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.040 | CAJA Ø +0.014  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.33 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.041 | CAJA Ø +0.016  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.33 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.041 | CAJA Ø +0.016  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.5 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.039 | CAJA Ø +0.017  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.5 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.039 | CAJA Ø +0.017  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.75 4h vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.040 | CAJA Ø +0.016  (n caja 768)
+   13:00 NY siempre(inv) stop 1.0 obj 0.75 dia vie/todo en GBPUSD,USDJPY,USDCAD | entr Ø +0.040 | CAJA Ø +0.016  (n caja 768)
+   TODAS las robustas en la caja: Ø +0.017R · positivas 100%
