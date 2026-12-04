@@ -1,0 +1,44 @@
+  USDJPY (nuevo)                     n=  32 · gana  22% · Ø neto -0.036 · IC95 [-0.739, +0.666]
+  AUDUSD (nuevo)                     n=  51 · gana  20% · Ø neto +0.137 · IC95 [-0.654, +0.928]
+  USDCAD (nuevo)                     n=  67 · gana  19% · Ø neto -0.087 · IC95 [-0.622, +0.448]
+  GBPJPY (nuevo)                     n=  59 · gana  19% · Ø neto -0.260 · IC95 [-0.712, +0.191]
+  EURJPY (nuevo)                     n=  52 · gana  19% · Ø neto +0.016 · IC95 [-0.724, +0.756]
+  USA30IDXUSD (nuevo)                n=  34 · gana  26% · Ø neto +0.193 · IC95 [-0.626, +1.013]
+  USATECHIDXUSD (nuevo)              n=  44 · gana  30% · Ø neto +0.266 · IC95 [-0.391, +0.923]
+  DEUIDXEUR (nuevo)                  n=  37 · gana  24% · Ø neto +0.090 · IC95 [-0.603, +0.782]
+  XAUUSD                             n=  36 · gana  31% · Ø neto +0.203 · IC95 [-0.484, +0.891]
+  BTCUSD                             n=  36 · gana  14% · Ø neto -0.436 · IC95 [-1.012, +0.139]
+  XAGUSD                             n=  31 · gana  26% · Ø neto +0.037 · IC95 [-0.876, +0.950]
+  ETHUSD                             n=  45 · gana  31% · Ø neto +0.204 · IC95 [-0.383, +0.792]
+  EURUSD                             n=  50 · gana  18% · Ø neto -0.153 · IC95 [-0.770, +0.464]
+  GBPUSD                             n=  50 · gana  26% · Ø neto +0.493 · IC95 [-0.343, +1.330]
+
+  MERCADOS NUEVOS juntos             n= 376 · gana  22% · Ø neto +0.019 · IC95 [-0.211, +0.248]
+    nuevos 2016-2022                 n= 259 · gana  22% · Ø neto -0.070 · IC95 [-0.327, +0.187]
+    nuevos 2023-2026                 n= 117 · gana  22% · Ø neto +0.215 · IC95 [-0.259, +0.690]
+  CARTERA sin cripto (todos)         n= 543 · gana  23% · Ø neto +0.060 · IC95 [-0.136, +0.256]
+
+  Cartera: 543 operaciones en 10.9 años (4.2 por mes) · R acumulado +32.5 · DD máx 39.1R · racha máx de pérdidas 17
+
+== FundedNext Stellar 2-Step (F1 +8%, F2 +5%, diaria 5%, total 10%) · sin contar el mínimo de 5 días operados por fase
+Traceback (most recent call last):
+  File "/home/user/Inteligencia-/tradingview/estudios/fxsatan_fondeo.py", line 50, in <module>
+    hist = f"pasa {100*len(ps)/len(fin):3.0f}% de {len(fin)} arranques" + (f" · tarda mediana {statistics.median(x[2] for x in ps):.0f} días" if ps else "")
+                   ~~~~~~~~~~~^~~~~~~~~
+ZeroDivisionError: division by zero
+  CARTERA sin cripto (todos)         n= 543 · gana  23% · Ø neto +0.060 · IC95 [-0.136, +0.256]
+
+  Cartera: 543 operaciones en 10.9 años (4.2 por mes) · R acumulado +32.5 · DD máx 39.1R · racha máx de pérdidas 17
+
+== FundedNext Stellar 2-Step (F1 +8%, F2 +5%, diaria 5%, total 10%) · sin contar el mínimo de 5 días operados por fase
+  riesgo 0.25% · histórico: ningún arranque terminó (ni pasó ni falló) · Monte Carlo: pasa  58%
+  riesgo 0.5% · histórico: pasa  29% de 442 arranques · tarda mediana 1056 días · Monte Carlo: pasa  44%
+  riesgo 0.75% · histórico: pasa  31% de 506 arranques · tarda mediana 259 días · Monte Carlo: pasa  39%
+  riesgo 1.0% · histórico: pasa  35% de 518 arranques · tarda mediana 186 días · Monte Carlo: pasa  35%
+
+== FundedNext Stellar 1-Step (+10%, diaria 3%, total 6%) · sin contar el mínimo de 5 días operados por fase
+  riesgo 0.25% · histórico: pasa  60% de 187 arranques · tarda mediana 3272 días · Monte Carlo: pasa  55%
+  riesgo 0.5% · histórico: pasa  51% de 496 arranques · tarda mediana 391 días · Monte Carlo: pasa  45%
+  riesgo 0.75% · histórico: pasa  44% de 527 arranques · tarda mediana 147 días · Monte Carlo: pasa  41%
+  riesgo 1.0% · histórico: pasa  48% de 535 arranques · tarda mediana 91 días · Monte Carlo: pasa  39%
+  Referencia: una moneda sin ventaja (Ø 0R) pasa aprox. un tercio en 2-Step.

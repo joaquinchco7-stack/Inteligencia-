@@ -47,7 +47,7 @@ if __name__ == "__main__":
       for rk in (0.25, 0.5, 0.75, 1.0):
         res = [desafio(seq[s:], rk, **kw) for s in range(len(seq))]
         fin = [x for x in res if x[0] != "abierta"]; ps = [x for x in fin if x[0] == "pasa"]
-        hist = f"pasa {100*len(ps)/len(fin):3.0f}% de {len(fin)} arranques" + (f" · tarda mediana {statistics.median(x[2] for x in ps):.0f} días" if ps else "")
+        hist = "ningún arranque terminó (ni pasó ni falló)" if not fin else f"pasa {100*len(ps)/len(fin):3.0f}% de {len(fin)} arranques" + (f" · tarda mediana {statistics.median(x[2] for x in ps):.0f} días" if ps else "") if fin else hist
         random.seed(3); p = f = 0
         esp = 86400 * 365.25 * anios / len(rs)
         for _ in range(4000):
