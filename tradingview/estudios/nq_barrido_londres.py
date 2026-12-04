@@ -111,61 +111,75 @@ def senal(D, lon, ven, ref, tf, gat, lado):
             return k, o[k] * lado, ext * lado
     return None
 
-def resultado(D, k, px, ext, lado, rr, buf):
+# ---------- STOPS: estructural (extremo del barrido), FIJO en puntos (sin ATR) y en % del precio ----------
+STOPS = ([("barrido", 0.0), ("barrido", 2.0)] + [("fijo", p) for p in (25, 50, 75, 100, 150, 200)]
+         + [("pct", p) for p in (0.2, 0.35, 0.5, 0.75, 1.0)])
+RRS = [0.2, 0.25, 0.33, 0.5, 0.75, 1.0, 1.5, 2.0]          # objetivo = RR × stop  (menor que 1 = "ratio negativo")
+def nombre_stop(s): return f"stop barrido+{s[1]:g}pt" if s[0] == "barrido" else (f"stop fijo {s[1]:g} pts" if s[0] == "fijo" else f"stop {s[1]:g}% del precio")
+
+def resultados(D, k, px, ext, lado):
+    """R neto de UNA entrada para todos los stops × objetivos. Devuelve matriz (stops, rr) con NaN si el stop no es válido.
+    Conservador: stop y objetivo en el mismo minuto → stop; en el minuto de la entrada solo cuenta el stop; hueco → sale a la apertura."""
     mn, o, h, l, c = D
-    stop = ext - buf * lado; r = (px - stop) * lado
-    if r < STOP_MIN: return None
-    tp = px + lado * rr * r
-    for i in range(k, len(mn)):
-        adv = l[i] if lado == 1 else h[i]; fav = h[i] if lado == 1 else l[i]
-        if (adv - stop) * lado <= 0:
-            sal = stop if i == k else (min(stop, o[i]) if lado == 1 else max(stop, o[i]))
-            return ((sal - px) * lado - COSTO) / r
-        if i > k and (fav - tp) * lado >= 0: return (rr * r - COSTO) / r
-    return ((c[-1] - px) * lado - COSTO) / r
+    adv = ((px - l[k:]) if lado == 1 else (h[k:] - px)); fav = ((h[k:] - px) if lado == 1 else (px - l[k:]))
+    fav = fav.copy(); fav[0] = -np.inf
+    opa = ((px - o[k:]) if lado == 1 else (o[k:] - px)); opa[0] = -np.inf
+    runA = np.maximum.accumulate(adv); runF = np.maximum.accumulate(fav)
+    fin = ((c[-1] - px) * lado)
+    out = np.full((len(STOPS), len(RRS)), np.nan)
+    for i, (modo, v) in enumerate(STOPS):
+        s = (abs(px - ext) + v) if modo == "barrido" else (v if modo == "fijo" else px * v / 100)
+        if s < STOP_MIN: continue
+        js = np.searchsorted(runA, s)                        # primer minuto que toca el stop
+        for q, rr in enumerate(RRS):
+            t = rr * s; jt = np.searchsorted(runF, t)
+            if js < len(runA) and js <= jt:
+                perd = max(s, opa[js]) if js > 0 else s
+                out[i, q] = (-perd - COSTO) / s
+            elif jt < len(runF): out[i, q] = (t - COSTO) / s
+            else: out[i, q] = (fin - COSTO) / s
+    return out
 
 if __name__ == "__main__":
     DD = dias(sys.argv[1]); fechas = sorted(DD)
     print(f"Días con datos de 1 minuto: {len(fechas)} ({fechas[0]} → {fechas[-1]})")
     filas = []
     for lon, ven, ref, tf, gat in itertools.product(LONDRES, VENTANA, REF, TF, GAT):
-        ev = {}
+        res = {}
         for f in fechas:
-            s = {ld: senal(DD[f], lon, ven, ref, tf, gat, ld) for ld in (1, -1)}
-            ev[f] = s
+            for ld in (1, -1):
+                x = senal(DD[f], lon, ven, ref, tf, gat, ld)
+                if x is not None: res[f, ld] = (x[0], resultados(DD[f], x[0], x[1], x[2], ld))
         for lados in ("los dos", "compras", "ventas"):
-            for rr, buf in itertools.product(RRS, BUF):
-                R = []; Y = []
-                for f in fechas:
-                    s = ev[f]
-                    if lados == "los dos":
-                        op = [x for x in ((s[1], 1), (s[-1], -1)) if x[0] is not None]
-                        if not op: continue
-                        x, ld = min(op, key=lambda z: z[0][0])
-                    elif lados == "compras":
-                        if s[1] is None: continue
-                        x, ld = s[1], 1
-                    else:
-                        if s[-1] is None: continue
-                        x, ld = s[-1], -1
-                    k, px, ext = x
-                    rv = resultado(DD[f], k, px, ext, ld, rr, buf)
-                    if rv is not None: R.append(rv); Y.append(f.year)
-                filas.append(((lon, ven, ref, tf, gat, lados, rr, buf), np.array(R), np.array(Y)))
-    def linea(cfg, R, Y):
-        if len(R) < 20: return f"   {cfg}: pocas operaciones ({len(R)})"
-        t = R.mean() / (R.std() / np.sqrt(len(R)))
-        anios = " ".join(f"{y}:{R[Y == y].sum():+.0f}" for y in sorted(set(Y)))
-        return (f"   n={len(R):4d} acierto {100*(R > 0).mean():3.0f}% Ø {R.mean():+.3f}R t={t:+.1f} total {R.sum():+.0f}R | por año {anios}")
-    print("\n★ REGLA ORIGINAL (Londres 02–05, barrido 08–11 NY, alto de giro antes del extremo en 5 min, entra al tocar, los dos lados, 1:1, sin colchón):")
-    for cfg, R, Y in filas:
-        if cfg == ("02-05", "08-11", "choch", 5, "toque", "los dos", 1.0, 0.0): print(linea(cfg, R, Y))
-    print("\nTODAS las variantes con objetivo 1:1 (ordenadas por Ø):")
-    sel = [x for x in filas if x[0][6] == 1.0 and len(x[1]) >= 20]
-    for cfg, R, Y in sorted(sel, key=lambda x: -x[1].mean()):
-        print(f"   {' · '.join(str(v) for v in cfg[:6])} · colchón {cfg[7]}"); print("  " + linea(cfg, R, Y))
-    todas = [x for x in filas if len(x[1]) >= 20]
-    print(f"\nResumen de las {len(todas)} variantes (todas las RR): Ø de los promedios {np.mean([x[1].mean() for x in todas]):+.3f}R · positivas {sum(x[1].mean() > 0 for x in todas)}")
-    for rr in RRS:
-        v = [x[1].mean() for x in todas if x[0][6] == rr]
-        print(f"   objetivo {rr}R: Ø {np.mean(v):+.3f} · positivas {sum(np.array(v) > 0)}/{len(v)}")
+            mats = []; Y = []
+            for f in fechas:
+                op = [(res[f, ld][0], ld) for ld in ((1, -1) if lados == "los dos" else ((1,) if lados == "compras" else (-1,))) if (f, ld) in res]
+                if not op: continue
+                k, ld = min(op)
+                mats.append(res[f, ld][1]); Y.append(f.year)
+            if not mats: continue
+            A = np.array(mats); Y = np.array(Y)
+            for i, s in enumerate(STOPS):
+                for q, rr in enumerate(RRS):
+                    R = A[:, i, q]; ok = ~np.isnan(R)
+                    filas.append(((lon, ven, ref, tf, gat, lados), s, rr, R[ok], Y[ok]))
+    def linea(R, Y):
+        t = R.mean() / (R.std() / np.sqrt(len(R)) + 1e-12)
+        anios = " ".join(f"{y % 100:02d}:{R[Y == y].sum():+.0f}" for y in sorted(set(Y)))
+        return f"n={len(R):4d} acierto {100*(R > 0).mean():3.0f}% Ø {R.mean():+.3f}R t={t:+.1f} total {R.sum():+.0f}R | por año (R) {anios}"
+    print("\n★ REGLA ORIGINAL (Londres 02–05, barrido 08–11 NY, alto de giro antes del extremo, 5 min, entra al tocar, los dos lados, stop en el barrido, 1:1):")
+    for cfg, s, rr, R, Y in filas:
+        if cfg == ("02-05", "08-11", "choch", 5, "toque", "los dos") and s == ("barrido", 0.0) and rr == 1.0 and len(R): print("   " + linea(R, Y))
+    val = [x for x in filas if len(x[3]) >= 40]
+    print(f"\nVariantes medidas: {len(filas):,} · con ≥ 40 operaciones: {len(val):,} · con Ø positivo: {sum(x[3].mean() > 0 for x in val):,}")
+    print("\nPROMEDIO de todas las entradas según el STOP y el OBJETIVO (Ø R neto · acierto):")
+    print("   " + " " * 24 + "".join(f"{f'{rr}R':>15s}" for rr in RRS))
+    for s in STOPS:
+        celdas = []
+        for rr in RRS:
+            v = [x[3] for x in val if x[1] == s and x[2] == rr]
+            celdas.append(f"{np.mean([r.mean() for r in v]):+.3f} {100*np.mean([(r > 0).mean() for r in v]):3.0f}%" if v else "-")
+        print(f"   {nombre_stop(s):24s}" + "".join(f"{c:>15s}" for c in celdas))
+    print("\nLas 25 mejores variantes (≥ 60 operaciones), con su resultado por año:")
+    for cfg, s, rr, R, Y in sorted([x for x in val if len(x[3]) >= 60], key=lambda x: -x[3].mean())[:25]:
+        print(f"   {' · '.join(str(v) for v in cfg)} · {nombre_stop(s)} · objetivo {rr}R\n      {linea(R, Y)}")
