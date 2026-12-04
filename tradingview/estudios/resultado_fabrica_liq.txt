@@ -1,0 +1,142 @@
+Estrategias generadas: 57,697,920 (cada una medida con las 2 versiones de break-even) · con muestra suficiente (≥80 trades 2016–21, ≥50 en la caja): 17,909,760
+  ganan en 2016–21 con las dos versiones: 626,892 (3.5%)
+  ganan en la CAJA 2022–26 con las dos: 599,003 (3.3%)
+  ganan en las dos épocas y las dos versiones: 124,260
+  Ø de TODAS en la caja: A -0.088 / B -0.141  (fábrica 2, entrada a hora fija: −0.059 / −0.10)
+
+1) ¿Lo mejor de 2016–21 sigue en 2022–26? (gana con A y B en 2016–21)
+   t ≥ 2:    30,050 → CAJA Ø A -0.028 / B -0.060 · positivas (las dos) 17%
+   t ≥ 3:     1,376 → CAJA Ø A -0.027 / B -0.069 · positivas (las dos) 14%
+
+2) ALTO ACIERTO: ganan en 2016–21 (A y B) y cierran en positivo ≥ X% de las veces:
+   acierto ≥ 60%:   229,991 → CAJA acierto 58% · Ø A -0.037 / B -0.055 · positivas 17%
+   acierto ≥ 70%:    36,244 → CAJA acierto 64% · Ø A -0.035 / B -0.063 · positivas 12%
+   acierto ≥ 80%:     2,122 → CAJA acierto 72% · Ø A -0.032 / B -0.066 · positivas 9%
+
+3) EL PUNTO DE ENTRADA: Ø en la CAJA (todas las formas de manejo, todos los mercados), por cada pieza de la entrada
+   nivel:
+     dia_anterior       2016–21 Ø -0.137 | CAJA Ø A -0.123 / B -0.173
+     asia               2016–21 Ø -0.110 | CAJA Ø A -0.074 / B -0.128
+     londres            2016–21 Ø -0.124 | CAJA Ø A -0.112 / B -0.165
+     semana_anterior    2016–21 Ø -0.134 | CAJA Ø A -0.156 / B -0.206
+     dia_hasta_ahora    2016–21 Ø -0.110 | CAJA Ø A -0.086 / B -0.138
+     ultimos_3_dias     2016–21 Ø -0.122 | CAJA Ø A -0.133 / B -0.183
+     ultimas_4_velas    2016–21 Ø -0.105 | CAJA Ø A -0.081 / B -0.136
+   ventana:
+     londres            2016–21 Ø -0.103 | CAJA Ø A -0.073 / B -0.127
+     nueva_york         2016–21 Ø -0.118 | CAJA Ø A -0.100 / B -0.152
+     las_dos            2016–21 Ø -0.111 | CAJA Ø A -0.088 / B -0.142
+   confirmación:
+     cierra_adentro     2016–21 Ø -0.122 | CAJA Ø A -0.097 / B -0.152
+     vela_en_contra     2016–21 Ø -0.112 | CAJA Ø A -0.091 / B -0.144
+     mecha_50           2016–21 Ø -0.110 | CAJA Ø A -0.089 / B -0.142
+     vela_siguiente     2016–21 Ø -0.093 | CAJA Ø A -0.069 / B -0.120
+   mecha:
+     cualquiera         2016–21 Ø -0.112 | CAJA Ø A -0.088 / B -0.140
+     ≥0.1ATR            2016–21 Ø -0.107 | CAJA Ø A -0.089 / B -0.144
+   lado:
+     los_dos            2016–21 Ø -0.108 | CAJA Ø A -0.087 / B -0.141
+     solo_ventas        2016–21 Ø -0.102 | CAJA Ø A -0.089 / B -0.138
+     solo_compras       2016–21 Ø -0.124 | CAJA Ø A -0.088 / B -0.145
+   tendencia:
+     todo               2016–21 Ø -0.109 | CAJA Ø A -0.088 / B -0.141
+     a_favor_MA20       2016–21 Ø -0.108 | CAJA Ø A -0.082 / B -0.138
+     en_contra_MA20     2016–21 Ø -0.116 | CAJA Ø A -0.094 / B -0.145
+   stop:
+     0.15               CAJA Ø A -0.177 / B -0.233
+     0.2                CAJA Ø A -0.112 / B -0.170
+     0.3                CAJA Ø A -0.060 / B -0.116
+     0.5                CAJA Ø A -0.031 / B -0.074
+     estr+0.05          CAJA Ø A -0.095 / B -0.150
+     estr+0.15          CAJA Ø A -0.053 / B -0.104
+
+4) Las MEJORES ENTRADAS (promedio de los 12 mercados y de todo el manejo) elegidas con 2016–21:
+/home/user/Inteligencia-/tradingview/estudios/fabrica_liq_analisis.py:58: RuntimeWarning: Mean of empty slice
+  e1 = np.nanmean(r1.reshape(12, len(DEF), 3, 3, 2, M), axis=(0, 4, 5)); et = np.nanmean(r.reshape(12, len(DEF), 3, 3, 2, M), axis=(0, 4, 5))
+/home/user/Inteligencia-/tradingview/estudios/fabrica_liq_analisis.py:59: RuntimeWarning: Mean of empty slice
+  etB = np.nanmean(rB.reshape(12, len(DEF), 3, 3, 2, M), axis=(0, 4, 5))
+   semana_anterior · nueva_york · cierra_adentro · mecha cualquiera · los_dos · todo | 2016–21 Ø +0.037 | CAJA Ø A -0.057 / B -0.122
+   asia · las_dos · cierra_adentro · mecha ≥0.1ATR · los_dos · en_contra_MA20 | 2016–21 Ø -0.000 | CAJA Ø A -0.077 / B -0.163
+   ultimos_3_dias · londres · cierra_adentro · mecha cualquiera · solo_compras · todo | 2016–21 Ø -0.011 | CAJA Ø A -0.069 / B -0.131
+   dia_hasta_ahora · nueva_york · vela_siguiente · mecha ≥0.1ATR · los_dos · en_contra_MA20 | 2016–21 Ø -0.018 | CAJA Ø A -0.030 / B -0.099
+   asia · londres · vela_en_contra · mecha cualquiera · solo_ventas · a_favor_MA20 | 2016–21 Ø -0.026 | CAJA Ø A -0.049 / B -0.099
+   dia_hasta_ahora · londres · vela_en_contra · mecha ≥0.1ATR · los_dos · en_contra_MA20 | 2016–21 Ø -0.027 | CAJA Ø A -0.181 / B -0.248
+   dia_hasta_ahora · las_dos · vela_en_contra · mecha ≥0.1ATR · solo_compras · en_contra_MA20 | 2016–21 Ø -0.028 | CAJA Ø A -0.097 / B -0.178
+   ultimas_4_velas · londres · cierra_adentro · mecha ≥0.1ATR · solo_ventas · todo | 2016–21 Ø -0.030 | CAJA Ø A -0.054 / B -0.108
+   ultimos_3_dias · las_dos · mecha_50 · mecha cualquiera · los_dos · en_contra_MA20 | 2016–21 Ø -0.032 | CAJA Ø A -0.108 / B -0.160
+   ultimos_3_dias · las_dos · mecha_50 · mecha cualquiera · solo_compras · todo | 2016–21 Ø -0.032 | CAJA Ø A -0.106 / B -0.156
+   ultimas_4_velas · londres · mecha_50 · mecha ≥0.1ATR · solo_ventas · todo | 2016–21 Ø -0.036 | CAJA Ø A -0.047 / B -0.101
+   asia · londres · vela_siguiente · mecha cualquiera · solo_ventas · a_favor_MA20 | 2016–21 Ø -0.036 | CAJA Ø A -0.027 / B -0.083
+   dia_hasta_ahora · nueva_york · cierra_adentro · mecha ≥0.1ATR · solo_ventas · a_favor_MA20 | 2016–21 Ø -0.038 | CAJA Ø A -0.006 / B -0.068
+   ultimas_4_velas · londres · cierra_adentro · mecha ≥0.1ATR · solo_ventas · en_contra_MA20 | 2016–21 Ø -0.038 | CAJA Ø A -0.023 / B -0.068
+   dia_anterior · las_dos · mecha_50 · mecha cualquiera · solo_ventas · todo | 2016–21 Ø -0.040 | CAJA Ø A -0.102 / B -0.151
+   entradas con Ø positivo en la caja (A y B): 0 de 599
+
+5) Las 30 mejores estrategias por t de 2016–21 (≥120 trades, ganan con A y B), una por mercado-entrada — SIN mirar la caja:
+   GBPUSD   londres · nueva_york · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop 0.3 · sin BE · TP1 0.5R (75%) · TP2 3.0R · día
+      2016–21 n=121 acierto 79% Ø A +0.199 B +0.199 t=3.8 | CAJA n=110 acierto 62% Ø A -0.074 B -0.074 t=-1.2
+   GBPUSD   londres · las_dos · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop 0.3 · sin BE · TP1 0.5R (75%) · TP2 3.0R · día
+      2016–21 n=121 acierto 79% Ø A +0.199 B +0.199 t=3.8 | CAJA n=110 acierto 62% Ø A -0.074 B -0.074 t=-1.2
+   DEUIDXEU ultimas_4_velas · londres · vela_en_contra · mecha cualquiera · los_dos · en_contra_MA20 · stop 0.2 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=322 acierto 41% Ø A +0.313 B +0.313 t=3.3 | CAJA n=445 acierto 30% Ø A -0.029 B -0.029 t=-0.4
+   USDJPY   londres · las_dos · vela_en_contra · mecha cualquiera · solo_ventas · todo · stop 0.15 · sin BE · sin TP1 · TP2 5.0R · 4h
+      2016–21 n=158 acierto 47% Ø A +0.470 B +0.470 t=3.2 | CAJA n=137 acierto 23% Ø A -0.323 B -0.323 t=-3.0
+   USDJPY   londres · nueva_york · vela_en_contra · mecha cualquiera · solo_ventas · todo · stop 0.15 · sin BE · sin TP1 · TP2 5.0R · 4h
+      2016–21 n=158 acierto 47% Ø A +0.470 B +0.470 t=3.2 | CAJA n=137 acierto 23% Ø A -0.323 B -0.323 t=-3.0
+   DEUIDXEU ultimas_4_velas · las_dos · vela_en_contra · mecha cualquiera · los_dos · en_contra_MA20 · stop 0.2 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=424 acierto 42% Ø A +0.245 B +0.245 t=3.1 | CAJA n=573 acierto 32% Ø A -0.041 B -0.041 t=-0.7
+   EURJPY   dia_hasta_ahora · las_dos · mecha_50 · mecha ≥0.1ATR · solo_ventas · todo · stop 0.5 · sin BE · sin TP1 · TP2 1.0R · día
+      2016–21 n=172 acierto 59% Ø A +0.172 B +0.172 t=3.1 | CAJA n=100 acierto 50% Ø A -0.008 B -0.008 t=-0.1
+   USATECHI dia_hasta_ahora · las_dos · vela_siguiente · mecha cualquiera · solo_compras · todo · stop estr+0.15 · BE +0.5R · TP1 0.5R (50%) · TP2 5.0R · día
+      2016–21 n=320 acierto 68% Ø A +0.126 B +0.016 t=3.1 | CAJA n=476 acierto 59% Ø A -0.020 B -0.111 t=-0.6
+   EURUSD   ultimas_4_velas · las_dos · cierra_adentro · mecha ≥0.1ATR · solo_ventas · en_contra_MA20 · stop 0.15 · sin BE · sin TP1 · TP2 3.0R · 4h
+      2016–21 n=183 acierto 45% Ø A +0.387 B +0.387 t=3.1 | CAJA n=147 acierto 34% Ø A -0.063 B -0.063 t=-0.5
+   USDCAD   dia_hasta_ahora · londres · mecha_50 · mecha cualquiera · solo_compras · a_favor_MA20 · stop estr+0.15 · BE +0.33R · TP1 0.5R (75%) · TP2 2.0R · día
+      2016–21 n=198 acierto 61% Ø A +0.125 B +0.016 t=3.0 | CAJA n=170 acierto 49% Ø A -0.023 B -0.074 t=-0.5
+   USATECHI ultimas_4_velas · las_dos · vela_siguiente · mecha cualquiera · solo_compras · todo · stop estr+0.15 · BE +0.75R · TP1 0.75R (50%) · TP2 5.0R · día
+      2016–21 n=498 acierto 63% Ø A +0.113 B +0.040 t=3.0 | CAJA n=720 acierto 55% Ø A +0.014 B -0.052 t=+0.4
+   EURUSD   londres · las_dos · cierra_adentro · mecha ≥0.1ATR · los_dos · todo · stop 0.5 · BE al TP1 · TP1 0.75R (50%) · TP2 5.0R · día
+      2016–21 n=163 acierto 61% Ø A +0.174 B +0.069 t=3.0 | CAJA n=108 acierto 59% Ø A +0.057 B -0.023 t=+0.8
+   EURUSD   londres · nueva_york · cierra_adentro · mecha ≥0.1ATR · los_dos · todo · stop 0.5 · BE +0.75R · TP1 0.75R (50%) · TP2 5.0R · día
+      2016–21 n=163 acierto 61% Ø A +0.174 B +0.069 t=3.0 | CAJA n=108 acierto 59% Ø A +0.057 B -0.023 t=+0.8
+   EURUSD   ultimas_4_velas · las_dos · mecha_50 · mecha ≥0.1ATR · los_dos · en_contra_MA20 · stop 0.15 · sin BE · sin TP1 · TP2 3.0R · 4h
+      2016–21 n=324 acierto 45% Ø A +0.266 B +0.266 t=3.0 | CAJA n=247 acierto 30% Ø A -0.170 B -0.170 t=-1.9
+   DEUIDXEU dia_hasta_ahora · londres · vela_en_contra · mecha cualquiera · los_dos · en_contra_MA20 · stop 0.2 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=272 acierto 41% Ø A +0.301 B +0.301 t=3.0 | CAJA n=388 acierto 31% Ø A +0.009 B +0.009 t=+0.1
+   USA30IDX ultimas_4_velas · nueva_york · mecha_50 · mecha cualquiera · solo_compras · en_contra_MA20 · stop 0.15 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=144 acierto 41% Ø A +0.449 B +0.449 t=3.0 | CAJA n=275 acierto 31% Ø A +0.096 B +0.096 t=+0.9
+   USA30IDX ultimas_4_velas · las_dos · mecha_50 · mecha cualquiera · solo_compras · en_contra_MA20 · stop 0.2 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=207 acierto 39% Ø A +0.365 B +0.365 t=2.9 | CAJA n=388 acierto 30% Ø A +0.038 B +0.038 t=+0.4
+   GBPUSD   ultimas_4_velas · nueva_york · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop 0.5 · sin BE · TP1 0.33R (75%) · TP2 1.0R · día
+      2016–21 n=385 acierto 65% Ø A +0.058 B +0.058 t=2.9 | CAJA n=368 acierto 60% Ø A -0.010 B -0.010 t=-0.4
+   USDCAD   dia_hasta_ahora · londres · cierra_adentro · mecha cualquiera · los_dos · a_favor_MA20 · stop 0.5 · BE al TP1 · TP1 0.25R (75%) · TP2 2.0R · 4h
+      2016–21 n=482 acierto 71% Ø A +0.046 B +0.009 t=2.9 | CAJA n=353 acierto 64% Ø A -0.023 B -0.049 t=-1.2
+   USDCAD   ultimos_3_dias · nueva_york · cierra_adentro · mecha cualquiera · los_dos · en_contra_MA20 · stop estr+0.15 · sin BE · sin TP1 · TP2 1.5R · día
+      2016–21 n=120 acierto 60% Ø A +0.253 B +0.253 t=2.9 | CAJA n=102 acierto 40% Ø A -0.106 B -0.106 t=-1.0
+   EURUSD   ultimas_4_velas · las_dos · mecha_50 · mecha ≥0.1ATR · solo_ventas · en_contra_MA20 · stop 0.15 · sin BE · sin TP1 · TP2 3.0R · 4h
+      2016–21 n=166 acierto 46% Ø A +0.383 B +0.383 t=2.9 | CAJA n=134 acierto 32% Ø A -0.128 B -0.128 t=-1.1
+   EURUSD   ultimas_4_velas · londres · mecha_50 · mecha cualquiera · solo_ventas · en_contra_MA20 · stop 0.5 · sin BE · sin TP1 · TP2 1.5R · día
+      2016–21 n=363 acierto 53% Ø A +0.145 B +0.145 t=2.9 | CAJA n=310 acierto 48% Ø A +0.018 B +0.018 t=+0.4
+   EURJPY   dia_hasta_ahora · londres · mecha_50 · mecha cualquiera · solo_ventas · a_favor_MA20 · stop 0.3 · sin BE · sin TP1 · TP2 3.0R · día
+      2016–21 n=192 acierto 51% Ø A +0.293 B +0.293 t=2.9 | CAJA n=133 acierto 44% Ø A +0.128 B +0.128 t=+1.1
+   USDJPY   dia_hasta_ahora · las_dos · mecha_50 · mecha ≥0.1ATR · los_dos · en_contra_MA20 · stop estr+0.15 · sin BE · sin TP1 · TP2 1.0R · día
+      2016–21 n=140 acierto 61% Ø A +0.189 B +0.189 t=2.9 | CAJA n=102 acierto 48% Ø A -0.051 B -0.051 t=-0.7
+   USDCAD   dia_hasta_ahora · londres · cierra_adentro · mecha cualquiera · solo_compras · a_favor_MA20 · stop 0.3 · BE +0.2R · TP1 0.5R (75%) · TP2 3.0R · día
+      2016–21 n=265 acierto 46% Ø A +0.092 B +0.003 t=2.8 | CAJA n=206 acierto 35% Ø A -0.063 B -0.112 t=-1.5
+   EURUSD   ultimas_4_velas · las_dos · cierra_adentro · mecha ≥0.1ATR · los_dos · en_contra_MA20 · stop 0.15 · sin BE · sin TP1 · TP2 3.0R · 4h
+      2016–21 n=348 acierto 43% Ø A +0.246 B +0.246 t=2.8 | CAJA n=266 acierto 31% Ø A -0.119 B -0.119 t=-1.4
+   USDCAD   londres · nueva_york · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop estr+0.05 · BE +0.5R · TP1 0.75R (50%) · TP2 1.0R · día
+      2016–21 n=179 acierto 57% Ø A +0.141 B +0.033 t=2.8 | CAJA n=143 acierto 41% Ø A -0.116 B -0.187 t=-2.0
+   USDCAD   londres · las_dos · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop estr+0.05 · BE +0.5R · TP1 0.75R (50%) · TP2 1.0R · día
+      2016–21 n=179 acierto 57% Ø A +0.141 B +0.033 t=2.8 | CAJA n=143 acierto 41% Ø A -0.116 B -0.187 t=-2.0
+   EURUSD   dia_hasta_ahora · londres · mecha_50 · mecha cualquiera · solo_ventas · en_contra_MA20 · stop 0.5 · sin BE · sin TP1 · TP2 1.5R · día
+      2016–21 n=282 acierto 53% Ø A +0.156 B +0.156 t=2.8 | CAJA n=246 acierto 47% Ø A -0.017 B -0.017 t=-0.3
+   EURUSD   dia_hasta_ahora · nueva_york · mecha_50 · mecha ≥0.1ATR · solo_compras · todo · stop 0.5 · BE +0.5R · sin TP1 · TP2 1.0R · 4h
+      2016–21 n=145 acierto 52% Ø A +0.139 B +0.053 t=2.8 | CAJA n=123 acierto 33% Ø A -0.101 B -0.206 t=-1.8
+   las 30 juntas en la CAJA: Ø A -0.053 / B -0.076 · positivas 5/30
+
+6) Robustez estilo StrategyQuant: misma regla con t ≥ 2 en 2016–21 en ≥ 4 mercados:
+   16 reglas pasan
+   TODAS en la CAJA: Ø A -0.042 / B -0.043 · positivas 0%
+   londres · nueva_york · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop 0.5 · sin BE · sin TP1 · TP2 1.0R · día en XAUUSD,GBPUSD,USDJPY,GBPJPY | 2016–21 Ø +0.111 | CAJA Ø A -0.044 B -0.044 (n 512)
+   londres · las_dos · vela_siguiente · mecha cualquiera · solo_ventas · todo · stop 0.5 · sin BE · sin TP1 · TP2 1.0R · día en XAUUSD,GBPUSD,USDJPY,GBPJPY | 2016–21 Ø +0.111 | CAJA Ø A -0.044 B -0.044 (n 512)
