@@ -1,0 +1,50 @@
+
+GBPUSD
+  entra 17:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.56R | 2016–21 n=306 acierto 58% Ø -0.069 | CAJA n=255 acierto 36% Ø -0.406
+  entra 17:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.75R | 2016–21 n=306 acierto 42% Ø -0.198 | CAJA n=255 acierto 19% Ø -0.652
+  entra 17:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.37R | 2016–21 n=306 acierto 62% Ø -0.010 | CAJA n=255 acierto 45% Ø -0.227
+  entra 17:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 1.12R | 2016–21 n=306 acierto 26% Ø -0.430 | CAJA n=255 acierto 6% Ø -0.908
+  entra 18:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.23R | 2016–21 n=306 acierto 48% Ø -0.121 | CAJA n=255 acierto 51% Ø -0.148
+  entra 18:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.31R | 2016–21 n=306 acierto 42% Ø -0.145 | CAJA n=255 acierto 38% Ø -0.266
+  entra 18:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.15R | 2016–21 n=306 acierto 50% Ø -0.090 | CAJA n=255 acierto 55% Ø -0.081
+  entra 18:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.46R | 2016–21 n=306 acierto 33% Ø -0.244 | CAJA n=255 acierto 22% Ø -0.464
+
+EURUSD
+  entra 17:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.32R | 2016–21 n=304 acierto 60% Ø -0.017 | CAJA n=253 acierto 53% Ø -0.144
+  entra 17:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.43R | 2016–21 n=304 acierto 47% Ø -0.073 | CAJA n=253 acierto 39% Ø -0.231
+  entra 17:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.21R | 2016–21 n=304 acierto 62% Ø +0.002 | CAJA n=253 acierto 57% Ø -0.071
+  entra 17:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.64R | 2016–21 n=304 acierto 34% Ø -0.212 | CAJA n=253 acierto 25% Ø -0.463
+  entra 18:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.11R | 2016–21 n=304 acierto 56% Ø -0.087 | CAJA n=253 acierto 60% Ø -0.042
+  entra 18:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.14R | 2016–21 n=304 acierto 42% Ø -0.164 | CAJA n=253 acierto 51% Ø -0.009
+  entra 18:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.07R | 2016–21 n=304 acierto 58% Ø -0.056 | CAJA n=253 acierto 64% Ø -0.019
+  entra 18:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.22R | 2016–21 n=304 acierto 36% Ø -0.175 | CAJA n=253 acierto 40% Ø -0.037
+
+USDJPY
+  entra 17:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.41R | 2016–21 n=301 acierto 61% Ø -0.099 | CAJA n=254 acierto 49% Ø -0.244
+  entra 17:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.55R | 2016–21 n=301 acierto 43% Ø -0.194 | CAJA n=254 acierto 34% Ø -0.338
+  entra 17:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.27R | 2016–21 n=301 acierto 69% Ø -0.023 | CAJA n=254 acierto 59% Ø -0.124
+  entra 17:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.82R | 2016–21 n=301 acierto 27% Ø -0.321 | CAJA n=254 acierto 17% Ø -0.575
+  entra 18:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.13R | 2016–21 n=301 acierto 68% Ø -0.015 | CAJA n=254 acierto 60% Ø -0.100
+  entra 18:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.18R | 2016–21 n=301 acierto 52% Ø -0.010 | CAJA n=254 acierto 46% Ø -0.123
+  entra 18:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.09R | 2016–21 n=301 acierto 71% Ø -0.028 | CAJA n=254 acierto 66% Ø -0.065
+  entra 18:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.26R | 2016–21 n=301 acierto 36% Ø -0.075 | CAJA n=254 acierto 30% Ø -0.186
+
+AUDUSD
+  entra 17:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.47R | 2016–21 n=302 acierto 56% Ø -0.136 | CAJA n=255 acierto 45% Ø -0.323
+  entra 17:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.62R | 2016–21 n=302 acierto 44% Ø -0.169 | CAJA n=255 acierto 28% Ø -0.498
+  entra 17:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.31R | 2016–21 n=302 acierto 62% Ø -0.069 | CAJA n=255 acierto 55% Ø -0.174
+  entra 17:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.93R | 2016–21 n=302 acierto 22% Ø -0.468 | CAJA n=255 acierto 10% Ø -0.815
+  entra 18:00 NY · stop 0.2 obj 0.5R · spread al entrar (mediana) 0.18R | 2016–21 n=302 acierto 58% Ø -0.147 | CAJA n=255 acierto 60% Ø -0.132
+  entra 18:00 NY · stop 0.15 obj 1.0R · spread al entrar (mediana) 0.23R | 2016–21 n=302 acierto 45% Ø -0.183 | CAJA n=255 acierto 46% Ø -0.149
+  entra 18:00 NY · stop 0.3 obj 0.33R · spread al entrar (mediana) 0.12R | 2016–21 n=302 acierto 64% Ø -0.067 | CAJA n=255 acierto 66% Ø -0.090
+  entra 18:00 NY · stop 0.1 obj 2.0R · spread al entrar (mediana) 0.35R | 2016–21 n=302 acierto 31% Ø -0.241 | CAJA n=255 acierto 31% Ø -0.212
+
+CARTERA 4 pares:
+  17:00 stop 0.2 obj 0.5R | 2016–21 Ø -0.080 | CAJA Ø -0.280 ± 0.043 (n 1017) acierto 46%
+  17:00 stop 0.15 obj 1.0R | 2016–21 Ø -0.158 | CAJA Ø -0.430 ± 0.054 (n 1017) acierto 30%
+  17:00 stop 0.3 obj 0.33R | 2016–21 Ø -0.025 | CAJA Ø -0.149 ± 0.033 (n 1017) acierto 54%
+  17:00 stop 0.1 obj 2.0R | 2016–21 Ø -0.358 | CAJA Ø -0.691 ± 0.058 (n 1017) acierto 15%
+  18:00 stop 0.2 obj 0.5R | 2016–21 Ø -0.093 | CAJA Ø -0.105 ± 0.042 (n 1017) acierto 58%
+  18:00 stop 0.15 obj 1.0R | 2016–21 Ø -0.126 | CAJA Ø -0.137 ± 0.057 (n 1017) acierto 45%
+  18:00 stop 0.3 obj 0.33R | 2016–21 Ø -0.060 | CAJA Ø -0.064 ± 0.031 (n 1017) acierto 63%
+  18:00 stop 0.1 obj 2.0R | 2016–21 Ø -0.184 | CAJA Ø -0.225 ± 0.079 (n 1017) acierto 31%
