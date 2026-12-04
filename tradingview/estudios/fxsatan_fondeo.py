@@ -12,7 +12,7 @@ from auditoria import basicas, fmt
 from datetime import timezone
 NUEVOS = [("USDJPY", C.NY, 7, lambda p: 0.007), ("AUDUSD", C.NY, 7, lambda p: 0.00008), ("USDCAD", C.NY, 7, lambda p: 0.0001),
           ("GBPJPY", C.NY, 7, lambda p: 0.02), ("EURJPY", C.NY, 7, lambda p: 0.015),
-          ("USA30IDXUSD", C.NY, 7, lambda p: 2.0), ("USATECHIDXUSD", C.NY, 7, lambda p: 1.5), ("DEUIDXEUR", C.NY, 7, lambda p: 1.5)]
+          ("USA30IDXUSD", C.NY, 7, lambda p: 2.2), ("USATECHIDXUSD", C.NY, 7, lambda p: 1.5), ("DEUIDXEUR", C.NY, 7, lambda p: 1.5)]
 VIEJOS = [a for a in F.ACT]
 def linea(nom, s):
     s = [o for o in s if o["est"] == "ok"]
