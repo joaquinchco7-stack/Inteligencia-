@@ -1,0 +1,41 @@
+
+== Sistema A: 524 operaciones en 12 mercados
+  2016–2021  n= 252 · gana  24% · Ø neto -0.257 · IC95 [-0.451, -0.063] · R total -64.7 · días medios 32
+  2022–2026  n= 272 · gana  20% · Ø neto -0.301 · IC95 [-0.557, -0.045] · R total -81.9 · días medios 29
+  todo       n= 524 · gana  22% · Ø neto -0.280 · IC95 [-0.442, -0.118] · R total -146.6 · días medios 30
+  por mercado: XAUUSD +0.56 · XAGUSD +0.22 · EURUSD -0.50 · GBPUSD -0.45 · USDJPY -0.46 · AUDUSD -0.52 · USDCAD -0.60 · GBPJPY -0.34 · EURJPY -0.49 · USA30I -0.29 · USATEC +0.26 · DEUIDX -0.41
+  cartera: R total -146.6 en 2556 días · DD máx (marcado a mercado) 177.1R
+    riesgo 0.1% por operación: FundedNext 2-Step pasa   0% de 55 arranques mensuales
+    riesgo 0.2% por operación: FundedNext 2-Step pasa   5% de 114 arranques mensuales · tarda mediana 8 meses
+    riesgo 0.3% por operación: FundedNext 2-Step pasa  25% de 118 arranques mensuales · tarda mediana 16 meses
+    riesgo 0.5% por operación: FundedNext 2-Step pasa  36% de 119 arranques mensuales · tarda mediana 7 meses
+
+== Sistema B: 997 operaciones en 12 mercados
+  2016–2021  n= 509 · gana  28% · Ø neto -0.193 · IC95 [-0.317, -0.069] · R total -98.4 · días medios 21
+  2022–2026  n= 488 · gana  28% · Ø neto -0.217 · IC95 [-0.329, -0.105] · R total -106.1 · días medios 21
+  todo       n= 997 · gana  28% · Ø neto -0.205 · IC95 [-0.289, -0.121] · R total -204.5 · días medios 21
+  por mercado: XAUUSD +0.10 · XAGUSD -0.02 · EURUSD -0.37 · GBPUSD -0.38 · USDJPY -0.20 · AUDUSD -0.23 · USDCAD -0.28 · GBPJPY -0.21 · EURJPY -0.38 · USA30I -0.09 · USATEC +0.03 · DEUIDX -0.32
+  cartera: R total -204.5 en 2571 días · DD máx (marcado a mercado) 220.7R
+    riesgo 0.1% por operación: FundedNext 2-Step pasa   0% de 64 arranques mensuales
+    riesgo 0.2% por operación: FundedNext 2-Step pasa   0% de 109 arranques mensuales
+    riesgo 0.3% por operación: FundedNext 2-Step pasa   3% de 116 arranques mensuales · tarda mediana 2 meses
+    riesgo 0.5% por operación: FundedNext 2-Step pasa   6% de 119 arranques mensuales · tarda mediana 4 meses
+
+== Sistema C: 130 operaciones en 12 mercados
+  2016–2021  n=  66 · gana  21% · Ø neto -0.470 · IC95 [-0.876, -0.064] · R total -31.0 · días medios 109
+  2022–2026  n=  64 · gana  16% · Ø neto -0.161 · IC95 [-0.949, +0.627] · R total -10.3 · días medios 90
+  todo       n= 130 · gana  18% · Ø neto -0.318 · IC95 [-0.752, +0.116] · R total -41.3 · días medios 100
+  por mercado: XAUUSD -1.03 · XAGUSD +0.90 · EURUSD -0.06 · GBPUSD -0.79 · USDJPY -0.54 · AUDUSD -0.65 · USDCAD -1.13 · GBPJPY -0.48 · EURJPY -0.07 · USA30I -0.36 · USATEC +0.97 · DEUIDX +1.06
+  cartera: R total -41.3 en 2541 días · DD máx (marcado a mercado) 51.3R
+    riesgo 0.2% por operación: FundedNext 2-Step pasa   0% de 11 arranques mensuales
+    riesgo 0.3% por operación: FundedNext 2-Step pasa  16% de 112 arranques mensuales · tarda mediana 25 meses
+    riesgo 0.5% por operación: FundedNext 2-Step pasa  59% de 115 arranques mensuales · tarda mediana 19 meses
+
+== Sistema D: 833 operaciones en 12 mercados
+  2016–2021  n= 419 · gana  45% · Ø neto -0.004 · IC95 [-0.098, +0.091] · R total -1.6 · días medios 19
+  2022–2026  n= 414 · gana  46% · Ø neto -0.034 · IC95 [-0.126, +0.057] · R total -14.3 · días medios 19
+  todo       n= 833 · gana  46% · Ø neto -0.019 · IC95 [-0.085, +0.047] · R total -15.9 · días medios 19
+  por mercado: XAUUSD +0.03 · XAGUSD -0.16 · EURUSD +0.00 · GBPUSD -0.14 · USDJPY +0.02 · AUDUSD -0.07 · USDCAD -0.07 · GBPJPY +0.03 · EURJPY +0.00 · USA30I +0.10 · USATEC +0.10 · DEUIDX -0.06
+  cartera: R total -15.9 en 2525 días · DD máx (marcado a mercado) 44.3R
+    riesgo 0.3% por operación: FundedNext 2-Step pasa   0% de 4 arranques mensuales
+    riesgo 0.5% por operación: FundedNext 2-Step pasa   0% de 52 arranques mensuales
