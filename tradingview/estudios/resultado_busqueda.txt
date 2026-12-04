@@ -1,0 +1,39 @@
+XAUUSD 533 setups
+XAGUSD 488 setups
+EURUSD 573 setups
+GBPUSD 548 setups
+USDJPY 496 setups
+AUDUSD 620 setups
+USDCAD 629 setups
+GBPJPY 583 setups
+EURJPY 574 setups
+USA30IDXUSD 600 setups
+USATECHIDXUSD 606 setups
+DEUIDXEUR 638 setups
+
+Variantes: 5184 · con ≥150 operaciones en entrenamiento: 1757
+Positivas en entrenamiento: 393 · positivas en la caja cerrada: 419 de 1757
+
+TOP 20 elegidas SOLO por entrenamiento (2016–2021) → su resultado en la CAJA CERRADA (2022–2026):
+  lejano/extremo/liquidez/2/24/False/False/contra                        entren. n= 174 Ø +0.179 │ caja n= 148 Ø +0.107 ± 0.362
+  lejano/extremo/liquidez/1/24/False/True/contra                         entren. n= 165 Ø +0.175 │ caja n= 126 Ø +0.016 ± 0.386
+  cercano/extremo/liquidez/2/6/False/True/no                             entren. n= 176 Ø +0.158 │ caja n= 129 Ø +0.054 ± 0.391
+  mercado/extremo/3R/3/6/True/False/favor                                entren. n= 464 Ø +0.150 │ caja n= 338 Ø -0.004 ± 0.147
+  mercado/extremo/3R/3/12/True/False/favor                               entren. n= 464 Ø +0.150 │ caja n= 338 Ø -0.004 ± 0.147
+  mercado/extremo/3R/3/24/True/False/favor                               entren. n= 464 Ø +0.150 │ caja n= 338 Ø -0.004 ± 0.147
+  mercado/extremo/3R/1/6/True/False/favor                                entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo/3R/1/12/True/False/favor                               entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo/3R/1/24/True/False/favor                               entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo/3R/2/6/True/False/favor                                entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo/3R/2/12/True/False/favor                               entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo/3R/2/24/True/False/favor                               entren. n= 465 Ø +0.147 │ caja n= 343 Ø +0.000 ± 0.147
+  mercado/extremo+10%/3R/1/6/True/False/favor                            entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/1/12/True/False/favor                           entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/1/24/True/False/favor                           entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/2/6/True/False/favor                            entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/2/12/True/False/favor                           entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/2/24/True/False/favor                           entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/3/6/True/False/favor                            entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+  mercado/extremo+10%/3R/3/12/True/False/favor                           entren. n= 465 Ø +0.146 │ caja n= 343 Ø -0.047 ± 0.136
+
+Caja cerrada: Ø medio de las top 20 -0.011 vs mediana de todas las variantes -0.070
