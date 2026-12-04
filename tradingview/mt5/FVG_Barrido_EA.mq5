@@ -29,6 +29,7 @@ input bool   SoloLondresNY  = false;  // Solo rupturas 02-12 h de Nueva York
 input int    DesfaseNY      = 7;      // Horas que el servidor va adelante de Nueva York (FundedNext suele ser +7)
 input double FrenoDiarioPct = 4.0;    // Freno: pérdida del día (% del balance al inicio del día) -> cierra todo
 input double FrenoTotalPct  = 9.0;    // Freno: pérdida total (% del balance inicial) -> se detiene
+input double BalanceCuenta  = 0;      // Balance inicial de la prueba (ej. 25000). 0 = el balance al iniciar el EA
 input long   Magic          = 26120401;
 
 // Estado por dirección: 0 nada · 1 barrido, esperando ruptura · 2 hecho hoy
@@ -43,7 +44,7 @@ int OnInit()
 {
    if(_Period != PERIOD_H1) { Print("Usar en un gráfico de H1"); return(INIT_PARAMETERS_INCORRECT); }
    trade.SetExpertMagicNumber(Magic);
-   balanceInicial = AccountInfoDouble(ACCOUNT_BALANCE);
+   balanceInicial = BalanceCuenta > 0 ? BalanceCuenta : AccountInfoDouble(ACCOUNT_BALANCE);
    ResetEstado(V); ResetEstado(C);
    return(INIT_SUCCEEDED);
 }
