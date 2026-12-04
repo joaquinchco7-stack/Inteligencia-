@@ -1,0 +1,74 @@
+Estrategias generadas: 48,081,600 (cada una medida con las 2 versiones de break-even)  ·  con muestra suficiente: 47,233,600
+  ganan en 2016–21 con las dos versiones: 1,275,609 (2.7%)
+  ganan en la CAJA 2022–26 con las dos: 1,536,959
+  ganan en las dos épocas y las dos versiones: 306,906
+
+1) ¿Lo mejor de 2016–21 sigue en 2022–26? (filtro: gana con las dos versiones de BE en 2016–21)
+   t ≥ 2:    88,002 estrategias → CAJA Ø A -0.012 / B -0.028 · positivas (las dos) 27%
+   t ≥ 3:    10,144 estrategias → CAJA Ø A -0.001 / B -0.016 · positivas (las dos) 42%
+   t ≥ 4:     1,597 estrategias → CAJA Ø A +0.013 / B +0.006 · positivas (las dos) 86%
+
+2) ALTO ACIERTO (lo que pediste): ganan plata en 2016–21 (A y B) y cierran en positivo ≥ X% de las veces:
+   acierto ≥ 60%:   273,326 → CAJA acierto 61% · Ø A -0.020 / B -0.031 · positivas 19%
+   acierto ≥ 70%:    36,541 → CAJA acierto 66% · Ø A -0.029 / B -0.053 · positivas 12%
+   acierto ≥ 80%:     2,569 → CAJA acierto 73% · Ø A -0.043 / B -0.079 · positivas 5%
+
+3) ¿Ayuda el manejo en general? Promedio en la CAJA de TODAS las estrategias, según el break-even y el TP1:
+   sin BE       Ø caja A -0.059 · B -0.059
+   BE a +0.2R   Ø caja A -0.059 · B -0.110
+   BE a +0.33R  Ø caja A -0.059 · B -0.121
+   BE a +0.5R   Ø caja A -0.059 · B -0.117
+   BE a +0.75R  Ø caja A -0.059 · B -0.103
+   BE al TP1    Ø caja A -0.060 · B -0.103
+   sin TP1      Ø caja A -0.044 · B -0.134
+   TP1 0.25R    Ø caja A -0.068 · B -0.103
+   TP1 0.33R    Ø caja A -0.064 · B -0.099
+   TP1 0.5R     Ø caja A -0.058 · B -0.096
+   TP1 0.75R    Ø caja A -0.053 · B -0.098
+
+4) Las 30 mejores por t de 2016–21 (≥150 operaciones, ganan con A y B) — elegidas SIN mirar la caja:
+   GBPUSD   15:00 NY siempre(inv) · stop 0.75ATR · sin BE · TP1 0.25R (75%) · TP2 1.5R · día · todo
+      2016–21 n=1535 acierto 57% Ø A +0.017 B +0.017 t=4.9 | CAJA n=1275 acierto 55% Ø A +0.011 B +0.011 t=+3.0
+   USA30IDX 10:00 NY mom_1h · stop 0.5ATR · sin BE · sin TP1 · TP2 1.0R · día · vol↑
+      2016–21 n=401 acierto 61% Ø A +0.176 B +0.176 t=4.6 | CAJA n=603 acierto 54% Ø A +0.015 B +0.015 t=+0.5
+   GBPUSD   13:00 NY liq_cercana · stop 0.75ATR · BE a +0.2R · TP1 0.33R (75%) · TP2 1.0R · día · vol↑
+      2016–21 n=669 acierto 49% Ø A +0.036 B +0.000 t=4.2 | CAJA n=552 acierto 44% Ø A -0.016 B -0.047 t=-1.5
+   DEUIDXEU 01:00 NY ruptura_pdhl · stop 0.5ATR · BE a +0.5R · sin TP1 · TP2 3.0R · día · todo
+      2016–21 n=215 acierto 40% Ø A +0.299 B +0.006 t=3.9 | CAJA n=268 acierto 25% Ø A -0.033 B -0.156 t=-0.6
+   GBPUSD   13:00 NY vs_cierre_ant · stop 0.75ATR · BE a +0.2R · TP1 0.25R (75%) · TP2 1.5R · 4h · vol↑
+      2016–21 n=668 acierto 54% Ø A +0.031 B +0.008 t=3.9 | CAJA n=551 acierto 52% Ø A -0.007 B -0.029 t=-0.7
+   USATECHI 20:00 NY siempre · stop 0.75ATR · BE a +0.33R · TP1 0.33R (50%) · TP2 2.0R · día · vol↓
+      2016–21 n=532 acierto 74% Ø A +0.081 B +0.052 t=3.8 | CAJA n=658 acierto 66% Ø A -0.011 B -0.040 t=-0.5
+   USATECHI 19:00 NY siempre · stop 0.5ATR · BE a +0.33R · TP1 0.75R (50%) · TP2 3.0R · día · vol↓
+      2016–21 n=532 acierto 41% Ø A +0.109 B +0.025 t=3.8 | CAJA n=658 acierto 36% Ø A +0.008 B -0.056 t=+0.3
+   USDCAD   13:00 NY siempre(inv) · stop 0.5ATR · BE a +0.5R · TP1 0.75R (50%) · TP2 5.0R · día · todo
+      2016–21 n=1535 acierto 53% Ø A +0.043 B +0.006 t=3.8 | CAJA n=1275 acierto 51% Ø A +0.006 B -0.030 t=+0.5
+   AUDUSD   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.5R · TP1 0.75R (75%) · TP2 5.0R · 4h · todo
+      2016–21 n=1513 acierto 55% Ø A +0.023 B +0.011 t=3.7 | CAJA n=1275 acierto 55% Ø A +0.014 B +0.006 t=+2.2
+   DEUIDXEU 20:00 NY media20(inv) · stop 0.5ATR · sin BE · sin TP1 · TP2 3.0R · día · vol↑
+      2016–21 n=428 acierto 51% Ø A +0.223 B +0.223 t=3.7 | CAJA n=611 acierto 43% Ø A +0.006 B +0.006 t=+0.1
+   las 30 juntas en la CAJA: Ø A -0.001 / B -0.032 · positivas 4/30
+
+5) Robustez estilo StrategyQuant: misma regla (hora, dirección, manejo, salida, filtro) con t ≥ 2 en 2016–21 en ≥ 4 mercados:
+   454 reglas pasan
+   TODAS en la CAJA: Ø A +0.009 / B +0.006 · positivas 100%
+   01:00 NY ruptura_pdhl · stop 0.3ATR · BE a +0.75R · TP1 0.75R (50%) · TP2 1.5R · día · todo en GBPUSD,USDCAD,USA30I,DEUIDX | 2016–21 Ø +0.131 | CAJA Ø A -0.062 B -0.117
+   01:00 NY ruptura_pdhl · stop 0.3ATR · BE al TP1 · TP1 0.75R (50%) · TP2 1.5R · día · todo en GBPUSD,USDCAD,USA30I,DEUIDX | 2016–21 Ø +0.131 | CAJA Ø A -0.062 B -0.117
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · sin TP1 · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.013
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · sin TP1 · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.013
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · sin TP1 · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.004
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · sin TP1 · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.004
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · sin TP1 · TP2 2.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.013
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · sin TP1 · TP2 2.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.013
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (50%) · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (50%) · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · TP1 0.75R (50%) · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.008
+   15:00 NY siempre(inv) · stop 0.5ATR · BE al TP1 · TP1 0.75R (50%) · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.008
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · TP1 0.75R (50%) · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.008
+   15:00 NY siempre(inv) · stop 0.5ATR · BE al TP1 · TP1 0.75R (50%) · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.008
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · sin TP1 · TP2 2.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.005
+   15:00 NY siempre(inv) · stop 0.5ATR · BE a +0.75R · sin TP1 · TP2 2.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.013 B +0.005
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (50%) · TP2 2.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (50%) · TP2 2.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (75%) · TP2 3.0R · 4h · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
+   15:00 NY siempre(inv) · stop 0.5ATR · sin BE · TP1 0.75R (75%) · TP2 3.0R · día · todo en EURUSD,GBPUSD,AUDUSD,USDCAD | 2016–21 Ø +0.019 | CAJA Ø A +0.012 B +0.012
