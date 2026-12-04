@@ -7,7 +7,7 @@ import fxsatan as F
 from auditoria import basicas, fmt
 from datetime import timezone
 COSTO = {"XAUUSD": lambda p: 0.40, "EURUSD": lambda p: 0.00007, "GBPUSD": lambda p: 0.00007, "USDJPY": lambda p: 0.007,
-         "GBPJPY": lambda p: 0.02, "US30": lambda p: 2.2, "NDX100": lambda p: 2.0}
+         "GBPJPY": lambda p: 0.02, "US30": lambda p: 2.2, "NDX100": lambda p: 2.0, "GER30": lambda p: 1.5}
 def leer_csv(path):
     out = []
     for ln in open(path, encoding="utf-8", errors="ignore"):

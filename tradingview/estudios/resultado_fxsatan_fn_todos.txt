@@ -1,0 +1,17 @@
+== GER30 · 2024-01-02 a 2026-07-30
+  FundedNext : setups 17 · n=1
+== US30 · 2024-01-01 a 2026-07-30
+  FundedNext : setups 23 · n=  9 · gana  44% · Ø neto +1.140 · IC95 [-0.817, +3.097] · R acum +10.3
+== NDX100 · 2024-01-01 a 2026-07-30
+  FundedNext : setups 33 · n=  6 · gana  17% · Ø neto +0.339 · IC95 [-3.164, +3.842] · R acum +2.0
+== XAUUSD · 2024-01-01 a 2026-07-30
+  FundedNext : setups 29 · n= 11 · gana  36% · Ø neto +0.872 · IC95 [-1.224, +2.969] · R acum +9.6
+== GBPJPY · 2024-01-01 a 2026-12-04
+  FundedNext : setups 41 · n= 14 · gana  21% · Ø neto -0.053 · IC95 [-1.209, +1.103] · R acum -0.7
+== GBPUSD · 2023-01-02 a 2026-01-30
+  FundedNext : setups 25 · n=  6 · gana  17% · Ø neto -0.521 · IC95 [-1.839, +0.798] · R acum -3.1
+== EURUSD · 2023-01-02 a 2024-08-21
+  FundedNext : setups 24 · n=  6 · gana  33% · Ø neto +0.648 · IC95 [-2.188, +3.485] · R acum +3.9
+== USDJPY · 2023-01-02 a 2024-08-21
+  FundedNext : setups 18 · n=3
+== TODOS los CSV de FundedNext juntos: n=56 · gana 29% · Ø neto +0.390 · IC95 [-0.270, +1.050] · R acum +21.8
