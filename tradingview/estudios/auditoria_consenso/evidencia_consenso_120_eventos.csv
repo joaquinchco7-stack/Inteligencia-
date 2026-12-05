@@ -1,0 +1,121 @@
+serie,fecha,fuente,unidad,nivel_evidencia,snapshot_utc,horas_antes_del_dato,forecast_snapshot,forecast_ff_hoy,forecast_igual,actual_ff_hoy,primera_pub_fred,actual_igual_primera_pub,actual_en_snapshot_B,nota
+NFP,2018-01-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180105055046,7.7,190K,190K,sí,148K,148K,sí,,
+CPI,2018-01-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180111164629,20.7,0.1%,0.1%,sí,0.1%,0.1%,sí,,
+NFP,2018-02-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180201061346,31.3,181K,181K,sí,200K,200K,sí,,
+CPI,2018-02-14,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180212184525,42.7,0.3%,0.3%,sí,0.5%,0.5%,sí,,
+NFP,2018-03-09,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180308130058,24.5,201K,205K,NO,313K,313K,sí,,
+CPI,2018-03-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180312152140,21.1,0.2%,0.2%,sí,0.2%,0.2%,sí,,
+NFP,2018-04-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180406034619,8.7,188K,188K,sí,103K,103K,sí,,
+CPI,2018-04-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180411062228,6.1,0.0%,0.0%,sí,-0.1%,-0.1%,sí,,
+NFP,2018-05-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180503184043,17.8,189K,190K,NO,164K,164K,sí,,
+CPI,2018-05-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180509213509,14.9,0.3%,0.3%,sí,0.2%,0.2%,sí,,
+NFP,2018-06-01,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180531090935,27.3,189K,189K,sí,223K,223K,sí,,
+CPI,2018-06-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180612001155,12.3,0.2%,0.2%,sí,0.2%,0.2%,sí,,
+NFP,2018-07-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,195K,,213K,213K,sí,,sin snapshot de la semana del dato
+CPI,2018-07-12,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.2%,,0.1%,0.1%,sí,,sin snapshot de la semana del dato
+NFP,2018-08-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180803070624,5.4,191K,191K,sí,157K,157K,sí,,
+CPI,2018-08-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20180808102143,50.1,0.2%,0.2%,sí,0.2%,0.2%,sí,,
+NFP,2018-09-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20180906202853,16.0,193K,191K,NO,201K,201K,sí,,
+CPI,2018-09-13,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.3%,,0.2%,0.2%,sí,,sin snapshot de la semana del dato
+NFP,2018-10-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,185K,,134K,134K,sí,,sin snapshot de la semana del dato
+CPI,2018-10-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20181008214149,62.8,0.2%,0.2%,sí,0.1%,0.1%,sí,,
+NFP,2018-11-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,194K,,250K,250K,sí,,sin snapshot de la semana del dato
+CPI,2018-11-14,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.3%,,0.3%,0.3%,sí,,sin snapshot de la semana del dato
+NFP,2018-12-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,198K,,155K,155K,sí,,sin snapshot de la semana del dato
+CPI,2018-12-12,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.0%,,0.0%,0.0%,sí,,sin snapshot de la semana del dato
+NFP,2019-01-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,179K,,312K,312K,sí,,sin snapshot de la semana del dato
+CPI,2019-01-11,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,-0.1%,,-0.1%,-0.1%,sí,,sin snapshot de la semana del dato
+NFP,2019-02-01,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,165K,,304K,304K,sí,,sin snapshot de la semana del dato
+CPI,2019-02-13,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.1%,,0.0%,-0.0%,NO,,sin snapshot de la semana del dato
+NFP,2019-03-08,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,180K,,20K,20K,sí,,sin snapshot de la semana del dato
+CPI,2019-03-12,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.2%,,0.2%,0.2%,sí,,sin snapshot de la semana del dato
+NFP,2019-04-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20190401222329,86.1,175K,172K,NO,196K,196K,sí,,
+CPI,2019-04-10,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.3%,,0.4%,0.4%,sí,,sin snapshot de la semana del dato
+NFP,2019-05-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,181K,,263K,263K,sí,,sin snapshot de la semana del dato
+CPI,2019-05-10,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.4%,,0.3%,0.3%,sí,,sin snapshot de la semana del dato
+NFP,2019-06-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,177K,,75K,75K,sí,,sin snapshot de la semana del dato
+CPI,2019-06-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20190610141430,46.3,0.1%,0.1%,sí,0.1%,0.1%,sí,,
+NFP,2019-07-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20190705120738,0.4,162K,162K,sí,224K,224K,sí,,
+CPI,2019-07-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20190709184055,41.8,0.0%,0.0%,sí,0.1%,0.1%,sí,,
+NFP,2019-08-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,164K,,164K,164K,sí,,sin snapshot de la semana del dato
+CPI,2019-08-13,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.3%,,0.3%,0.3%,sí,,sin snapshot de la semana del dato
+NFP,2019-09-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,163K,,130K,130K,sí,,sin snapshot de la semana del dato
+CPI,2019-09-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20190909005808,83.5,0.1%,0.1%,sí,0.1%,0.1%,sí,,
+NFP,2019-10-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,145K,,136K,136K,sí,,sin snapshot de la semana del dato
+CPI,2019-10-10,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.1%,,0.0%,0.0%,sí,,sin snapshot de la semana del dato
+NFP,2019-11-01,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,90K,,128K,128K,sí,,sin snapshot de la semana del dato
+CPI,2019-11-13,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.3%,,0.4%,0.4%,sí,,sin snapshot de la semana del dato
+NFP,2019-12-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20191204035349,57.6,186K,181K,NO,266K,266K,sí,,
+CPI,2019-12-11,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.2%,,0.3%,0.3%,sí,,sin snapshot de la semana del dato
+NFP,2020-01-10,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,162K,,145K,145K,sí,,sin snapshot de la semana del dato
+CPI,2020-01-14,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.2%,,0.2%,0.2%,sí,,sin snapshot de la semana del dato
+NFP,2020-02-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,163K,,225K,225K,sí,,sin snapshot de la semana del dato
+CPI,2020-02-13,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.2%,,0.1%,0.1%,sí,,sin snapshot de la semana del dato
+NFP,2020-03-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,175K,,273K,273K,sí,,sin snapshot de la semana del dato
+CPI,2020-03-11,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.0%,,0.1%,0.1%,sí,,sin snapshot de la semana del dato
+NFP,2020-04-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",FALTANTE,,,,-100K,,-701K,-701K,sí,,sin snapshot de la semana del dato
+CPI,2020-04-10,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,-0.3%,,-0.4%,-0.4%,sí,,sin snapshot de la semana del dato
+NFP,2020-05-08,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200507173958,18.8,-21400K,-22000K,NO,-20537K,-20500K,NO,,
+CPI,2020-05-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20200511213602,14.9,-0.7%,-0.7%,sí,-0.8%,-0.8%,sí,,
+NFP,2020-06-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200604115245,24.6,-8000K,-7750K,NO,2509K,2509K,sí,,
+CPI,2020-06-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20200609160647,20.4,0.0%,0.0%,sí,-0.1%,-0.1%,sí,,
+NFP,2020-07-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200701161307,20.3,3037K,3037K,sí,4800K,4800K,sí,,
+CPI,2020-07-14,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20200713131041,23.3,0.6%,0.5%,NO,0.6%,0.6%,sí,,
+NFP,2020-08-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200806172358,19.1,1550K,1530K,NO,1763K,1763K,sí,,
+CPI,2020-08-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20200811222506,14.1,0.3%,0.3%,sí,0.6%,0.6%,sí,,
+NFP,2020-09-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200903190018,17.5,1385K,1375K,NO,1371K,1371K,sí,,
+CPI,2020-09-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20200910231010,13.3,0.3%,0.3%,sí,0.4%,0.4%,sí,,
+NFP,2020-10-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20200930004148,59.8,900K,900K,sí,661K,661K,sí,,
+CPI,2020-10-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20201013121847,0.2,0.2%,0.2%,sí,0.2%,0.2%,sí,,
+NFP,2020-11-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20201106064330,6.8,595K,595K,sí,638K,638K,sí,,
+CPI,2020-11-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20201111125724,24.5,0.1%,0.1%,sí,0.0%,0.0%,sí,,
+NFP,2020-12-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20201203233456,13.9,500K,480K,NO,245K,245K,sí,,
+CPI,2020-12-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20201210000919,13.3,0.1%,0.1%,sí,0.2%,0.2%,sí,,
+NFP,2021-01-08,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210104164842,92.7,75K,60K,NO,-140K,-140K,sí,,
+CPI,2021-01-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210110095453,75.6,0.4%,0.4%,sí,0.4%,0.4%,sí,,
+NFP,2021-02-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210204123512,24.9,62K,85K,NO,49K,49K,sí,,
+CPI,2021-02-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210209202601,17.1,0.3%,0.3%,sí,0.3%,0.3%,sí,,
+NFP,2021-03-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210305091020,4.3,197K,197K,sí,379K,379K,sí,,
+CPI,2021-03-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210308131627,48.2,0.4%,0.4%,sí,0.4%,0.4%,sí,,
+NFP,2021-04-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210331023946,57.8,652K,652K,sí,916K,916K,sí,,
+CPI,2021-04-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210412223438,13.9,0.5%,0.5%,sí,0.6%,0.6%,sí,,
+NFP,2021-05-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210506212539,15.1,990K,990K,sí,266K,266K,sí,,
+CPI,2021-05-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210512023000,10.0,0.2%,0.2%,sí,0.8%,0.8%,sí,,
+NFP,2021-06-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210602023007,58.0,645K,645K,sí,559K,559K,sí,,
+CPI,2021-06-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210610071436,5.3,0.4%,0.4%,sí,0.6%,0.6%,sí,,
+NFP,2021-07-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210701183047,18.0,725K,725K,sí,850K,850K,sí,,
+CPI,2021-07-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210712042049,32.2,0.5%,0.5%,sí,0.9%,0.9%,sí,,
+NFP,2021-08-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210806055948,6.5,870K,870K,sí,943K,943K,sí,,
+CPI,2021-08-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210811093545,2.9,0.5%,0.5%,sí,0.5%,0.5%,sí,,
+NFP,2021-09-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20210903094019,2.8,720K,720K,sí,235K,235K,sí,,
+CPI,2021-09-14,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20210913182657,18.1,0.4%,0.4%,sí,0.3%,0.3%,sí,,
+NFP,2021-10-08,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20211006190620,41.4,490K,490K,sí,194K,194K,sí,,
+CPI,2021-10-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20211013045131,7.6,0.3%,0.3%,sí,0.4%,0.4%,sí,,
+NFP,2021-11-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20211104205004,15.7,455K,455K,sí,531K,531K,sí,,
+CPI,2021-11-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20211110054600,7.7,0.6%,0.6%,sí,0.9%,0.9%,sí,,
+NFP,2021-12-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20211202144723,22.7,553K,553K,sí,210K,210K,sí,,
+CPI,2021-12-10,Forex Factory vía Wayback,"% m/m, 1 decimal",FALTANTE,,,,0.7%,,0.8%,0.8%,sí,,sin snapshot de la semana del dato
+NFP,2022-01-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220106213921,15.8,426K,426K,sí,199K,199K,sí,,
+CPI,2022-01-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220112004323,12.8,0.4%,0.4%,sí,0.5%,0.5%,sí,,
+NFP,2022-02-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220204045246,8.6,110K,110K,sí,467K,467K,sí,,
+CPI,2022-02-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220210123547,0.9,0.4%,0.4%,sí,0.6%,0.6%,sí,,
+NFP,2022-03-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220303140316,23.4,407K,407K,sí,678K,678K,sí,,
+CPI,2022-03-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220308042638,57.1,0.8%,0.8%,sí,0.8%,0.8%,sí,,
+NFP,2022-04-01,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220401001504,12.2,492K,492K,sí,431K,431K,sí,,
+CPI,2022-04-12,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220412071352,5.3,1.2%,1.2%,sí,1.2%,1.2%,sí,,
+NFP,2022-05-06,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220506021508,10.2,390K,390K,sí,428K,428K,sí,,
+CPI,2022-05-11,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220511003849,11.9,0.2%,0.2%,sí,0.3%,0.3%,sí,,
+NFP,2022-06-03,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220601135517,46.6,325K,325K,sí,390K,390K,sí,,
+CPI,2022-06-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220609185650,17.6,0.7%,0.7%,sí,1.0%,1.0%,sí,,
+NFP,2022-07-08,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220708091139,3.3,260K,260K,sí,372K,372K,sí,,
+CPI,2022-07-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220711104023,49.8,1.1%,1.1%,sí,1.3%,1.3%,sí,,
+NFP,2022-08-05,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220804143149,22.0,250K,250K,sí,528K,528K,sí,,
+CPI,2022-08-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220809053725,30.9,0.2%,0.2%,sí,0.0%,-0.0%,NO,,
+NFP,2022-09-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20220902002956,12.0,295K,295K,sí,315K,315K,sí,,
+CPI,2022-09-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20220913030323,9.4,-0.1%,-0.1%,sí,0.1%,0.1%,sí,,
+NFP,2022-10-07,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20221005161556,44.2,265K,248K,NO,263K,263K,sí,,
+CPI,2022-10-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20221012183434,17.9,0.2%,0.2%,sí,0.4%,0.4%,sí,,
+NFP,2022-11-04,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20221104014012,10.8,197K,197K,sí,261K,261K,sí,,
+CPI,2022-11-10,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20221108043049,57.0,0.6%,0.6%,sí,0.4%,0.4%,sí,,
+NFP,2022-12-02,Forex Factory vía Wayback,"miles de empleos (K), cambio mensual",A,20221201171905,20.2,200K,200K,sí,263K,263K,sí,,
+CPI,2022-12-13,Forex Factory vía Wayback,"% m/m, 1 decimal",A,20221212001901,37.2,0.3%,0.3%,sí,0.1%,0.1%,sí,,

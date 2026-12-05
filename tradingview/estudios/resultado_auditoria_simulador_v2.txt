@@ -1,0 +1,24 @@
+Datos: M1 FundedNext XAUUSD, solo 2024 (258 días de trading). 2025 en adelante no se lee.
+
+H1/H2 (CPI/NFP, 08:35→10:30)
+   chequeo de reloj (minuto de mayor rango − minuto del dato, por día): [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   operaciones mecánicas 384 · no tocaron el stop 160 · stops activados  224 · con hueco  0.00% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.000R
+   días con al menos un hueco: 0 de 24 []
+   spread de ENTRADA (costo aparte, no slippage): mediana 0.150 USD · máx 0.240
+
+H3 (FOMC, 14:30→15:55)
+   chequeo de reloj (minuto de mayor rango − minuto del dato, por día): [0, 0, 0, 0, 0, 0, 0, 0]
+   operaciones mecánicas 128 · no tocaron el stop 51 · stops activados   77 · con hueco  0.00% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.000R
+   días con al menos un hueco: 0 de 8 []
+   spread de ENTRADA (costo aparte, no slippage): mediana 0.185 USD · máx 0.240
+
+Supuestos de v2 comparados: S1 |N(0;0,1R)| media 0,080R · S3 'noticia' media 0,043R con 2,5 % de saltos hasta 6,6R
+
+SIMULADOR CON LA COLA EMPÍRICA MEDIDA (remuestreo; riesgo 1 %; costo 0,02R; 1 operación por evento):
+exp.neta perfil    | S0 sin slippage | empírico H1/H2 | empírico H3 | empírico juntos
++0.03R  +0,5/−1   |  67.7%          |  68.4% (diaria 0.00%) |  68.4% (diaria 0.00%) |  68.4% (diaria 0.00%)
++0.03R  +1/−1     |  52.2%          |  52.1% (diaria 0.00%) |  52.1% (diaria 0.00%) |  52.1% (diaria 0.00%)
++0.03R  +2/−1     |  42.0%          |  42.5% (diaria 0.00%) |  42.5% (diaria 0.00%) |  42.5% (diaria 0.00%)
++0.05R  +0,5/−1   |  83.0%          |  83.2% (diaria 0.00%) |  83.2% (diaria 0.00%) |  83.2% (diaria 0.00%)
++0.05R  +1/−1     |  62.2%          |  62.6% (diaria 0.00%) |  62.6% (diaria 0.00%) |  62.6% (diaria 0.00%)
++0.05R  +2/−1     |  47.7%          |  47.4% (diaria 0.00%) |  47.4% (diaria 0.00%) |  47.4% (diaria 0.00%)

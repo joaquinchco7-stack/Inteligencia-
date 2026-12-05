@@ -5,7 +5,8 @@ Modos:
   ticks  archivos horarios de ticks (HHh_ticks.bi5) de una lista "AAAA-MM-DD HH" (hora UTC)
 En la URL de Dukascopy el mes va de 00 a 11.
 Guarda cada archivo tal cual (LZMA) y un registro CSV con url, bytes, sha256, código HTTP y hora de descarga.
-Con 12 conexiones el servidor empezó a responder 503 y a cortar conexiones: por defecto 1 conexión, pausa de 1 s y reintentos.
+Con 12 conexiones el servidor empezó a responder 503 y a cortar conexiones; con 2+4 conexiones respondió 429 (límite de solicitudes).
+Por defecto 1 conexión, pausa de 1 s, y ante 429/503 espera 60 s × intento (hasta 8 intentos).
 Uso: python3 bajar_dukascopy.py {min|dias|ticks} CARPETA [lista]"""
 import sys, os, time, hashlib, datetime as dt, subprocess, csv
 from concurrent.futures import ThreadPoolExecutor
@@ -26,7 +27,7 @@ def bajar(url, dest):
             h = hashlib.sha256(open(dest, "rb").read()).hexdigest()
             time.sleep(1)
             return [url, os.path.basename(dest), os.path.getsize(dest), h, cod, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")]
-        time.sleep(5 * (k + 1))
+        time.sleep(60 * (k + 1) if cod in ("429", "503") else 5 * (k + 1))   # 429/503 = límite del servidor: esperar más
     return [url, os.path.basename(dest), -1, "", "FALLO:" + cod, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")]
 
 def tareas(modo, out, lista=None):
