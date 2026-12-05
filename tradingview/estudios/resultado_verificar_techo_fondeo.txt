@@ -1,0 +1,14 @@
+1) FÓRMULA vs SIMULACIÓN — operación 1:1, riesgo 1 %, sin costo
+   acierto 50.0% (expectativa +0.00R): fórmula  37.0% · simulación  37.0% · mediana 99 operaciones
+   acierto 52.5% (expectativa +0.05R): fórmula  61.6% · simulación  61.4% · mediana 93 operaciones
+   acierto 55.0% (expectativa +0.10R): fórmula  81.0% · simulación  81.3% · mediana 79 operaciones
+   acierto 57.5% (expectativa +0.15R): fórmula  91.9% · simulación  91.8% · mediana 65 operaciones
+   acierto 60.0% (expectativa +0.20R): fórmula  96.8% · simulación  96.9% · mediana 53 operaciones
+
+2) MISMA EXPECTATIVA, DISTINTA FORMA (riesgo 1 %, costo 0.02R ya restado)
+   expectativa +0.00R neta: 1:1   37% · 1:2   34% · 2:1 (gana 0.5R, pierde 1R)   37% · normal (σ 1R, salidas por tiempo)   37% · colas gordas (t de Student 3 gl, σ≈1R)   32%
+   expectativa +0.05R neta: 1:1   62% · 1:2   47% · 2:1 (gana 0.5R, pierde 1R)   83% · normal (σ 1R, salidas por tiempo)   63% · colas gordas (t de Student 3 gl, σ≈1R)   58%
+   expectativa +0.10R neta: 1:1   82% · 1:2   60% · 2:1 (gana 0.5R, pierde 1R)   98% · normal (σ 1R, salidas por tiempo)   83% · colas gordas (t de Student 3 gl, σ≈1R)   77%
+   expectativa +0.15R neta: 1:1   93% · 1:2   71% · 2:1 (gana 0.5R, pierde 1R)  100% · normal (σ 1R, salidas por tiempo)   93% · colas gordas (t de Student 3 gl, σ≈1R)   86%
+
+   Techo teórico sin ventaja ni costo: (10/18) × (10/15) = 37.0 %
