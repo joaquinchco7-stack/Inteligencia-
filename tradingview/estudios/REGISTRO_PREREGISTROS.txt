@@ -1,2 +1,3 @@
 2026-12-05  PREREGISTRO_H1_H5.md  versión 1  sha256 343eeb10a5cbd23e38105de5f0401379c602cdd7cd1becd50c77e0ae9167736d
 2026-12-05  PREREGISTRO_H1_H5_ACLARACION_1.md  aclaración 1 (no reemplaza v1; escrita antes de cargar precios 2018–22)  sha256 e1dfd53936774abbfce80efafcc03d7113235a98fc7c7944c3e0f89a7a06f41b
+2026-12-05  auditoria_m1/auditar_m1.py  criterios de aptitud de datos D6 (fijados antes de correr; no evalúa hipótesis)  sha256 e46dcbe0d4d711818a9d4019b0b86a3d08cbcb03d98f01f78da917fb009dd3bb
