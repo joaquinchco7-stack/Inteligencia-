@@ -37,11 +37,14 @@ def cargar_dia(f, fecha):
     return t[ok], o[ok], h[ok], l[ok], c[ok]
 
 def dias_csv(f):
-    """CSV M1 exportado de MT5 (FundedNext): hora del servidor = NY + 7 h todo el año."""
+    """CSV M1 exportado de MT5 (FundedNext), hora del servidor pasada a hora de Nueva York."""
     import pandas as pd
     df = pd.read_csv(f, sep="\t")
     df.columns = [c.strip("<>").lower() for c in df.columns]
-    ts = pd.to_datetime(df["date"] + " " + df["time"], format="%Y.%m.%d %H:%M:%S") - pd.Timedelta(hours=7)
+    ts = pd.to_datetime(df["date"] + " " + df["time"], format="%Y.%m.%d %H:%M:%S")
+    # FundedNext cambió el reloj del servidor: NY+6 hasta el 05/07/2024, NY+7 desde el 08/07/2024
+    # (verificado con el pico de volumen de las 9:30 NY y el corte diario de las 17:00 NY)
+    ts = ts - pd.to_timedelta(np.where(ts < pd.Timestamp("2024-07-07"), 6, 7), unit="h")
     mn = (ts.dt.hour * 60 + ts.dt.minute).to_numpy(); fe = ts.dt.date.to_numpy()
     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
     sel = (mn >= 120) & (mn < FIN)

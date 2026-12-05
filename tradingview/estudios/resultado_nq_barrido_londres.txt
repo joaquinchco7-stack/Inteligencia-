@@ -1,0 +1,74 @@
+Días con datos de 1 minuto: 754 (2024-01-02 → 2026-12-04)
+
+★ REGLA ORIGINAL (Londres 02–05, barrido 08–11 NY, alto de giro antes del extremo, 5 min, entra al tocar, los dos lados, stop en el barrido, 1:1):
+   n= 206 acierto  53% Ø +0.044R t=+0.7 total +9R | por año (R) 24:+2 25:-1 26:+8
+
+Variantes medidas: 9,984 · con ≥ 40 operaciones: 9,880 · con Ø positivo: 1,873
+
+PROMEDIO de todas las entradas según el STOP y el OBJETIVO (Ø R neto · acierto):
+                                      0.2R          0.25R          0.33R           0.5R          0.75R           1.0R           1.5R           2.0R
+   stop barrido+0pt            -0.061  80%    -0.052  78%    -0.044  73%    -0.043  65%    -0.045  55%    -0.058  48%    -0.052  41%    -0.044  38%
+   stop barrido+2pt            -0.057  80%    -0.049  78%    -0.040  73%    -0.042  64%    -0.046  55%    -0.055  48%    -0.060  41%    -0.050  37%
+   stop fijo 25 pts            -0.263  66%    -0.254  64%    -0.230  62%    -0.215  56%    -0.184  50%    -0.165  45%    -0.176  35%    -0.170  30%
+   stop fijo 50 pts            -0.104  77%    -0.101  74%    -0.092  70%    -0.076  63%    -0.074  54%    -0.071  48%    -0.102  37%    -0.104  32%
+   stop fijo 75 pts            -0.049  80%    -0.045  77%    -0.036  73%    -0.034  65%    -0.041  55%    -0.056  48%    -0.070  39%    -0.071  35%
+   stop fijo 100 pts           -0.034  81%    -0.028  78%    -0.020  73%    -0.023  64%    -0.035  54%    -0.048  48%    -0.041  42%    -0.064  39%
+   stop fijo 150 pts           -0.020  79%    -0.016  76%    -0.016  70%    -0.022  61%    -0.026  53%    -0.014  49%    -0.035  45%    -0.041  44%
+   stop fijo 200 pts           -0.009  77%    -0.009  73%    -0.014  67%    -0.024  58%    -0.015  52%    -0.031  48%    -0.037  46%    -0.039  46%
+   stop 0.2% del precio        -0.103  77%    -0.101  74%    -0.095  70%    -0.086  63%    -0.076  54%    -0.086  47%    -0.096  38%    -0.121  31%
+   stop 0.35% del precio       -0.041  81%    -0.031  78%    -0.024  74%    -0.022  65%    -0.039  55%    -0.057  48%    -0.038  41%    -0.034  38%
+   stop 0.5% del precio        -0.028  81%    -0.022  78%    -0.021  73%    -0.035  63%    -0.045  54%    -0.030  49%    -0.029  44%    -0.059  41%
+   stop 0.75% del precio       -0.014  79%    -0.009  75%    -0.017  69%    -0.025  59%    -0.011  53%    -0.007  49%    -0.041  46%    -0.047  45%
+   stop 1% del precio          -0.008  75%    -0.015  70%    -0.018  64%    -0.010  57%    -0.005  52%    -0.026  49%    -0.039  47%    -0.039  47%
+
+Las 25 mejores variantes (≥ 60 operaciones), con su resultado por año:
+   02-05 · 08-11 · choch · 5 · toque · ventas · stop 0.35% del precio · objetivo 1.5R
+      n= 108 acierto  49% Ø +0.228R t=+2.0 total +25R | por año (R) 24:+13 25:-2 26:+14
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop fijo 25 pts · objetivo 2.0R
+      n=  89 acierto  43% Ø +0.221R t=+1.4 total +20R | por año (R) 24:+6 25:+2 26:+11
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop barrido+0pt · objetivo 1.5R
+      n=  89 acierto  48% Ø +0.218R t=+1.8 total +19R | por año (R) 24:+11 25:-2 26:+11
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop barrido+2pt · objetivo 1.5R
+      n=  89 acierto  47% Ø +0.190R t=+1.6 total +17R | por año (R) 24:+11 25:-2 26:+8
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop 0.35% del precio · objetivo 1.5R
+      n= 206 acierto  49% Ø +0.186R t=+2.3 total +38R | por año (R) 24:+15 25:-2 26:+25
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop barrido+0pt · objetivo 2.0R
+      n=  89 acierto  42% Ø +0.182R t=+1.4 total +16R | por año (R) 24:+4 25:+3 26:+9
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop barrido+2pt · objetivo 2.0R
+      n=  89 acierto  42% Ø +0.175R t=+1.3 total +16R | por año (R) 24:+4 25:+3 26:+9
+   02-05 · 08-11 · origen · 1 · toque · ventas · stop 0.2% del precio · objetivo 1.5R
+      n= 128 acierto  48% Ø +0.168R t=+1.5 total +22R | por año (R) 24:+4 25:+7 26:+10
+   02-05 · 08-11 · choch · 5 · cierre · los dos · stop barrido+0pt · objetivo 1.5R
+      n= 177 acierto  51% Ø +0.156R t=+1.9 total +28R | por año (R) 24:+18 25:-2 26:+12
+   02-05 · 08-11 · choch · 5 · toque · ventas · stop barrido+0pt · objetivo 2.0R
+      n= 108 acierto  41% Ø +0.150R t=+1.2 total +16R | por año (R) 24:+6 25:-0 26:+11
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop 0.35% del precio · objetivo 2.0R
+      n= 206 acierto  43% Ø +0.143R t=+1.6 total +29R | por año (R) 24:+10 25:-3 26:+23
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop fijo 100 pts · objetivo 1.0R
+      n= 206 acierto  56% Ø +0.139R t=+2.1 total +29R | por año (R) 24:+11 25:-1 26:+18
+   02-05 · 08-11 · choch · 5 · cierre · los dos · stop barrido+0pt · objetivo 2.0R
+      n= 177 acierto  47% Ø +0.139R t=+1.6 total +25R | por año (R) 24:+13 25:-1 26:+13
+   02-05 · 08-11 · origen · 5 · cierre · ventas · stop 0.35% del precio · objetivo 0.75R
+      n=  68 acierto  66% Ø +0.137R t=+1.4 total +9R | por año (R) 24:+11 25:-3 26:+1
+   02-05 · 08-11 · choch · 5 · cierre · los dos · stop barrido+2pt · objetivo 2.0R
+      n= 177 acierto  47% Ø +0.134R t=+1.5 total +24R | por año (R) 24:+13 25:-1 26:+12
+   02-05 · 08-11 · choch · 5 · toque · ventas · stop 0.35% del precio · objetivo 2.0R
+      n= 108 acierto  41% Ø +0.133R t=+1.1 total +14R | por año (R) 24:+2 25:+0 26:+12
+   02-05 · 08-11 · choch · 5 · cierre · ventas · stop fijo 150 pts · objetivo 2.0R
+      n=  89 acierto  44% Ø +0.131R t=+1.2 total +12R | por año (R) 24:+2 25:-0 26:+10
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop barrido+0pt · objetivo 2.0R
+      n= 206 acierto  44% Ø +0.128R t=+1.4 total +26R | por año (R) 24:+9 25:-2 26:+19
+   02-05 · 08-11 · choch · 5 · toque · ventas · stop fijo 100 pts · objetivo 1.0R
+      n= 108 acierto  56% Ø +0.128R t=+1.4 total +14R | por año (R) 24:+11 25:-3 26:+7
+   02-05 · 08-11 · choch · 5 · toque · ventas · stop barrido+0pt · objetivo 1.5R
+      n= 108 acierto  45% Ø +0.127R t=+1.1 total +14R | por año (R) 24:+6 25:-2 26:+10
+   02-05 · 08-11 · choch · 5 · cierre · los dos · stop barrido+2pt · objetivo 1.5R
+      n= 177 acierto  50% Ø +0.127R t=+1.6 total +22R | por año (R) 24:+18 25:-5 26:+9
+   02-05 · 08-11 · origen · 5 · cierre · ventas · stop 0.75% del precio · objetivo 0.75R
+      n=  68 acierto  60% Ø +0.125R t=+1.5 total +9R | por año (R) 24:+6 25:+1 26:+1
+   02-05 · 08-11 · choch · 1 · cierre · ventas · stop 0.35% del precio · objetivo 2.0R
+      n= 159 acierto  42% Ø +0.125R t=+1.2 total +20R | por año (R) 24:+13 25:-1 26:+8
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop fijo 75 pts · objetivo 2.0R
+      n= 206 acierto  42% Ø +0.124R t=+1.3 total +26R | por año (R) 24:+6 25:-2 26:+22
+   02-05 · 08-11 · choch · 5 · toque · los dos · stop barrido+2pt · objetivo 1.5R
+      n= 206 acierto  48% Ø +0.123R t=+1.5 total +25R | por año (R) 24:+8 25:-1 26:+18
