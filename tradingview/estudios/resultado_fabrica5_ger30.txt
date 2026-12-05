@@ -1,0 +1,116 @@
+
+################ GER30 · 745 días · rango típico 246.5 · 59 entradas × 112 manejos = 6,608 estrategias · 10,908 señales
+  con muestra suficiente: 3,292 · Ø de todas 2024–25 -0.119R · CAJA 2026 -0.058R
+
+  CADA ENTRADA con 1:1 y 1:2 (stop estructural si tiene, si no fijo 0.2 rango), sin BE, salida 15:55:
+    A1 retroceso al VWAP 18:00 tras 15 min · compra                1R fijo 0.2    | 24–25 n= 242 acierto  49% Ø -0.061 t=-1.1 | 2026 n=116 acierto  50% Ø -0.071 t=-0.8
+    A1 retroceso al VWAP 18:00 tras 15 min · compra                2R fijo 0.2    | 24–25 n= 242 acierto  44% Ø +0.008 t=+0.1 | 2026 n=116 acierto  41% Ø -0.102 t=-0.9
+    A1 retroceso al VWAP 18:00 tras 15 min · venta                 1R fijo 0.2    | 24–25 n= 231 acierto  44% Ø -0.139 t=-2.4 | 2026 n=113 acierto  46% Ø -0.094 t=-1.1
+    A1 retroceso al VWAP 18:00 tras 15 min · venta                 2R fijo 0.2    | 24–25 n= 231 acierto  38% Ø -0.167 t=-2.5 | 2026 n=113 acierto  39% Ø -0.015 t=-0.1
+    A1 retroceso al VWAP 18:00 tras 30 min · compra                1R fijo 0.2    | 24–25 n= 211 acierto  51% Ø -0.033 t=-0.5 | 2026 n=104 acierto  51% Ø -0.070 t=-0.8
+    A1 retroceso al VWAP 18:00 tras 30 min · compra                2R fijo 0.2    | 24–25 n= 211 acierto  45% Ø +0.010 t=+0.1 | 2026 n=104 acierto  41% Ø -0.103 t=-0.9
+    A1 retroceso al VWAP 18:00 tras 30 min · venta                 1R fijo 0.2    | 24–25 n= 203 acierto  44% Ø -0.140 t=-2.3 | 2026 n=100 acierto  47% Ø -0.081 t=-0.9
+    A1 retroceso al VWAP 18:00 tras 30 min · venta                 2R fijo 0.2    | 24–25 n= 203 acierto  38% Ø -0.138 t=-1.9 | 2026 n=100 acierto  39% Ø -0.041 t=-0.3
+    A1 retroceso al VWAP 18:00 tras 60 min · compra                1R fijo 0.2    | 24–25 n= 169 acierto  51% Ø -0.045 t=-0.7 | 2026 n= 85 acierto  52% Ø -0.061 t=-0.6
+    A1 retroceso al VWAP 18:00 tras 60 min · compra                2R fijo 0.2    | 24–25 n= 169 acierto  46% Ø -0.010 t=-0.1 | 2026 n= 85 acierto  44% Ø -0.054 t=-0.4
+    A1 retroceso al VWAP 18:00 tras 60 min · venta                 1R fijo 0.2    | 24–25 n= 152 acierto  47% Ø -0.084 t=-1.2 | 2026 n= 77 acierto  47% Ø -0.067 t=-0.7
+    A1 retroceso al VWAP 18:00 tras 60 min · venta                 2R fijo 0.2    | 24–25 n= 152 acierto  40% Ø -0.094 t=-1.1 | 2026 n= 77 acierto  39% Ø -0.040 t=-0.3
+    A1 retroceso al VWAP 9:30 tras 15 min · compra                 1R fijo 0.2    | 24–25 n= 359 acierto  56% Ø +0.061 t=+1.4 | 2026 n=155 acierto  46% Ø -0.124 t=-1.6
+    A1 retroceso al VWAP 9:30 tras 15 min · compra                 2R fijo 0.2    | 24–25 n= 359 acierto  51% Ø +0.141 t=+2.5 | 2026 n=155 acierto  38% Ø -0.017 t=-0.2
+    A1 retroceso al VWAP 9:30 tras 15 min · venta                  1R fijo 0.2    | 24–25 n= 335 acierto  45% Ø -0.104 t=-2.3 | 2026 n=159 acierto  55% Ø +0.013 t=+0.2
+    A1 retroceso al VWAP 9:30 tras 15 min · venta                  2R fijo 0.2    | 24–25 n= 335 acierto  38% Ø -0.132 t=-2.4 | 2026 n=159 acierto  43% Ø +0.065 t=+0.7
+    A1 retroceso al VWAP 9:30 tras 30 min · compra                 1R fijo 0.2    | 24–25 n= 274 acierto  58% Ø +0.089 t=+1.9 | 2026 n=114 acierto  46% Ø -0.068 t=-0.8
+    A1 retroceso al VWAP 9:30 tras 30 min · compra                 2R fijo 0.2    | 24–25 n= 274 acierto  54% Ø +0.136 t=+2.3 | 2026 n=114 acierto  40% Ø +0.058 t=+0.5
+    A1 retroceso al VWAP 9:30 tras 30 min · venta                  1R fijo 0.2    | 24–25 n= 243 acierto  51% Ø -0.013 t=-0.3 | 2026 n=105 acierto  55% Ø +0.006 t=+0.1
+    A1 retroceso al VWAP 9:30 tras 30 min · venta                  2R fijo 0.2    | 24–25 n= 243 acierto  43% Ø -0.048 t=-0.8 | 2026 n=105 acierto  46% Ø +0.020 t=+0.2
+    A1 retroceso al VWAP 9:30 tras 60 min · compra                 1R fijo 0.2    | 24–25 n= 174 acierto  54% Ø +0.032 t=+0.6 | 2026 n= 61 acierto  52% Ø +0.001 t=+0.0
+    A1 retroceso al VWAP 9:30 tras 60 min · compra                 2R fijo 0.2    | 24–25 n= 174 acierto  52% Ø +0.079 t=+1.1 | 2026 n= 61 acierto  46% Ø +0.086 t=+0.6
+    A1 retroceso al VWAP 9:30 tras 60 min · venta                  1R fijo 0.2    | 24–25 n= 140 acierto  54% Ø +0.024 t=+0.4 | 2026 n= 70 acierto  51% Ø -0.005 t=-0.1
+    A1 retroceso al VWAP 9:30 tras 60 min · venta                  2R fijo 0.2    | 24–25 n= 140 acierto  47% Ø +0.017 t=+0.2 | 2026 n= 70 acierto  44% Ø +0.020 t=+0.2
+    A2 barre Londres y recupera VWAP 9:30 · compra                 1R estructural | 24–25 n=  69 acierto  41% Ø -0.193 t=-1.8 | 2026 n= 37 acierto  43% Ø -0.103 t=-0.7
+    A2 barre Londres y recupera VWAP 9:30 · compra                 2R estructural | 24–25 n=  69 acierto  33% Ø -0.234 t=-1.8 | 2026 n= 37 acierto  32% Ø -0.072 t=-0.4
+    A2 barre Londres y recupera VWAP 9:30 · venta                  1R estructural | 24–25 n=  73 acierto  45% Ø -0.181 t=-1.7 | 2026 n= 29 acierto  48% Ø -0.005 t=-0.0
+    A2 barre Londres y recupera VWAP 9:30 · venta                  2R estructural | 24–25 n=  73 acierto  37% Ø -0.219 t=-1.7 | 2026 n= 29 acierto  38% Ø +0.081 t=+0.3
+    A2 barre día anterior y recupera VWAP 9:30 · compra            1R estructural | 24–25 n=  44 acierto  36% Ø -0.361 t=-2.6 | 2026 n= 16 acierto  44% Ø -0.125 t=-0.6
+    A2 barre día anterior y recupera VWAP 9:30 · compra            2R estructural | 24–25 n=  44 acierto  25% Ø -0.459 t=-2.8 | 2026 n= 16 acierto  31% Ø -0.155 t=-0.5
+    A2 barre día anterior y recupera VWAP 9:30 · venta             1R estructural | 24–25 n=  42 acierto  48% Ø -0.115 t=-0.8 | 2026 n= 19 acierto  68% Ø +0.308 t=+1.6
+    A2 barre día anterior y recupera VWAP 9:30 · venta             2R estructural | 24–25 n=  42 acierto  33% Ø -0.194 t=-1.0 | 2026 n= 19 acierto  53% Ø +0.257 t=+0.9
+    A3 banda 2.5σ del VWAP 18:00 · compra                          1R estructural | 24–25 n=  78 acierto  45% Ø -0.343 t=-3.1 | 2026 n= 37 acierto  54% Ø -0.134 t=-0.8
+    A3 banda 2.5σ del VWAP 18:00 · compra                          2R estructural | 24–25 n=  78 acierto  26% Ø -0.471 t=-3.2 | 2026 n= 37 acierto  38% Ø -0.108 t=-0.5
+    A3 banda 2.5σ del VWAP 18:00 · venta                           1R estructural | 24–25 n=  60 acierto  52% Ø -0.268 t=-2.1 | 2026 n= 38 acierto  47% Ø -0.261 t=-1.6
+    A3 banda 2.5σ del VWAP 18:00 · venta                           2R estructural | 24–25 n=  60 acierto  37% Ø -0.202 t=-1.1 | 2026 n= 38 acierto  42% Ø +0.022 t=+0.1
+    A3 banda 2.5σ del VWAP 9:30 · compra                           1R estructural | 24–25 n= 307 acierto  43% Ø -0.405 t=-7.3 | 2026 n=167 acierto  53% Ø -0.185 t=-2.4
+    A3 banda 2.5σ del VWAP 9:30 · compra                           2R estructural | 24–25 n= 307 acierto  30% Ø -0.375 t=-4.8 | 2026 n=167 acierto  37% Ø -0.125 t=-1.1
+    A3 banda 2.5σ del VWAP 9:30 · venta                            1R estructural | 24–25 n= 269 acierto  51% Ø -0.283 t=-4.7 | 2026 n=148 acierto  48% Ø -0.267 t=-3.3
+    A3 banda 2.5σ del VWAP 9:30 · venta                            2R estructural | 24–25 n= 269 acierto  37% Ø -0.188 t=-2.1 | 2026 n=148 acierto  36% Ø -0.153 t=-1.3
+    A3 banda 2σ del VWAP 18:00 · compra                            1R estructural | 24–25 n= 136 acierto  46% Ø -0.350 t=-4.2 | 2026 n= 73 acierto  62% Ø -0.013 t=-0.1
+    A3 banda 2σ del VWAP 18:00 · compra                            2R estructural | 24–25 n= 136 acierto  30% Ø -0.365 t=-3.1 | 2026 n= 73 acierto  41% Ø -0.027 t=-0.2
+    A3 banda 2σ del VWAP 18:00 · venta                             1R estructural | 24–25 n= 130 acierto  46% Ø -0.357 t=-4.1 | 2026 n= 72 acierto  44% Ø -0.356 t=-3.1
+    A3 banda 2σ del VWAP 18:00 · venta                             2R estructural | 24–25 n= 130 acierto  32% Ø -0.334 t=-2.7 | 2026 n= 72 acierto  38% Ø -0.120 t=-0.7
+    A3 banda 2σ del VWAP 9:30 · compra                             1R estructural | 24–25 n= 349 acierto  47% Ø -0.346 t=-6.6 | 2026 n=194 acierto  50% Ø -0.222 t=-3.2
+    A3 banda 2σ del VWAP 9:30 · compra                             2R estructural | 24–25 n= 349 acierto  34% Ø -0.272 t=-3.6 | 2026 n=194 acierto  33% Ø -0.232 t=-2.3
+    A3 banda 2σ del VWAP 9:30 · venta                              1R estructural | 24–25 n= 340 acierto  46% Ø -0.379 t=-7.1 | 2026 n=190 acierto  53% Ø -0.191 t=-2.7
+    A3 banda 2σ del VWAP 9:30 · venta                              2R estructural | 24–25 n= 340 acierto  32% Ø -0.338 t=-4.5 | 2026 n=190 acierto  42% Ø +0.003 t=+0.0
+    A3 banda 3σ del VWAP 18:00 · compra                            1R estructural | 24–25 n=  41 acierto  46% Ø -0.327 t=-2.2 | 2026 n= 17 acierto  47% Ø -0.269 t=-1.1
+    A3 banda 3σ del VWAP 18:00 · compra                            2R estructural | 24–25 n=  41 acierto  39% Ø -0.083 t=-0.4 | 2026 n= 17 acierto  47% Ø +0.143 t=+0.4
+    A3 banda 3σ del VWAP 9:30 · compra                             1R estructural | 24–25 n= 207 acierto  44% Ø -0.379 t=-5.5 | 2026 n=120 acierto  48% Ø -0.245 t=-2.7
+    A3 banda 3σ del VWAP 9:30 · compra                             2R estructural | 24–25 n= 207 acierto  31% Ø -0.344 t=-3.6 | 2026 n=120 acierto  32% Ø -0.245 t=-1.9
+    A3 banda 3σ del VWAP 9:30 · venta                              1R estructural | 24–25 n= 173 acierto  51% Ø -0.268 t=-3.5 | 2026 n=100 acierto  56% Ø -0.086 t=-0.9
+    A3 banda 3σ del VWAP 9:30 · venta                              2R estructural | 24–25 n= 173 acierto  38% Ø -0.141 t=-1.3 | 2026 n=100 acierto  42% Ø +0.036 t=+0.2
+    A4 zona de ruido + VWAP · compra                               1R estructural | 24–25 n= 124 acierto  63% Ø +0.076 t=+2.1 | 2026 n= 61 acierto  48% Ø -0.030 t=-0.6
+    A4 zona de ruido + VWAP · compra                               2R estructural | 24–25 n= 124 acierto  63% Ø +0.086 t=+2.2 | 2026 n= 61 acierto  48% Ø -0.025 t=-0.5
+    A4 zona de ruido + VWAP · venta                                1R estructural | 24–25 n= 128 acierto  45% Ø -0.014 t=-0.3 | 2026 n= 73 acierto  47% Ø -0.017 t=-0.3
+    A4 zona de ruido + VWAP · venta                                2R estructural | 24–25 n= 128 acierto  44% Ø -0.018 t=-0.4 | 2026 n= 73 acierto  45% Ø +0.005 t=+0.1
+    B1 primer toque del POC de ayer · compra                       1R fijo 0.2    | 24–25 n=  94 acierto  48% Ø -0.044 t=-0.5 | 2026 n= 45 acierto  56% Ø +0.045 t=+0.3
+    B1 primer toque del POC de ayer · compra                       2R fijo 0.2    | 24–25 n=  94 acierto  43% Ø +0.024 t=+0.2 | 2026 n= 45 acierto  49% Ø +0.283 t=+1.3
+    B1 primer toque del POC de ayer · venta                        1R fijo 0.2    | 24–25 n=  67 acierto  46% Ø -0.075 t=-0.7 | 2026 n= 41 acierto  63% Ø +0.218 t=+1.5
+    B1 primer toque del POC de ayer · venta                        2R fijo 0.2    | 24–25 n=  67 acierto  33% Ø -0.191 t=-1.4 | 2026 n= 41 acierto  51% Ø +0.359 t=+1.7
+    B2 regla del 80% (1 vela de 30m adentro) · compra              1R estructural | 24–25 n=  49 acierto  49% Ø -0.064 t=-0.6 | 2026 n= 19 acierto  68% Ø +0.136 t=+0.8
+    B2 regla del 80% (1 vela de 30m adentro) · compra              2R estructural | 24–25 n=  49 acierto  49% Ø +0.003 t=+0.0 | 2026 n= 19 acierto  63% Ø +0.146 t=+0.7
+    B2 regla del 80% (1 vela de 30m adentro) · venta               1R estructural | 24–25 n=  58 acierto  40% Ø -0.096 t=-1.0 | 2026 n= 25 acierto  40% Ø -0.049 t=-0.4
+    B2 regla del 80% (1 vela de 30m adentro) · venta               2R estructural | 24–25 n=  58 acierto  31% Ø -0.191 t=-1.7 | 2026 n= 25 acierto  36% Ø -0.151 t=-1.1
+    B3 rechazo en el borde del área de valor (VAH) · compra        1R fijo 0.2    | 24–25 n=  85 acierto  54% Ø -0.059 t=-0.6 | 2026 n= 36 acierto  61% Ø +0.129 t=+0.8
+    B3 rechazo en el borde del área de valor (VAH) · compra        2R fijo 0.2    | 24–25 n=  85 acierto  49% Ø -0.017 t=-0.1 | 2026 n= 36 acierto  53% Ø +0.306 t=+1.3
+    B3 rechazo en el borde del área de valor (VAL) · venta         1R fijo 0.2    | 24–25 n=  64 acierto  48% Ø -0.051 t=-0.4 | 2026 n= 30 acierto  60% Ø +0.103 t=+0.6
+    B3 rechazo en el borde del área de valor (VAL) · venta         2R fijo 0.2    | 24–25 n=  64 acierto  38% Ø -0.041 t=-0.3 | 2026 n= 30 acierto  43% Ø +0.146 t=+0.6
+    B4 barre Londres + FVG · venta                                 1R estructural | 24–25 n=  57 acierto  51% Ø -0.059 t=-0.5 | 2026 n= 24 acierto  54% Ø +0.057 t=+0.3
+    B4 barre Londres + FVG · venta                                 2R estructural | 24–25 n=  57 acierto  47% Ø +0.097 t=+0.6 | 2026 n= 24 acierto  42% Ø -0.073 t=-0.3
+    B4 barre Londres + OB · venta                                  1R estructural | 24–25 n=  49 acierto  45% Ø -0.191 t=-1.4 | 2026 n= 23 acierto  61% Ø +0.183 t=+0.9
+    B4 barre Londres + OB · venta                                  2R estructural | 24–25 n=  49 acierto  37% Ø -0.159 t=-0.9 | 2026 n= 23 acierto  48% Ø +0.185 t=+0.7
+    C momento del día (cierre ayer→10:00 decide 15:30–15:55)       1R fijo 0.2    | 24–25 n= 506 acierto  46% Ø -0.038 t=-2.2 | 2026 n=237 acierto  51% Ø +0.020 t=+0.7
+    C momento del día (cierre ayer→10:00 decide 15:30–15:55)       2R fijo 0.2    | 24–25 n= 506 acierto  46% Ø -0.037 t=-2.1 | 2026 n=237 acierto  49% Ø +0.006 t=+0.2
+
+  OBJETIVO A NIVEL (stop fijo 0.2 rango, sin BE): ¿ir al VWAP, al POC o al otro extremo?
+    VWAP 9:30        Ø 2024–25 -0.093 · CAJA -0.013 · acierto CAJA 55%
+    POC ayer         Ø 2024–25 -0.107 · CAJA -0.052 · acierto CAJA 43%
+    otro extremo VA  Ø 2024–25 -0.125 · CAJA -0.034 · acierto CAJA 43%
+
+  ¿LO MEJOR DE 2024–25 SIGUE EN 2026?
+    t ≥ 2:    22 → CAJA Ø -0.025 · positivas 27%
+
+  LAS 12 MEJORES de 2024–25 (una por entrada), SIN mirar la caja:
+    A1 retroceso al VWAP 9:30 tras 15 min · compra · fijo 0.2 · 2R · False · 15:55
+       24–25 n=359 acierto 51% Ø +0.141 t=+2.5 | CAJA 2026 n=155 acierto 38% Ø -0.017 t=-0.2
+    A1 retroceso al VWAP 9:30 tras 30 min · compra · fijo 0.2 · 3R · True · 15:55
+       24–25 n=274 acierto 39% Ø +0.133 t=+2.3 | CAJA 2026 n=114 acierto 22% Ø +0.024 t=+0.2
+    A4 zona de ruido + VWAP · compra · estructural · 2R · False · 15:55
+       24–25 n=124 acierto 63% Ø +0.086 t=+2.2 | CAJA 2026 n=61 acierto 48% Ø -0.025 t=-0.5
+    A1 retroceso al VWAP 18:00 tras 30 min · compra · fijo 0.1 · 3R · False · 15:55
+       24–25 n=211 acierto 42% Ø +0.197 t=+1.7 | CAJA 2026 n=104 acierto 28% Ø -0.243 t=-1.6
+    A1 retroceso al VWAP 9:30 tras 60 min · compra · fijo 0.2 · 3R · True · 15:55
+       24–25 n=174 acierto 41% Ø +0.088 t=+1.4 | CAJA 2026 n=61 acierto 25% Ø +0.003 t=+0.0
+    B1 primer toque del POC de ayer · compra · fijo 0.35 · VWAP 9:30 · True · 15:55
+       24–25 n=55 acierto 64% Ø +0.103 t=+1.3 | CAJA 2026 n=32 acierto 59% Ø +0.130 t=+1.2
+    A1 retroceso al VWAP 18:00 tras 60 min · compra · fijo 0.1 · 3R · False · 15:55
+       24–25 n=169 acierto 41% Ø +0.145 t=+1.2 | CAJA 2026 n=85 acierto 27% Ø -0.284 t=-1.8
+    A1 retroceso al VWAP 18:00 tras 15 min · compra · fijo 0.1 · 3R · False · 15:55
+       24–25 n=242 acierto 38% Ø +0.121 t=+1.1 | CAJA 2026 n=116 acierto 27% Ø -0.236 t=-1.6
+    A1 retroceso al VWAP 9:30 tras 60 min · venta · fijo 0.2 · 1R · False · 120 min
+       24–25 n=140 acierto 54% Ø +0.054 t=+0.9 | CAJA 2026 n=70 acierto 50% Ø -0.051 t=-0.5
+    A1 retroceso al VWAP 18:00 tras 60 min · venta · fijo 0.35 · VWAP 9:30 · False · 120 min
+       24–25 n=93 acierto 59% Ø +0.052 t=+0.9 | CAJA 2026 n=56 acierto 52% Ø -0.118 t=-1.4
+    A3 banda 2σ del VWAP 18:00 · venta · fijo 0.35 · VWAP 9:30 · False · 120 min
+       24–25 n=131 acierto 59% Ø +0.041 t=+0.8 | CAJA 2026 n=60 acierto 47% Ø -0.046 t=-0.5
+    A1 retroceso al VWAP 9:30 tras 30 min · venta · fijo 0.2 · 3R · False · 120 min
+       24–25 n=243 acierto 49% Ø +0.047 t=+0.8 | CAJA 2026 n=105 acierto 45% Ø -0.063 t=-0.6
+    juntas en la CAJA: Ø -0.077 · positivas 3/12
