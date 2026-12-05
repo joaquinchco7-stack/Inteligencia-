@@ -40,6 +40,7 @@ def main():
             for msk, mm, tt, ww in ((s, mS, tS, wS), (c, mC, tC, wC)):
                 if msk.sum() < 10: continue
                 X = R[msk].astype(np.float64); mm[i] = X.mean(0); sd = X.std(0) + 1e-9; tt[i] = mm[i] / sd * np.sqrt(len(X)); ww[i] = (X > 0).mean(0)
+        np.savez_compressed(os.path.join(carp, f"resumen_{sym}.npz"), noms=np.array(noms), mS=mS, tS=tS, mC=mC, tC=tC, wS=wS, wC=wC, nS=nS, nC=nC, esc=esc)
         ok = (nS[:, None] >= 80) & (nC[:, None] >= 30) & np.isfinite(mS) & np.isfinite(mC)
         print(f"\n================ {sym} · {nE} entradas × {nM} manejos = {nE*nM:,} estrategias · con muestra suficiente: {int(ok.sum()):,}")
         print(f"  Ø de TODAS: 2024–25 {np.nanmean(np.where(ok, mS, np.nan)):+.3f}R · CAJA 2026 {np.nanmean(np.where(ok, mC, np.nan)):+.3f}R")

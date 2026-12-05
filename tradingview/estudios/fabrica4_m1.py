@@ -8,7 +8,7 @@ ENTRADAS (hora de Nueva York, una operación por día como máximo):
 MANEJO (puntos fijos, escalados al activo por su rango diario típico respecto al Nasdaq):
   · stop 10..200 pts · break-even al ir +1..+20 pts a favor (o sin BE), dejando 0 / +1 / +3 pts · objetivo 0.25R..5R o sin objetivo
   · salida por tiempo: 16:00 NY, 60 o 120 minutos
-Reglas honestas: costo = spread real del minuto de entrada (columna SPREAD de MT5); el BE se activa el minuto SIGUIENTE al que
+Reglas honestas: costo = spread real del minuto de entrada (columna SPREAD de MT5) + comisión (divisas y oro); el BE se activa el minuto SIGUIENTE al que
 llega a ganancia y siempre queda por DEBAJO del gatillo; si el precio salta el stop se sale a la apertura real del minuto; stop y objetivo en el mismo minuto → stop; break-even y objetivo en el mismo minuto → break-even.
 Elige con 2024–2025 y mira la CAJA (2026) recién al final.
 Uso: python3 fabrica4_m1.py SIMBOLO archivo_M1.zip [salida_dir]"""
@@ -20,7 +20,8 @@ STOP_NQ = np.array([10, 15, 20, 30, 40, 50, 75, 100, 150, 200], float)
 BE_NQ = np.array([1, 2, 3, 5, 8, 12, 20], float)            # gatillo del break-even (pts a favor)
 BE_OFF_NQ = np.array([0, 1, 3], float)                       # dónde queda el stop: entrada + X pts
 TPS = np.array([0.25, 0.5, 0.75, 1, 1.5, 2, 3, 5, np.inf])  # objetivo en R (inf = sin objetivo)
-HOLD = [None, 60, 120]                                       # minutos máximos (None = hasta 16:00)
+HOLD = [None, 60, 120]
+COMISION = {"EURUSD": 0.00006, "GBPUSD": 0.00006, "XAUUSD": 0.06}   # ~6 USD por lote ida y vuelta; índices sin comisión                                       # minutos máximos (None = hasta 16:00)
 # manejo: (stop, be_idx (-1 = sin BE), off_idx, tp, hold)
 MANEJO = [(s, b, o, t, h) for s in range(len(STOP_NQ)) for b, o in ([(-1, 0)] + [(b, o) for b in range(len(BE_NQ)) for o in range(len(BE_OFF_NQ)) if BE_OFF_NQ[o] < BE_NQ[b]])
           for t in range(len(TPS)) for h in range(len(HOLD))]
@@ -132,6 +133,8 @@ def main():
     sym, f = sys.argv[1], sys.argv[2]; out = sys.argv[3] if len(sys.argv) > 3 else "."
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     DD = cargar(f); fechas = sorted(DD)
+    com = COMISION.get(sym, 0.0)                               # comisión ida y vuelta de FundedNext, en precio
+    if com: DD = {k: v[:5] + (v[5] + com,) for k, v in DD.items()}
     rng = np.median([D[2][(D[0] >= 120) & (D[0] < FIN)].max() - D[3][(D[0] >= 120) & (D[0] < FIN)].min() for D in DD.values()])
     esc = rng / 230.0                                           # 230 pts = rango típico 02–16 NY del Nasdaq 2024–26
     stops, bes, offs = STOP_NQ * esc, BE_NQ * esc, BE_OFF_NQ * esc

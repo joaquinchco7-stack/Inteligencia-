@@ -1,0 +1,20 @@
+Activos: EURUSD, GBPUSD, GER30, NDX100, XAUUSD · reglas: 1,623,240 · total estrategias (regla × activo): 7,596,180
+  t ≥ 1.5 en ≥ 2 activos:   2,930 reglas → CAJA 2026 Ø -0.014R · positivas 23%
+  t ≥ 1.5 en ≥ 3 activos:     125 reglas → CAJA 2026 Ø -0.022R · positivas 31%
+  t ≥ 2.0 en ≥ 2 activos:     243 reglas → CAJA 2026 Ø -0.020R · positivas 15%
+  t ≥ 2.0 en ≥ 3 activos:       6 reglas → CAJA 2026 Ø -0.010R · positivas 50%
+  t ≥ 2.5 en ≥ 2 activos:      10 reglas → CAJA 2026 Ø -0.037R · positivas 0%
+
+Reglas que ganan (t ≥ 2) en 3 o más activos en 2024–25, y su CAJA 2026 (activo por activo):
+  rango 9:30–9:45 roto · compra (cierre 1m afuera) · stop 150 · sin BE · objetivo 0.5R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.075 | CAJA Ø -0.043 (GER30 -0.062 · NDX100 +0.002 · XAUUSD -0.070)
+  hora 04:00 · compra · a favor del día · stop 150 · sin BE · objetivo 0.25R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.060 | CAJA Ø -0.023 (EURUSD -0.012 · GBPUSD -0.023 · XAUUSD -0.033)
+  hora 10:30 · compra · a favor del día · stop 200 · BE a +12 (deja +0) · objetivo 0.75R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.032 | CAJA Ø +0.001 (GER30 -0.002 · NDX100 +0.039 · XAUUSD -0.037)
+  hora 10:30 · compra · a favor del día · stop 200 · BE a +12 (deja +1) · objetivo 0.75R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.031 | CAJA Ø -0.002 (GER30 -0.004 · NDX100 +0.035 · XAUUSD -0.038)
+  hora 10:30 · compra · a favor del día · stop 200 · BE a +12 (deja +3) · objetivo 0.75R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.028 | CAJA Ø +0.002 (GER30 +0.003 · NDX100 +0.036 · XAUUSD -0.037)
+  hora 10:30 · compra · a favor del día · stop 200 · BE a +12 (deja +3) · objetivo 1R · hasta 16:00  [unidades base; cada activo las escala por su rango diario]
+     gana en 3: 2024–25 Ø +0.028 | CAJA Ø +0.004 (GER30 +0.003 · NDX100 +0.038 · XAUUSD -0.031)

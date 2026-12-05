@@ -1,0 +1,83 @@
+
+================ EURUSD · 334 entradas × 4860 manejos = 1,623,240 estrategias · con muestra suficiente: 1,511,460
+  Ø de TODAS: 2024–25 -0.113R · CAJA 2026 -0.100R
+  ganan en 2024–25: 3.9% · ganan en 2026: 10.6% · ganan en las dos: 0.8%
+
+  ¿AYUDA EL BREAK-EVEN? (Ø de la CAJA 2026 y acierto, todas las entradas)
+    sin BE           Ø -0.098R · cierra en positivo 46%
+    BE a +2.42e-05 pts Ø -0.101R · cierra en positivo 12%
+    BE a +4.84e-05 pts Ø -0.100R · cierra en positivo 12%
+    BE a +7.27e-05 pts Ø -0.100R · cierra en positivo 14%
+    BE a +0.000121 pts Ø -0.100R · cierra en positivo 32%
+    BE a +0.000194 pts Ø -0.100R · cierra en positivo 37%
+    BE a +0.000291 pts Ø -0.103R · cierra en positivo 40%
+    BE a +0.000484 pts Ø -0.100R · cierra en positivo 43%
+  POR STOP FIJO:
+    stop 0.0002422  2024–25 Ø -0.358 · CAJA Ø -0.312
+    stop 0.0003633  2024–25 Ø -0.231 · CAJA Ø -0.200
+    stop 0.0004844  2024–25 Ø -0.171 · CAJA Ø -0.151
+    stop 0.0007266  2024–25 Ø -0.112 · CAJA Ø -0.102
+    stop 0.0009688  2024–25 Ø -0.083 · CAJA Ø -0.075
+    stop 0.001211  2024–25 Ø -0.065 · CAJA Ø -0.058
+    stop 0.001816  2024–25 Ø -0.043 · CAJA Ø -0.039
+    stop 0.002422  2024–25 Ø -0.032 · CAJA Ø -0.030
+    stop 0.003633  2024–25 Ø -0.021 · CAJA Ø -0.020
+    stop 0.004844  2024–25 Ø -0.016 · CAJA Ø -0.015
+
+  ¿LO MEJOR DE 2024–25 SIGUE EN 2026?
+    t ≥ 2 en 2024–25:      186 → CAJA Ø -0.017 · positivas 21%
+
+  LAS 15 MEJORES de 2024–25 (una por entrada) y qué hicieron en la CAJA 2026, con la PRUEBA de fondeo simulada:
+  (pasa% = probabilidad de pasar F1 +8% y F2 +5% sin tocar −10%, sorteando las operaciones de ese período)
+   hora 04:00 · compra · a favor del día · stop 0.001816 · sin BE · objetivo 0.5R · máx 120 min
+      2024–25 n=256 acierto 66% Ø +0.085R t=2.7 | CAJA 2026 n=126 acierto 51% Ø -0.075R t=-1.6
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 0% (2026) · riesgo 2% → 93% / 2%
+   hora 08:00 · compra · a favor del día · stop 0.0002422 · sin BE · objetivo sin objetivo · máx 60 min
+      2024–25 n=254 acierto 24% Ø +0.785R t=2.6 | CAJA 2026 n=117 acierto 21% Ø -0.059R t=-0.2
+      prueba de fondeo: riesgo 1% → pasa 55% (24–25) / 22% (2026) · riesgo 2% → 34% / 17%
+   hora 08:00 · compra · sin filtro · stop 0.0002422 · sin BE · objetivo sin objetivo · máx 60 min
+      2024–25 n=518 acierto 22% Ø +0.448R t=2.4 | CAJA 2026 n=241 acierto 18% Ø -0.274R t=-1.7
+      prueba de fondeo: riesgo 1% → pasa 44% (24–25) / 11% (2026) · riesgo 2% → 28% / 11%
+   hora 06:00 · venta · a favor del día · stop 0.004844 · BE a +0.000484 (deja +7.3e-05) · objetivo 0.25R · hasta 16:00
+      2024–25 n=249 acierto 78% Ø +0.036R t=2.2 | CAJA 2026 n=123 acierto 86% Ø +0.034R t=+1.7
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 100% (2026) · riesgo 2% → 98% / 99%
+   hora 08:00 · compra · en contra del día · stop 0.003633 · BE a +0.000291 (deja +2.4e-05) · objetivo 0.75R · hasta 16:00
+      2024–25 n=264 acierto 15% Ø +0.044R t=2.2 | CAJA 2026 n=124 acierto 11% Ø -0.022R t=-0.7
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 1% (2026) · riesgo 2% → 97% / 7%
+   hora 10:45 · venta · en contra del día · stop 0.001211 · sin BE · objetivo 1.5R · hasta 16:00
+      2024–25 n=266 acierto 50% Ø +0.145R t=2.1 | CAJA 2026 n=113 acierto 50% Ø +0.076R t=+0.7
+      prueba de fondeo: riesgo 1% → pasa 87% (24–25) / 69% (2026) · riesgo 2% → 68% / 52%
+   hora 08:15 · compra · en contra del día · stop 0.003633 · BE a +0.000291 (deja +7.3e-05) · objetivo 0.5R · hasta 16:00
+      2024–25 n=263 acierto 72% Ø +0.037R t=2.1 | CAJA 2026 n=122 acierto 77% Ø -0.052R t=-1.5
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 0% (2026) · riesgo 2% → 98% / 0%
+   hora 07:15 · venta · sin filtro · stop 0.003633 · BE a +0.000291 (deja +7.3e-05) · objetivo 0.25R · hasta 16:00
+      2024–25 n=518 acierto 78% Ø +0.023R t=2.1 | CAJA 2026 n=241 acierto 85% Ø -0.004R t=-0.2
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 14% (2026) · riesgo 2% → 93% / 27%
+   hora 04:30 · compra · a favor del día · stop 0.003633 · BE a +0.000121 (deja +2.4e-05) · objetivo 2R · máx 120 min
+      2024–25 n=268 acierto 14% Ø +0.038R t=2.1 | CAJA 2026 n=127 acierto 7% Ø -0.037R t=-2.0
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 0% (2026) · riesgo 2% → 100% / 0%
+   hora 05:45 · venta · a favor del día · stop 0.003633 · BE a +0.000484 (deja +7.3e-05) · objetivo 0.25R · hasta 16:00
+      2024–25 n=250 acierto 79% Ø +0.038R t=2.0 | CAJA 2026 n=125 acierto 89% Ø +0.028R t=+1.0
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 98% (2026) · riesgo 2% → 96% / 89%
+   hora 11:00 · venta · en contra del día · stop 0.002422 · sin BE · objetivo 0.25R · máx 120 min
+      2024–25 n=262 acierto 74% Ø +0.041R t=2.0 | CAJA 2026 n=115 acierto 72% Ø +0.052R t=+1.7
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 100% (2026) · riesgo 2% → 95% / 98%
+   hora 09:45 · compra · en contra del día · stop 0.004844 · BE a +0.000484 (deja +0) · objetivo 0.75R · hasta 16:00
+      2024–25 n=266 acierto 24% Ø +0.042R t=2.0 | CAJA 2026 n=128 acierto 19% Ø -0.031R t=-1.0
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 0% (2026) · riesgo 2% → 96% / 3%
+   hora 13:45 · compra · en contra del día · stop 0.001816 · sin BE · objetivo 1R · máx 120 min
+      2024–25 n=251 acierto 53% Ø +0.062R t=2.0 | CAJA 2026 n=132 acierto 42% Ø -0.086R t=-2.1
+      prueba de fondeo: riesgo 1% → pasa 99% (24–25) / 0% (2026) · riesgo 2% → 89% / 0%
+   hora 09:45 · venta · en contra del día · stop 0.0009688 · sin BE · objetivo 3R · hasta 16:00
+      2024–25 n=253 acierto 39% Ø +0.202R t=1.9 | CAJA 2026 n=113 acierto 41% Ø +0.128R t=+0.9
+      prueba de fondeo: riesgo 1% → pasa 75% (24–25) / 64% (2026) · riesgo 2% → 56% / 48%
+   hora 08:30 · compra · en contra del día · stop 0.003633 · BE a +0.000291 (deja +2.4e-05) · objetivo 0.5R · hasta 16:00
+      2024–25 n=261 acierto 27% Ø +0.042R t=1.9 | CAJA 2026 n=126 acierto 16% Ø -0.055R t=-1.7
+      prueba de fondeo: riesgo 1% → pasa 100% (24–25) / 0% (2026) · riesgo 2% → 94% / 0%
+  las 15 juntas en la CAJA: Ø -0.025R · positivas 5/15
+
+REFERENCIA (sin ventaja): una moneda con Ø 0R pasa la 2-Step según el riesgo por operación:
+   riesgo 0.5%: moneda 1:1 sin costo pasa 37% · con costo 0.05R pasa 6%
+   riesgo 1.0%: moneda 1:1 sin costo pasa 38% · con costo 0.05R pasa 16%
+   riesgo 2.0%: moneda 1:1 sin costo pasa 36% · con costo 0.05R pasa 25%
+   riesgo 3.0%: moneda 1:1 sin costo pasa 38% · con costo 0.05R pasa 27%
