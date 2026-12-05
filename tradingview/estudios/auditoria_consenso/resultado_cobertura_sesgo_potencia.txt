@@ -1,0 +1,53 @@
+1) COBERTURA DEL CONSENSO POR AÑO Y TIPO (VERIFICADO / DISCREPANCIA / FALTANTE)
+   año    CPI          NFP          total
+   2018   8/ 0/ 4      5/ 3/ 4     13/ 3/ 8   (54 % verificado)
+   2019   3/ 0/ 9      1/ 2/ 9      4/ 2/18   (17 % verificado)
+   2020   7/ 1/ 4      3/ 5/ 4     10/ 6/ 8   (42 % verificado)
+   2021  11/ 0/ 1     10/ 2/ 0     21/ 2/ 1   (88 % verificado)
+   2022  12/ 0/ 0     11/ 1/ 0     23/ 1/ 0   (96 % verificado)
+   subperíodos de aprobación (verificados):
+     2018–19: CPI 11 · NFP 6
+     2020: CPI 7 · NFP 3
+     2021–22: CPI 23 · NFP 21
+
+2) SESGO POTENCIAL DE SELECCIÓN (verificados vs. excluidos; sin precios)
+   tipo: verificados CPI 41 / NFP 30 · excluidos CPI 19 / NFP 30 · Fisher p = 0.063
+   CPI: |sorpresa| mediana verificados 0.1 (n=41) vs excluidos 0.1 (n=19) · Mann-Whitney p = 0.189
+        sobre el umbral de la v1: verificados 28/41 (68 %) · excluidos 13/19 (68 %) · Fisher p = 1.000
+   NFP: |sorpresa| mediana verificados 86 (n=30) vs excluidos 62 (n=30) · Mann-Whitney p = 0.055
+        sobre el umbral de la v1: verificados 23/30 (77 %) · excluidos 17/30 (57 %) · Fisher p = 0.170
+   (la |sorpresa| de los excluidos usa el pronóstico de FF de HOY: es solo descriptiva y nunca entra al análisis)
+   régimen: excluidos por año → 2018: 11, 2019: 20, 2020: 14, 2021: 3, 2022: 1
+   lectura: la exclusión no es aleatoria en el tiempo (depende de qué capturas guardó Wayback). 2019 queda casi vacío,
+   así que la muestra verificada representa sobre todo 2018, 2020–22 (inflación alta 2021–22, pandemia 2020).
+
+3) COMPARABILIDAD FF vs. ALFRED (definiciones)
+   CPI: FF 'CPI m/m' = variación mensual del IPC-U, todos los ítems, desestacionalizado (BLS), redondeada a 0,1.
+        ALFRED CPIAUCSL = índice IPC-U todos los ítems, desestacionalizado (1982-84=100), vintage del día del dato;
+        la variación se calcula con el índice del mes y el del mes anterior DEL MISMO vintage y se redondea a 0,1.
+   NFP: FF 'Non-Farm Employment Change' = cambio mensual de nóminas no agrícolas totales, desestacionalizado, en miles.
+        ALFRED PAYEMS = nivel de nóminas no agrícolas totales, desestacionalizado, en miles; cambio = nivel(t) − nivel(t−1) del mismo vintage.
+   coincidencia empírica actual FF = primera publicación ALFRED: {'sí': 117, 'NO': 3} (de 120)
+   CPI con variación sin redondear a menos de 0,005 pp de un borde de redondeo: 7 [('2018-01-12', '0.1498', 'VERIFICADO'), ('2018-03-13', '0.1501', 'VERIFICADO'), ('2019-09-12', '0.0543', 'VERIFICADO'), ('2020-02-13', '0.1455', 'FALTANTE'), ('2020-06-10', '-0.0524', 'VERIFICADO'), ('2021-03-10', '0.3546', 'VERIFICADO'), ('2022-02-10', '0.6451', 'VERIFICADO')]
+   en esos casos un redondeo distinto podría mover la sorpresa 0,1 pp; se usa el valor publicado (redondeado), igual que FF.
+
+4) N EFECTIVO POR HIPÓTESIS (eventos VERIFICADOS con |sorpresa| ≥ umbral de la v1; sin precios)
+   H1 (CPI): 28 eventos con señal de sorpresa de 41 verificados · por subperíodo {'2018–19': 5, '2020': 6, '2021–22': 17}  ← algún subperíodo < 10: cuenta como no positivo (aclaración 2)
+   H2 (NFP): 23 eventos con señal de sorpresa de 30 verificados · por subperíodo {'2018–19': 2, '2020': 2, '2021–22': 19}  ← algún subperíodo < 10: cuenta como no positivo (aclaración 2)
+   H4 — referencia de compresión = mediana de los 20 eventos ANTERIORES del mismo tipo:
+     (a) anteriores con datos de precio (todos los de la lista, sin datos previos a 2018): 44 eventos evaluables con señal (CPI 23, NFP 21) · por año {2020: 8, 2021: 17, 2022: 19}
+     (b) anteriores VERIFICADOS: 25 eventos evaluables con señal (CPI 17, NFP 8) · por año {2021: 7, 2022: 18}
+     con datos de 2016–17 (solo como referencia del rango previo; no amplía el período de prueba) la lectura (a) recuperaría
+     los eventos de 2018–2019. Requiere bajar ~40 días más de Dukascopy. Decisión de JARVIS.
+
+5) POTENCIA (σ = 1,0R supuesto; aproximación normal, una cola)
+   hipótesis              N    MDE80% α=0,01  MDE80% α=0,05  | potencia α=0,01 para μ = 0,05 / 0,10 / 0,20 / 0,30R
+   H1 CPI (principal)        28   0.60R          0.47R          |    2% /    4% /   10% /   23%
+   H2 NFP (principal)        23   0.66R          0.52R          |    2% /    3% /    9% /   19%
+   H3 FOMC (39 programadas)  39   0.51R          0.40R          |    2% /    4% /   14% /   33%
+   H1 si N fuera 60          60   0.41R          0.32R          |    3% /    6% /   22% /   50%
+   H2 si N fuera 60          60   0.41R          0.32R          |    3% /    6% /   22% /   50%
+   H4 (contraste de dos grupos, mitad y mitad): MDE80% α=0,01 de la DIFERENCIA ≈ N=20: 1.42R, N=30: 1.16R, N=40: 1.00R
+   Lectura: con estos N solo se podría detectar un efecto grande (≥ ~0,4–0,6R por operación). Un borde real de +0,05–0,10R
+   tendría potencia < 15 %: un resultado NO significativo NO es evidencia de que no hay borde, y uno significativo con N chico
+   tiene alta probabilidad de estar inflado (maldición del ganador).

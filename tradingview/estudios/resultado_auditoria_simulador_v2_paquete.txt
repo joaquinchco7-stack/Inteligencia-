@@ -1,0 +1,61 @@
+1) HASHES (sha256)
+   código  auditoria_simulador_v2.py            21f1049e8ca1947842ccb2695de78245803f430a81cf839ab410fd4333020538
+   código  simulador_fondeo_v2.py               97f18738647fe7eb64b14ef8e999f02c9f6d33d109488c2c418ef5fc1dc438d5
+   código  fabrica4_m1.py                       22c5782b233d4f98a9161bc3d64ccc8f7833b7bc60a0762a305988625099c299
+   código  auditoria_simulador_v2_paquete.py    8a37bd7b6d23f013057f7f55a4296c17c84909a462ffa18637b0f7a2a59ce049
+   datos   XAUUSD.zip                           23d795cf7ab379b03bfc7f9e008b293e172973e8a5b6dfb85544911685712305  (export MT5 FundedNext M1, contiene 2024–26; solo se usa 2024)
+   datos   subconjunto 2024 tal como lo lee el script     4b8c3cef1f13991ed4e731b847ddd1ab4e333c5a999d21bebef732382267820b  (258 días de trading)
+
+2) PARÁMETROS Y SUPUESTOS
+   días CPI/NFP 2024: 24 · FOMC 2024: 8 · stops fijos (2, 3, 4, 6, 8, 12, 16, 20) USD · compra y venta por día
+   exposición H1/H2: 08:35→10:30 NY · H3: 14:30→15:55 NY · reloj: servidor = NY+6 antes del 2024-07-07 y NY+7 después (fabrica4_m1)
+   compra: stop por BID (mínimo); venta: por ASK = máximo + spread de la vela · ejecución en hueco = apertura del minuto
+   simulador: riesgo 1.0 % · diaria 5.0 % · máxima 10.0 % · metas (8.0, 5.0) · mín. 5 días · costo 0,02R · 1 op./evento · 10.000 trayectorias · semilla 1
+
+3) DISTRIBUCIÓN DEL SLIPPAGE — H1/H2: 384 operaciones mecánicas, 224 stops activados en 24 días, 160 sin stop
+   exceso >    0R:   0 (0.00 %)
+   exceso > 0.01R:   0 (0.00 %)
+   exceso >  0.1R:   0 (0.00 %)
+   exceso >  0.5R:   0 (0.00 %)
+   exceso >    1R:   0 (0.00 %)
+   exceso >    2R:   0 (0.00 %)
+   exceso >    4R:   0 (0.00 %)
+   media 0.0000R · p50 0.0000 · p95 0.0000 · p99 0.0000 · máx 0.0000
+   spread de entrada (costo aparte): mediana 0.150 USD · p95 0.240 · máx 0.240
+   chequeo de reloj (minuto de mayor rango − dato): [0, 2] · 23/24 días en 0
+
+3) DISTRIBUCIÓN DEL SLIPPAGE — H3: 128 operaciones mecánicas, 77 stops activados en 8 días, 51 sin stop
+   exceso >    0R:   0 (0.00 %)
+   exceso > 0.01R:   0 (0.00 %)
+   exceso >  0.1R:   0 (0.00 %)
+   exceso >  0.5R:   0 (0.00 %)
+   exceso >    1R:   0 (0.00 %)
+   exceso >    2R:   0 (0.00 %)
+   exceso >    4R:   0 (0.00 %)
+   media 0.0000R · p50 0.0000 · p95 0.0000 · p99 0.0000 · máx 0.0000
+   spread de entrada (costo aparte): mediana 0.185 USD · p95 0.240 · máx 0.240
+   chequeo de reloj (minuto de mayor rango − dato): [0] · 8/8 días en 0
+
+4) FRECUENCIA DE EXTREMOS Y COTAS (0 huecos observados)
+   stops activados con hueco: 0 de 301; días con algún hueco: 0 de 32
+   cota superior 95 % (regla del 3) por stop, si fueran independientes: 1.00 %
+   cota superior 95 % por DÍA (los stops de un día no son independientes): 9.4 % de los días
+   referencia de la ronda 3 (2024–26, archivada): 2,49 % de huecos en el minuto de noticia con stop 12; máx 6,6R.
+   Esos huecos ocurrieron en el minuto 08:30/14:00; H1/H2 y H3 no tienen el stop expuesto a ese minuto.
+
+5) ERROR DE CALIBRACIÓN
+   (a) muestreo (bootstrap por día, 2000 réplicas): exceso medio IC95 [0.0000; 0.0000]R — degenerado en 0 porque no hubo ningún hueco: el bootstrap NO puede medir la cola que no apareció
+   (b) supuestos del simulador v2 contra lo medido: S1 media 0,080R vs medido 0.0000R (sobreestima); S3 2,5 % de saltos vs medido 0 % (no se puede descartar ≤ 1 % por stop ni ≤ 9 % por día)
+   (c) resolución: M1 solo ve huecos ENTRE minutos. El slippage de ejecución DENTRO del minuto no se ve → el 0 es una cota inferior.
+   (d) Monte Carlo: error estándar de una probabilidad de aprobar ≈ 0.50 pp con 10.000 trayectorias (diferencias < 1 pp no son señal)
+   (e) reloj: el desfase NY+6/NY+7 es un supuesto del cargador; se verifica contra Dukascopy en la calibración D6 (sección 8 de auditar_m1).
+
+6) PROBABILIDAD DE APROBAR (B) Y DE ROMPER LÍMITES (C) — informativo; NO es evidencia de ventaja (A)
+   exp.neta perfil    | S0 sin slippage                 | cola empírica 2024 (H1/H2+H3)
+   +0.03R +0,5/−1  | pasa  67.7% · diaria 0.00% · máx  32.3% | pasa  68.4% · diaria 0.00% · máx  31.6%
+   +0.03R +1/−1    | pasa  52.2% · diaria 0.00% · máx  47.8% | pasa  52.1% · diaria 0.00% · máx  47.9%
+   +0.03R +2/−1    | pasa  42.0% · diaria 0.00% · máx  58.0% | pasa  42.5% · diaria 0.00% · máx  57.5%
+   +0.05R +0,5/−1  | pasa  83.0% · diaria 0.00% · máx  16.9% | pasa  83.2% · diaria 0.00% · máx  16.8%
+   +0.05R +1/−1    | pasa  62.2% · diaria 0.00% · máx  37.8% | pasa  62.6% · diaria 0.00% · máx  37.4%
+   +0.05R +2/−1    | pasa  47.7% · diaria 0.00% · máx  52.3% | pasa  47.4% · diaria 0.00% · máx  52.6%
+   Las expectativas +0,03/+0,05R son SUPUESTOS, no medidas: ninguna hipótesis se corrió.
