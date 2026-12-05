@@ -55,7 +55,7 @@ def dias_csv(f):
 
 def dias(carp):
     """Devuelve {fecha NY: (minuto NY desde 00:00, O, H, L, C)} con datos de 02:00 a 16:00 NY."""
-    if carp.lower().endswith(".csv"): return dias_csv(carp)
+    if carp.lower().endswith((".csv", ".zip", ".gz")): return dias_csv(carp)
     out = {}
     for f in sorted(glob.glob(os.path.join(carp, "USATECHIDXUSD_*.bi5"))):
         fe = datetime.datetime.strptime(os.path.basename(f)[14:22], "%Y%m%d").date()
