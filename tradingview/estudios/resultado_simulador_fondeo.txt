@@ -1,0 +1,25 @@
+Simulaciones por configuración: 20,000 · riesgo 1 % fijo · Stellar 2-Step (8 % / 5 %, diaria 5 %, máxima 10 %, 5 días mínimos)
+
+1) VERIFICACIÓN de lo que dije (expectativa NETA +0,05R → E bruta 0,07R con costo 0,02R; 1 operación por día, sin slippage):
+   +0,5R / −1R  acierto 71.3% → pasa 83.3% · falla máx 16.7% · diaria 0.0% · abierta 0.0% · días mediana 175 (p90 372)
+   +1R / −1R    acierto 53.5% → pasa 62.9% · falla máx 37.1% · diaria 0.0% · abierta 0.0% · días mediana 104 (p90 228)
+   +2R / −1R    acierto 35.7% → pasa 47.4% · falla máx 52.6% · diaria 0.0% · abierta 0.0% · días mediana 56 (p90 124)
+
+2) SENSIBILIDAD — perfiles con la MISMA expectativa neta (costo 0,02R), slippage y operaciones por día:
+   exp. neta | perfil       | slip 0 · 1/día | slip 0,1R · 1/día | slip 0,1R · 3/día | racha p95 | DD p95
+   +0.00R    | +0,5/−1      |  37.2% ( 216 d) |  17.1% ( 198 d)    |  17.1% (  66 d)    |    6      | 16.9%
+   +0.00R    | +1/−1        |  36.3% ( 110 d) |  20.1% ( 102 d)    |  20.1% (  35 d)    |    9      | 16.9%
+   +0.00R    | +2/−1        |  34.6% (  57 d) |  23.2% (  53 d)    |  23.2% (  19 d)    |   12      | 17.0%
+   +0.03R    | +0,5/−1      |  67.5% ( 197 d) |  43.4% ( 204 d)    |  43.4% (  69 d)    |    6      | 15.4%
+   +0.03R    | +1/−1        |  52.7% ( 108 d) |  33.0% ( 100 d)    |  33.0% (  34 d)    |    9      | 16.3%
+   +0.03R    | +2/−1        |  42.8% (  57 d) |  29.6% (  52 d)    |  29.6% (  19 d)    |   12      | 16.7%
+   +0.05R    | +0,5/−1      |  83.2% ( 172 d) |  63.8% ( 191 d)    |  63.8% (  64 d)    |    6      | 14.2%
+   +0.05R    | +1/−1        |  62.6% ( 102 d) |  42.7% ( 103 d)    |  42.7% (  35 d)    |    8      | 15.8%
+   +0.05R    | +2/−1        |  47.9% (  57 d) |  34.1% (  54 d)    |  34.1% (  20 d)    |   12      | 16.6%
+   +0.10R    | +0,5/−1      |  97.6% ( 115 d) |  93.3% ( 131 d)    |  93.3% (  44 d)    |    5      | 10.5%
+   +0.10R    | +1/−1        |  82.5% (  88 d) |  67.4% (  93 d)    |  67.4% (  32 d)    |    8      | 14.1%
+   +0.10R    | +2/−1        |  60.9% (  54 d) |  47.0% (  52 d)    |  47.0% (  19 d)    |   11      | 15.7%
+
+3) COSTOS: perfil +1/−1, expectativa BRUTA 0 y +0,05R, costo 0 / 0,02 / 0,05 / 0,10R:
+   bruta +0.00R: costo 0.00R → pasa 37.2% · costo 0.02R → pasa 26.9% · costo 0.05R → pasa 16.0% · costo 0.10R → pasa 5.2%
+   bruta +0.05R: costo 0.00R → pasa 62.0% · costo 0.02R → pasa 52.7% · costo 0.05R → pasa 36.8% · costo 0.10R → pasa 16.3%
