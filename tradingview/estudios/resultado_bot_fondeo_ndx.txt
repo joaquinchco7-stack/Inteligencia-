@@ -1,0 +1,73 @@
+
+######## NDX100 · entrada 9:30 NY · stop fijo 100 · cierre 15:55 · 754 días
+
+  Lado: compra · Ø por operación a 1R -0.032R · a 2R -0.001R
+    riesgo máx · RR máx | HISTÓRICO pasa (arranques) · días mediana | MONTE CARLO pasa
+     1.0%  ·   1R    |   1.3% (704) ·  107 días          |  20.8%
+     1.0%  ·   2R    |  42.3% (736) ·   82 días          |  33.6%
+     1.0%  ·   4R    |  35.5% (693) ·   75 días          |  37.6%
+     1.0%  ·   8R    |  32.5% (714) ·   77 días          |  37.7%
+     2.0%  ·   1R    |  18.9% (745) ·   31 días          |  25.9%
+     2.0%  ·   2R    |  32.5% (745) ·   19 días          |  33.8%
+     2.0%  ·   4R    |  38.3% (745) ·   19 días          |  34.4%
+     2.0%  ·   8R    |  38.4% (745) ·   18 días          |  35.1%
+     3.0%  ·   1R    |  25.8% (747) ·   15 días          |  29.4%
+     3.0%  ·   2R    |  34.0% (747) ·   11 días          |  34.6%
+     3.0%  ·   4R    |  34.3% (747) ·   10 días          |  34.1%
+     3.0%  ·   8R    |  34.4% (747) ·   10 días          |  34.5%
+     4.5%  ·   1R    |  27.5% (748) ·   10 días          |  28.5%
+     4.5%  ·   2R    |  31.6% (749) ·   10 días          |  32.9%
+     4.5%  ·   4R    |  31.1% (749) ·   10 días          |  33.7%
+     4.5%  ·   8R    |  31.1% (749) ·   10 días          |  33.7%
+
+  Lado: venta · Ø por operación a 1R -0.007R · a 2R +0.012R
+    riesgo máx · RR máx | HISTÓRICO pasa (arranques) · días mediana | MONTE CARLO pasa
+     1.0%  ·   1R    |   7.8% (615) ·  100 días          |  31.9%
+     1.0%  ·   2R    |  43.7% (671) ·   82 días          |  38.9%
+     1.0%  ·   4R    |  49.5% (740) ·   51 días          |  38.8%
+     1.0%  ·   8R    |  53.2% (740) ·   37 días          |  42.5%
+     2.0%  ·   1R    |  28.2% (738) ·   29 días          |  32.9%
+     2.0%  ·   2R    |  43.3% (736) ·   23 días          |  36.0%
+     2.0%  ·   4R    |  45.1% (749) ·   16 días          |  35.3%
+     2.0%  ·   8R    |  45.8% (749) ·   14 días          |  36.3%
+     3.0%  ·   1R    |  36.9% (743) ·   15 días          |  33.7%
+     3.0%  ·   2R    |  37.4% (745) ·   11 días          |  34.9%
+     3.0%  ·   4R    |  38.2% (746) ·   10 días          |  35.0%
+     3.0%  ·   8R    |  38.3% (746) ·   10 días          |  35.5%
+     4.5%  ·   1R    |  33.1% (747) ·   10 días          |  32.0%
+     4.5%  ·   2R    |  33.7% (748) ·   10 días          |  31.3%
+     4.5%  ·   4R    |  33.7% (748) ·   10 días          |  32.5%
+     4.5%  ·   8R    |  34.2% (748) ·   10 días          |  32.4%
+
+  Lado: moneda (lado al azar) · Ø por operación a 1R +0.020R · a 2R +0.064R
+    riesgo máx · RR máx | HISTÓRICO pasa (arranques) · días mediana | MONTE CARLO pasa
+     1.0%  ·   1R    |  46.0% (687) ·   69 días          |  45.6%
+     1.0%  ·   2R    |  65.3% (698) ·   55 días          |  55.5%
+     1.0%  ·   4R    |  59.4% (737) ·   40 días          |  50.6%
+     1.0%  ·   8R    |  60.2% (737) ·   37 días          |  54.7%
+     2.0%  ·   1R    |  43.9% (738) ·   25 días          |  39.0%
+     2.0%  ·   2R    |  47.1% (739) ·   18 días          |  42.2%
+     2.0%  ·   4R    |  41.5% (745) ·   13 días          |  42.0%
+     2.0%  ·   8R    |  42.1% (745) ·   12 días          |  43.8%
+     3.0%  ·   1R    |  40.1% (744) ·   13 días          |  37.0%
+     3.0%  ·   2R    |  38.0% (743) ·   10 días          |  39.9%
+     3.0%  ·   4R    |  37.3% (745) ·   10 días          |  40.5%
+     3.0%  ·   8R    |  38.1% (745) ·   10 días          |  40.9%
+     4.5%  ·   1R    |  37.2% (745) ·   10 días          |  34.8%
+     4.5%  ·   2R    |  35.3% (745) ·   10 días          |  37.6%
+     4.5%  ·   4R    |  37.3% (745) ·   10 días          |  37.3%
+     4.5%  ·   8R    |  37.4% (745) ·   10 días          |  37.6%
+
+  REFERENCIA moneda justa SIN costo (techo de cualquier plan sin ventaja):
+    riesgo 1.0% · RR máx 1: pasa 39.1%
+    riesgo 2.0% · RR máx 2: pasa 35.8%
+    riesgo 4.5% · RR máx 2: pasa 33.2%
+    riesgo 4.5% · RR máx 8: pasa 35.1%
+
+  VENTAJA NECESARIA (operación 1:1, costo 0.02R, mismo plan del bot):
+    ventaja +0.00R por operación (acierto 50.0%): riesgo 1% → pasa 20% · riesgo 2% → pasa 30% · riesgo 3% → pasa 31%
+    ventaja +0.05R por operación (acierto 52.5%): riesgo 1% → pasa 38% · riesgo 2% → pasa 36% · riesgo 3% → pasa 31%
+    ventaja +0.10R por operación (acierto 55.0%): riesgo 1% → pasa 71% · riesgo 2% → pasa 51% · riesgo 3% → pasa 49%
+    ventaja +0.15R por operación (acierto 57.5%): riesgo 1% → pasa 91% · riesgo 2% → pasa 66% · riesgo 3% → pasa 57%
+    ventaja +0.20R por operación (acierto 60.0%): riesgo 1% → pasa 95% · riesgo 2% → pasa 80% · riesgo 3% → pasa 64%
+    ventaja +0.30R por operación (acierto 65.0%): riesgo 1% → pasa 99% · riesgo 2% → pasa 90% · riesgo 3% → pasa 79%
