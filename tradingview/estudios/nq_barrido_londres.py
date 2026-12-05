@@ -14,8 +14,8 @@ Variantes (todas se reportan; la regla original es la marcada con ★):
   lado:      los dos ★ · solo compras · solo ventas
 Reglas conservadoras dentro de la vela de 1 minuto: stop y objetivo en el mismo minuto → STOP; en el minuto de la entrada solo cuenta el stop.
 Costo FundedNext NDX100: 1.5 puntos por operación. Stop mínimo 5 puntos (si el stop es más chico, no se opera). Cierra a las 16:00 NY.
-Uso: python3 nq_barrido_londres.py <carpeta_min>"""
-     o bien: python3 nq_barrido_londres.py NDX100_M1_....csv   (export M1 de MT5)
+Uso: python3 nq_barrido_londres.py <carpeta_min>
+     o bien: python3 nq_barrido_londres.py NDX100_M1_....csv   (export M1 de MT5)"""
 import sys, os, glob, lzma, struct, datetime, itertools
 import numpy as np
 from zoneinfo import ZoneInfo
