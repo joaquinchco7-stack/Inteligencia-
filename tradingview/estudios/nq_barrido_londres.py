@@ -15,6 +15,7 @@ Variantes (todas se reportan; la regla original es la marcada con ★):
 Reglas conservadoras dentro de la vela de 1 minuto: stop y objetivo en el mismo minuto → STOP; en el minuto de la entrada solo cuenta el stop.
 Costo FundedNext NDX100: 1.5 puntos por operación. Stop mínimo 5 puntos (si el stop es más chico, no se opera). Cierra a las 16:00 NY.
 Uso: python3 nq_barrido_londres.py <carpeta_min>"""
+     o bien: python3 nq_barrido_londres.py NDX100_M1_....csv   (export M1 de MT5)
 import sys, os, glob, lzma, struct, datetime, itertools
 import numpy as np
 from zoneinfo import ZoneInfo
@@ -35,8 +36,26 @@ def cargar_dia(f, fecha):
     ok = ~((vol == 0) & (o == c) & (o == l) & (o == h))
     return t[ok], o[ok], h[ok], l[ok], c[ok]
 
+def dias_csv(f):
+    """CSV M1 exportado de MT5 (FundedNext): hora del servidor = NY + 7 h todo el año."""
+    import pandas as pd
+    df = pd.read_csv(f, sep="\t")
+    df.columns = [c.strip("<>").lower() for c in df.columns]
+    ts = pd.to_datetime(df["date"] + " " + df["time"], format="%Y.%m.%d %H:%M:%S") - pd.Timedelta(hours=7)
+    mn = (ts.dt.hour * 60 + ts.dt.minute).to_numpy(); fe = ts.dt.date.to_numpy()
+    o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+    sel = (mn >= 120) & (mn < FIN)
+    out = {}
+    corte = np.flatnonzero(fe[1:] != fe[:-1]) + 1
+    for a, b in zip(np.r_[0, corte], np.r_[corte, len(fe)]):
+        s = sel[a:b]
+        if s.sum() < 600: continue
+        out[fe[a]] = (mn[a:b][s].astype(int), o[a:b][s], h[a:b][s], l[a:b][s], c[a:b][s])
+    return out
+
 def dias(carp):
     """Devuelve {fecha NY: (minuto NY desde 00:00, O, H, L, C)} con datos de 02:00 a 16:00 NY."""
+    if carp.lower().endswith(".csv"): return dias_csv(carp)
     out = {}
     for f in sorted(glob.glob(os.path.join(carp, "USATECHIDXUSD_*.bi5"))):
         fe = datetime.datetime.strptime(os.path.basename(f)[14:22], "%Y%m%d").date()
