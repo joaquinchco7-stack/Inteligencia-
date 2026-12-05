@@ -1,0 +1,47 @@
+fecha,tipo,comunicado_NY,conferencia,conferencia_NY,SEP,dia_semana,incluida_H3_principal,nota
+2018-01-31,programada,14:00,no,,no,Wed,si,
+2018-03-21,programada,14:00,si,14:30,si,Wed,si,
+2018-05-02,programada,14:00,no,,no,Wed,si,
+2018-06-13,programada,14:00,si,14:30,si,Wed,si,
+2018-08-01,programada,14:00,no,,no,Wed,si,
+2018-09-26,programada,14:00,si,14:30,si,Wed,si,
+2018-11-08,programada,14:00,no,,no,Thu,si,jueves
+2018-12-19,programada,14:00,si,14:30,si,Wed,si,
+2019-01-30,programada,14:00,si,14:30,no,Wed,si,
+2019-03-20,programada,14:00,si,14:30,si,Wed,si,
+2019-05-01,programada,14:00,si,14:30,no,Wed,si,
+2019-06-19,programada,14:00,si,14:30,si,Wed,si,
+2019-07-31,programada,14:00,si,14:30,no,Wed,si,
+2019-09-18,programada,14:00,si,14:30,si,Wed,si,
+2019-10-30,programada,14:00,si,14:30,no,Wed,si,
+2019-12-11,programada,14:00,si,14:30,si,Wed,si,
+2020-01-29,programada,14:00,si,14:30,no,Wed,si,
+2020-04-29,programada,14:00,si,14:30,no,Wed,si,
+2020-06-10,programada,14:00,si,14:30,si,Wed,si,
+2020-07-29,programada,14:00,si,14:30,no,Wed,si,
+2020-09-16,programada,14:00,si,14:30,si,Wed,si,
+2020-11-05,programada,14:00,si,14:30,no,Thu,si,jueves
+2020-12-16,programada,14:00,si,14:30,si,Wed,si,
+2021-01-27,programada,14:00,si,14:30,no,Wed,si,
+2021-03-17,programada,14:00,si,14:30,si,Wed,si,
+2021-04-28,programada,14:00,si,14:30,no,Wed,si,
+2021-06-16,programada,14:00,si,14:30,si,Wed,si,
+2021-07-28,programada,14:00,si,14:30,no,Wed,si,
+2021-09-22,programada,14:00,si,14:30,si,Wed,si,
+2021-11-03,programada,14:00,si,14:30,no,Wed,si,
+2021-12-15,programada,14:00,si,14:30,si,Wed,si,
+2022-01-26,programada,14:00,si,14:30,no,Wed,si,
+2022-03-16,programada,14:00,si,14:30,si,Wed,si,
+2022-05-04,programada,14:00,si,14:30,no,Wed,si,
+2022-06-15,programada,14:00,si,14:30,si,Wed,si,
+2022-07-27,programada,14:00,si,14:30,no,Wed,si,
+2022-09-21,programada,14:00,si,14:30,si,Wed,si,
+2022-11-02,programada,14:00,si,14:30,no,Wed,si,
+2022-12-14,programada,14:00,si,14:30,si,Wed,si,
+2019-10-11,NO programada,,,,,,no,llamada no programada del 4-oct; comunicado 11-oct
+2020-03-03,NO programada,,,,,,no,emergencia; comunicado a la mañana
+2020-03-15,NO programada,,,,,,no,emergencia domingo
+2020-03-19,NO programada,,,,,,no,voto por notación
+2020-03-23,NO programada,,,,,,no,voto por notación
+2020-03-31,NO programada,,,,,,no,voto por notación
+2020-08-27,NO programada,,,,,,no,voto por notación (marco de política)

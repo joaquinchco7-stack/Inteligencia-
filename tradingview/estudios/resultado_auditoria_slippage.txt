@@ -1,0 +1,42 @@
+Slippage por hueco en el stop (M1 FundedNext 2024–26). Supuesto del simulador: |N(0; 0,1R)| → media 0,080R, p95 0,196R, p99 0,258R
+
+XAUUSD  stop 3
+   todos      n= 30149 · con hueco  0.26% · media 0.0005R · p95 0.0000R · p99 0.0000R · máx 6.623R
+   noticias   n=  1154 · con hueco  0.52% · media 0.0085R · p95 0.0000R · p99 0.0000R · máx 6.623R
+   resto      n= 28995 · con hueco  0.25% · media 0.0002R · p95 0.0000R · p99 0.0000R · máx 1.660R
+XAUUSD  stop 12
+   todos      n= 16858 · con hueco  0.26% · media 0.0019R · p95 0.0000R · p99 0.0000R · máx 4.320R
+   noticias   n=   724 · con hueco  2.49% · media 0.0435R · p95 0.0000R · p99 1.7300R · máx 4.320R
+   resto      n= 16134 · con hueco  0.15% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 0.607R
+EURUSD  stop 0.0008
+   todos      n= 24241 · con hueco  0.66% · media 0.0015R · p95 0.0000R · p99 0.0000R · máx 2.500R
+   noticias   n=  1233 · con hueco  0.57% · media 0.0005R · p95 0.0000R · p99 0.0000R · máx 0.163R
+   resto      n= 23008 · con hueco  0.67% · media 0.0015R · p95 0.0000R · p99 0.0000R · máx 2.500R
+EURUSD  stop 0.0025
+   todos      n= 10400 · con hueco  0.35% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 0.272R
+   noticias   n=  1036 · con hueco  0.00% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.000R
+   resto      n=  9364 · con hueco  0.38% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 0.272R
+GBPUSD  stop 0.001
+   todos      n= 24339 · con hueco  0.62% · media 0.0017R · p95 0.0000R · p99 0.0000R · máx 3.330R
+   noticias   n=  1113 · con hueco  0.72% · media 0.0073R · p95 0.0000R · p99 0.0000R · máx 1.470R
+   resto      n= 23226 · con hueco  0.62% · media 0.0015R · p95 0.0000R · p99 0.0000R · máx 3.330R
+GBPUSD  stop 0.003
+   todos      n= 10626 · con hueco  0.53% · media 0.0007R · p95 0.0000R · p99 0.0000R · máx 0.557R
+   noticias   n=   916 · con hueco  1.09% · media 0.0031R · p95 0.0000R · p99 0.0907R · máx 0.423R
+   resto      n=  9710 · con hueco  0.47% · media 0.0005R · p95 0.0000R · p99 0.0000R · máx 0.557R
+NDX100  stop 25
+   todos      n= 30863 · con hueco  0.34% · media 0.0007R · p95 0.0000R · p99 0.0000R · máx 2.810R
+   noticias   n=  1163 · con hueco  2.06% · media 0.0167R · p95 0.0000R · p99 0.6194R · máx 2.810R
+   resto      n= 29700 · con hueco  0.27% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 1.024R
+NDX100  stop 100
+   todos      n= 17312 · con hueco  0.11% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.195R
+   noticias   n=   612 · con hueco  0.33% · media 0.0003R · p95 0.0000R · p99 0.0000R · máx 0.195R
+   resto      n= 16700 · con hueco  0.10% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.024R
+GER30   stop 20
+   todos      n= 27939 · con hueco  1.08% · media 0.0004R · p95 0.0000R · p99 0.0025R · máx 0.905R
+   noticias   n=   674 · con hueco  0.74% · media 0.0022R · p95 0.0000R · p99 0.0000R · máx 0.757R
+   resto      n= 27265 · con hueco  1.09% · media 0.0003R · p95 0.0000R · p99 0.0030R · máx 0.905R
+GER30   stop 80
+   todos      n= 13021 · con hueco  0.80% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 0.087R
+   noticias   n=   373 · con hueco  0.00% · media 0.0000R · p95 0.0000R · p99 0.0000R · máx 0.000R
+   resto      n= 12648 · con hueco  0.82% · media 0.0001R · p95 0.0000R · p99 0.0000R · máx 0.087R
