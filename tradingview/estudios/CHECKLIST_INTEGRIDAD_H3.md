@@ -13,11 +13,12 @@ Estado: **H3 NO AUTORIZADA TODAVÍA.** Puntos 1–16 en OK. Falta solo el 17: au
 | 7 | Hora de NY por fecha (zoneinfo, con horario de verano), sin desfase fijo | scripts D6 | OK |
 | 8 | Calibración FundedNext 2024 completa: 44 días, informe definitivo | sección 4.2 del informe D6; `auditoria_m1/cobertura_d6_m1/calibracion_44dias/` | OK (44/44; reloj 44/44 incl. NY+7) |
 | 9 | Si la calibración completa cambia la aptitud, impacto documentado | sección 4.2 "Impacto respecto del preliminar" | OK: coincidencia ±0,15 baja a 73 % por un desplazamiento de nivel casi constante (jul–dic); no cambia la aptitud; H3 se mide dentro de un solo feed |
-| 10 | Costos de la v1: spread real del minuto de entrada (ask − bid), comisión de 0,06 USD y slippage de estrés de +0,10R en el stop, todos informados por separado | aclaración 3 (D.5) | OK (definido) |
+| 10 | Costos: ejecución BID/ASK (spread incluido una sola vez), comisión 0,06 USD/oz ida y vuelta sobre la cantidad del 1 %, escenarios de slippage A/B/C1/C2; veredicto en B (costo v1); descomposición bruto MID − spread − hueco = ejecutable | aclaración 4 (B, C); `test_correr_h3_v2.py` 29/29 | OK (escenario del veredicto pendiente de confirmación) |
 | 11 | Riesgo del 1 % y sin cambios en entradas, stops, objetivos ni horarios | v1 y aclaración 3 (D.6) | OK |
 | 12 | Corrección múltiple: familia de 5 hipótesis. Si solo corre H3, se usa p < 0,01, informado como **Bonferroni conservador** y no como Holm completo | confirmación de JARVIS | OK |
 | 13 | Se informan todos los eventos (también los negativos y los que no tienen operación) | aclaración 3 (D.7) | OK (definido) |
 | 14 | Potencia recalculada con el N efectivo y el σ observado. Un resultado nulo no descarta efectos menores que el MDE (alrededor de 0,51R) | aclaración 3 (D.8–9) | OK (definido) |
-| 15 | Script de H3 escrito y registrado con hash **antes** de correrlo, con salida de todos los eventos | `auditoria_h3/correr_h3.py` sha256 `5a120bd3…`; `REGISTRO_PREREGISTROS.txt` | OK (solo probado con precios sintéticos) |
-| 16 | Holdout 2025+ sin tocar: el script filtra 2018–2022 y falla si encuentra datos de 2025 o posteriores | `correr_h3.py`, función `leer` (probado: corta con una fecha 2025) | OK |
-| 17 | Autorización escrita de JARVIS para ejecutar | — | **PENDIENTE** |
+| 15 | Script de H3 escrito y registrado con hash **antes** de correrlo, con salida de todos los eventos | **`auditoria_h3/correr_h3_v2.py` sha256 `4e4183be…`** (v1 `5a120bd3…` archivada intacta); `REGISTRO_PREREGISTROS.txt` | OK (solo probado con precios sintéticos) |
+| 16 | Holdout 2025+ sin tocar: el script falla con cualquier fecha fuera de 2018–2022 | `correr_h3_v2.py`, `control_holdout` (prueba unitaria: corta con 2017-12-31, 2023-01-02 y 2025-01-02, y antes de abrir un archivo de 2025) | OK |
+| 18 | Supuestos de la permutación por inversión de signo (simetría bajo H0, independencia) documentados; p original y Bonferroni conservador α = 0,01; DSR complementario | aclaración 4 (D); docstring de `correr_h3_v2.py` | OK |
+| 17 | Autorización escrita de JARVIS para ejecutar `correr_h3_v2.py` una vez | — | **PENDIENTE** |
