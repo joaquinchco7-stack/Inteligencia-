@@ -1,0 +1,86 @@
+H3 FOMC (script v4) · generado 2026-12-06 13:48 UTC · Dukascopy M1 BID/ASK · 2018–2022 · holdout 2025+ sin tocar
+Veredicto con el escenario B (fijado antes de correr). A, C1 y C2: informativos.
+
+== PRINCIPAL (N = 39, regla literal v1) ==  reuniones 39 · operaciones 39 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.1416 − spread 0.2494 − hueco observado +0.0000 = ejecutable -0.1078 · comisión 0.0431 (×2 sería 0.0862)
+   salidas: {'objetivo': 17, 'stop': 21, 'tiempo': 1} · spread entrada mediano 0.354 USD · R_usd mediano 1.817
+   [A] estrés 0.0000 · R neto medio por reunión (N 39, NO TRADE = 0) -0.1509 · σ 0.9977 · t -0.94 · p perm. 0.82043 (Bonferroni conservador α 0.01) · DSR 0.003 (complementario) · (informativo)
+   [B] estrés 0.0538 · R neto medio por reunión (N 39, NO TRADE = 0) -0.2048 · σ 1.0474 · t -1.22 · p perm. 0.88313 (Bonferroni conservador α 0.01) · DSR 0.001 (complementario) · (VEREDICTO)
+       subperíodo 2018–19: reuniones 16 · operaciones 16 · media por reunión -0.4339 · positivo: no
+       subperíodo 2020: reuniones 7 · operaciones 7 · media por reunión -0.2557 · positivo: no
+       subperíodo 2021–22: reuniones 16 · operaciones 16 · media por reunión +0.0466 · positivo: sí
+       sin las 5 mejores -0.3807 · MDE 80 % (α 0,01, σ obs.) 0.531R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+       VEREDICTO v1 (escenario B): NO APRUEBA
+   [C1] estrés 0.0506 · R neto medio por reunión (N 39, NO TRADE = 0) -0.2015 · σ 1.0444 · t -1.21 · p perm. 0.88077 (Bonferroni conservador α 0.01) · DSR 0.001 (complementario) · (informativo)
+   [C2] estrés 0.2025 · R neto medio por reunión (N 39, NO TRADE = 0) -0.3534 · σ 1.1847 · t -1.86 · p perm. 0.96466 (Bonferroni conservador α 0.01) · DSR 0.000 (complementario) · (informativo)
+
+== SENSIBILIDAD N = 35 (con conferencia) — no reemplaza al principal ==  reuniones 35 · operaciones 35 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.0811 − spread 0.2584 − hueco observado +0.0000 = ejecutable -0.1773 · comisión 0.0436 (×2 sería 0.0872)
+   salidas: {'objetivo': 14, 'stop': 20, 'tiempo': 1} · spread entrada mediano 0.364 USD · R_usd mediano 1.824
+   [A] estrés 0.0000 · R neto medio por reunión (N 35, NO TRADE = 0) -0.2209 · σ 0.9875 · t -1.32 · p perm. 0.89751 (Bonferroni conservador α 0.01) · DSR 0.001 (complementario) · (informativo)
+   [B] estrés 0.0571 · R neto medio por reunión (N 35, NO TRADE = 0) -0.2781 · σ 1.0367 · t -1.59 · p perm. 0.94050 (Bonferroni conservador α 0.01) · DSR 0.000 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 12 · operaciones 12 · media por reunión -0.7240 · positivo: no
+       subperíodo 2020: reuniones 7 · operaciones 7 · media por reunión -0.2557 · positivo: no
+       subperíodo 2021–22: reuniones 16 · operaciones 16 · media por reunión +0.0466 · positivo: sí
+       sin las 5 mejores -0.4896 · MDE 80 % (α 0,01, σ obs.) 0.555R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+   [C1] estrés 0.0537 · R neto medio por reunión (N 35, NO TRADE = 0) -0.2746 · σ 1.0337 · t -1.57 · p perm. 0.93754 (Bonferroni conservador α 0.01) · DSR 0.000 (complementario) · (informativo)
+   [C2] estrés 0.2149 · R neto medio por reunión (N 35, NO TRADE = 0) -0.4358 · σ 1.1730 · t -2.20 · p perm. 0.98178 (Bonferroni conservador α 0.01) · DSR 0.000 (complementario) · (informativo)
+
+== SENSIBILIDAD entrada 14:45 ==  reuniones 39 · operaciones 27 · NO TRADE (0R) 12 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.1199 − spread 0.1002 − hueco observado +0.0000 = ejecutable +0.0196 · comisión 0.0182 (×2 sería 0.0363)
+   salidas: {'objetivo': 8, 'stop': 9, 'tiempo': 10} · spread entrada mediano 0.348 USD · R_usd mediano 4.469
+   [B] estrés 0.0333 · R neto medio por reunión (N 39, NO TRADE = 0) -0.0221 · σ 0.7595 · t -0.18 · p perm. 0.57068 (Bonferroni conservador α 0.01) · DSR 0.021 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 16 · operaciones 12 · media por reunión -0.1924 · positivo: no
+       subperíodo 2020: reuniones 7 · operaciones 4 · media por reunión +0.5238 · positivo: no
+       subperíodo 2021–22: reuniones 16 · operaciones 11 · media por reunión -0.0905 · positivo: no
+       sin las 5 mejores -0.1711 · MDE 80 % (α 0,01, σ obs.) 0.385R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+== SENSIBILIDAD objetivo 0,5R ==  reuniones 39 · operaciones 39 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.0566 − spread 0.2489 − hueco observado +0.0000 = ejecutable -0.1923 · comisión 0.0431 (×2 sería 0.0862)
+   salidas: {'objetivo': 21, 'stop': 18, 'tiempo': 0} · spread entrada mediano 0.354 USD · R_usd mediano 1.817
+   [B] estrés 0.0462 · R neto medio por reunión (N 39, NO TRADE = 0) -0.2815 · σ 0.8167 · t -2.15 · p perm. 0.98089 (Bonferroni conservador α 0.01) · DSR 0.000 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 16 · operaciones 16 · media por reunión -0.4460 · positivo: no
+       subperíodo 2020: reuniones 7 · operaciones 7 · media por reunión -0.2414 · positivo: no
+       subperíodo 2021–22: reuniones 16 · operaciones 16 · media por reunión -0.1346 · positivo: no
+       sin las 5 mejores -0.3954 · MDE 80 % (α 0,01, σ obs.) 0.414R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+== DESGLOSE DESCRIPTIVO con SEP ==  reuniones 19 · operaciones 19 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.0338 − spread 0.1499 − hueco observado +0.0000 = ejecutable -0.1161 · comisión 0.0275 (×2 sería 0.0550)
+   salidas: {'objetivo': 8, 'stop': 10, 'tiempo': 1} · spread entrada mediano 0.364 USD · R_usd mediano 3.743
+   [B] estrés 0.0526 · R neto medio por reunión (N 19, NO TRADE = 0) -0.1962 · σ 1.0527 · t -0.81 · p perm. 0.77083 (Bonferroni conservador α 0.01) · DSR 0.004 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 8 · operaciones 8 · media por reunión -0.7706 · positivo: no
+       subperíodo 2020: reuniones 3 · operaciones 3 · media por reunión +0.2847 · positivo: no
+       subperíodo 2021–22: reuniones 8 · operaciones 8 · media por reunión +0.1978 · positivo: no
+       sin las 5 mejores -0.6199 · MDE 80 % (α 0,01, σ obs.) 0.765R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+== DESGLOSE DESCRIPTIVO sin SEP ==  reuniones 20 · operaciones 20 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.2440 − spread 0.3440 − hueco observado +0.0000 = ejecutable -0.1000 · comisión 0.0579 (×2 sería 0.1158)
+   salidas: {'objetivo': 9, 'stop': 11, 'tiempo': 0} · spread entrada mediano 0.349 USD · R_usd mediano 1.257
+   [B] estrés 0.0550 · R neto medio por reunión (N 20, NO TRADE = 0) -0.2129 · σ 1.0696 · t -0.89 · p perm. 0.81260 (Bonferroni conservador α 0.01) · DSR 0.003 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 8 · operaciones 8 · media por reunión -0.0972 · positivo: no
+       subperíodo 2020: reuniones 4 · operaciones 4 · media por reunión -0.6610 · positivo: no
+       subperíodo 2021–22: reuniones 8 · operaciones 8 · media por reunión -0.1046 · positivo: no
+       sin las 5 mejores -0.6079 · MDE 80 % (α 0,01, σ obs.) 0.758R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+== DESGLOSE DESCRIPTIVO 2020 ==  reuniones 7 · operaciones 7 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID +0.1997 − spread 0.3425 − hueco observado +0.0000 = ejecutable -0.1429 · comisión 0.0557 (×2 sería 0.1115)
+   salidas: {'objetivo': 3, 'stop': 4, 'tiempo': 0} · spread entrada mediano 0.447 USD · R_usd mediano 1.824
+   [B] estrés 0.0571 · R neto medio por reunión (N 7, NO TRADE = 0) -0.2557 · σ 1.0981 · t -0.62 · p perm. 0.77271 (Bonferroni conservador α 0.01) · DSR 0.008 (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 0 · operaciones 0 · media por reunión +nan · positivo: no
+       subperíodo 2020: reuniones 7 · operaciones 7 · media por reunión -0.2557 · positivo: no
+       subperíodo 2021–22: reuniones 0 · operaciones 0 · media por reunión +nan · positivo: no
+       sin las 5 mejores -1.1445 · MDE 80 % (α 0,01, σ obs.) 1.315R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+== DESGLOSE DESCRIPTIVO jueves ==  reuniones 2 · operaciones 2 · NO TRADE (0R) 0 · no evaluables 0
+   DESCOMPOSICIÓN (media en R): bruto MID -0.7321 − spread 0.2679 − hueco observado +0.0000 = ejecutable -1.0000 · comisión 0.0474 (×2 sería 0.0947)
+   salidas: {'objetivo': 0, 'stop': 2, 'tiempo': 0} · spread entrada mediano 0.344 USD · R_usd mediano 1.310
+   [B] estrés 0.1000 · R neto medio por reunión (N 2, NO TRADE = 0) -1.1474 · σ 0.0121 · t -133.93 · p perm. 1.00000 (Bonferroni conservador α 0.01) · DSR nan (complementario) · (informativo)
+       subperíodo 2018–19: reuniones 1 · operaciones 1 · media por reunión -1.1388 · positivo: no
+       subperíodo 2020: reuniones 1 · operaciones 1 · media por reunión -1.1559 · positivo: no
+       subperíodo 2021–22: reuniones 0 · operaciones 0 · media por reunión +nan · positivo: no
+       sin las 5 mejores +nan · MDE 80 % (α 0,01, σ obs.) 0.027R · criterios {'media_ge_005': False, 'p_lt_001': False, 'dsr_gt_095': False, 'subperiodos_2de3': False, 'sin5_positiva': False}
+
+DATOS LEÍDOS: 78 archivos · sha256 combinado (nombre:hash ordenados) cae9fbe71ae01baacc9f7de503bfeb36401aee7ae2e6571ef6ac244703aa3586
+
+Todos los eventos, uno por uno (incluidos los NO TRADE): h3_eventos_principal.csv y los de cada sensibilidad.
+FIN

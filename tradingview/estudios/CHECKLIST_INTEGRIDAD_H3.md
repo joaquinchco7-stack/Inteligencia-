@@ -1,6 +1,6 @@
 # Checklist de integridad previo a correr H3
 
-Estado: **H3 NO AUTORIZADA TODAVÍA.** Puntos 1–16 en OK. Falta solo el 17: autorización escrita de JARVIS. No se calculó ninguna señal de H3.
+Estado: **H3 EJECUTADA UNA VEZ** (v4, autorizada). Veredicto con escenario B: **NO APRUEBA**. Ver `auditoria_h3/resultado_h3_v4/`.
 
 | # | Verificación | Evidencia | Estado |
 |---|---|---|---|
@@ -21,4 +21,4 @@ Estado: **H3 NO AUTORIZADA TODAVÍA.** Puntos 1–16 en OK. Falta solo el 17: au
 | 15 | Script de H3 escrito y registrado con hash **antes** de correrlo, con salida de todos los eventos | **`auditoria_h3/correr_h3_v3.py` sha256 `f5117566…`** (v1 `5a120bd3…` y v2 `4e4183be…` archivadas intactas; v2 nunca ejecutada); NO TRADE = 0R en el denominador de 39; `test_correr_h3_v3.py` 32/32 | OK (solo probado con precios sintéticos) |
 | 16 | Holdout 2025+ sin tocar: el script falla con cualquier fecha fuera de 2018–2022 | `correr_h3_v2.py`, `control_holdout` (prueba unitaria: corta con 2017-12-31, 2023-01-02 y 2025-01-02, y antes de abrir un archivo de 2025) | OK |
 | 18 | Supuestos de la permutación por inversión de signo (simetría bajo H0, independencia) documentados; p original y Bonferroni conservador α = 0,01; DSR complementario | aclaración 4 (D); docstring de `correr_h3_v2.py` | OK |
-| 17 | Autorización escrita de JARVIS para ejecutar el script una vez | Autorización formal de JARVIS para v2 (`4e4183be…`), recibida; **no se usó** porque v2 no cumplía su punto 2. Falta autorización para v3 (`f5117566…`) | **PENDIENTE** |
+| 17 | Autorización escrita de JARVIS para ejecutar el script una vez | Autorización formal de ejecución única de `correr_h3_v4.py` (`aecde0e2…`). Ejecutado una vez el 2026-12-06 13:48 UTC → `auditoria_h3/resultado_h3_v4/` | OK — EJECUTADO |
