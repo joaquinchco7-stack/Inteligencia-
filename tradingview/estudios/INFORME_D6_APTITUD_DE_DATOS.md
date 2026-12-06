@@ -1,6 +1,9 @@
 # Informe D6 — aptitud de datos (Mission 001, JARVIS ronda 5)
 
-Estado: **EN CURSO.** Las secciones 1 y 2 están cerradas. Las secciones 3 a 5 dependen de la descarga de Dukascopy.
+Estado: **BORRADOR COMPLETO.**
+- Secciones 1, 2 y 3: cerradas.
+- Sección 4: **preliminar.** La calibración FundedNext 2024 usa 16 de 44 días (2024-01-05 → 2024-05-15) porque el resto se sigue bajando. Se reemplaza con la corrida completa sin cambiar los criterios.
+- Sección 5: matriz por hipótesis.
 H1–H4 siguen **BLOQUEADAS**: no se calculó ninguna señal de precio, entrada ni resultado.
 
 ## 1. Consenso Forex Factory (FF)
@@ -158,4 +161,153 @@ Las expectativas de +0,03R y +0,05R son **supuestos**: ninguna hipótesis se cor
 - El reloj del cargador está pendiente de verificación.
 - 2024 es período de verificación secundaria, ya contaminado.
 
-<!-- SECCIONES 3-5: pendientes de la descarga -->
+## 3. Cobertura de Dukascopy M1 (fuente principal)
+
+Fuentes:
+- `auditoria_m1/cobertura_detallada.py`, sha256 `ee340a31…603c`, registrado antes de la corrida.
+- Salida en `auditoria_m1/cobertura_d6_m1/`: `resultado_cobertura_detallada_m1.txt`, `cobertura_por_evento.csv` y `cobertura_por_minuto.csv`.
+- `auditoria_m1/auditar_m1.py` v2, sha256 `23c9872a…`.
+- Datos: 314 de 314 archivos M1 (157 días de evento, BID y ASK por separado). Sin interpolación y sin rellenar con HistData.
+
+### 3.1 Por año
+
+Todos los días de evento tienen archivo BID y ASK, en todos los años de 2018 a 2022.
+
+### 3.2 Por hipótesis y ventana crítica
+
+Ventanas críticas, en hora de Nueva York:
+
+| Hipótesis | Ventana crítica | Ventana completa |
+|---|---|---|
+| H1/H2 | 08:29–08:36 | hasta 10:30 |
+| H4 | 07:30–08:36 | hasta 10:30 |
+| H3 | 13:59–14:31 | hasta 15:55 |
+
+Estados de cada evento:
+- **COMPLETO:** sin minutos faltantes.
+- **INCOMPLETO:** la ventana crítica está completa y faltan 5 minutos o menos fuera de ella.
+- **DESCARTADO:** falta el archivo, falta algún minuto de la ventana crítica, faltan más de 5 minutos fuera de ella, o el ask queda por debajo del bid.
+
+| Hipótesis | Todos los eventos (C / I / D) | Solo VERIFICADOS (C / I / D) |
+|---|---|---|
+| H1 CPI | 59 / 0 / 1 | **41 / 0 / 0** |
+| H2 NFP | 59 / 0 / 1 | **29 / 0 / 1** |
+| H4 | 118 / 0 / 2 | **70 / 0 / 1** |
+| H3 FOMC | **39 / 0 / 0** | no aplica |
+
+### 3.3 Minutos faltantes entre 08:29 y 08:35 ET
+
+Solo dos eventos. En los dos faltan BID y ASK en los 7 minutos: son minutos de relleno, con volumen 0 y precio plano.
+
+| Evento | Clase FF | Efecto |
+|---|---|---|
+| CPI 2020-04-10 | FALTANTE | Ya estaba excluido; no cambia nada. |
+| NFP 2021-04-02 | VERIFICADO | Se pierde. Tenía señal: 916K contra 652K. **El N efectivo de H2 baja de 23 a 22; el de 2021–22, de 19 a 18.** |
+
+Toda la ventana crítica de H4 (07:30–08:36) falta en esos mismos dos días, así que H4 también los pierde.
+
+### 3.4 BID y ASK por separado
+
+- Sin minutos ausentes, sin registro, en ningún lado.
+- Hay minutos de relleno (volumen 0) en la misma cantidad en BID y en ASK: 121 en H1, 121 en H2, 360 en H4 y 0 en H3. Vienen de los dos días de 3.3.
+- Ask ≥ bid en todos los minutos de las ventanas críticas.
+
+### 3.5 Por minuto
+
+- CPI/NFP: los minutos −1 a +119 tienen dato real en 118 de 120 eventos, tanto en BID como en ASK.
+- FOMC: 39 de 39 en todos los minutos.
+- Detalle minuto a minuto: `cobertura_por_minuto.csv`.
+
+### 3.6 Ticks (separados de M1)
+
+Solo hay ventana crítica con ticks completos en 4 eventos de H1, 5 de H2 y 6 de H4. H3 no tiene ninguno.
+
+- Con M1 alcanza para la cobertura de las ventanas.
+- No alcanza para saber el orden del stop y el objetivo dentro de un mismo minuto. Se aplica la regla conservadora de la auditoría v2: si los dos caen en el mismo minuto, cuenta el stop (estado "APTA CON MARCA").
+- En `auditar_m1.py` v2:
+  - CPI: 3 APTA, 56 APTA CON MARCA, 1 NO APTA.
+  - NFP: 3 APTA, 56 APTA CON MARCA, 1 NO APTA.
+  - FOMC: 0 APTA, 39 APTA CON MARCA.
+- En los 6 eventos con ticks del minuto del dato:
+  - el mayor salto entre ticks consecutivos tiene una mediana de 3,18 USD y un máximo de 4,62;
+  - el mayor spread por tick tiene una mediana de 1,07 USD.
+
+### 3.7 Spreads y reloj
+
+- **Spread mediano por año:** 0,23 (2018), 0,30 (2019), 0,40 (2020), 0,37 (2021) y 0,37 USD (2022).
+- **Spread máximo en los 5 minutos del dato:** mediana de 0,27 a 0,53 USD; el peor caso es 1,76 USD (2020).
+- **Reloj:** el minuto de mayor rango cae en el minuto exacto del dato en 117 de 159 ventanas, y en +1 a +3 minutos en 26 más. No hay señales de desfase sistemático.
+
+## 4. HistData (control independiente) y calibración contra FundedNext 2024
+
+### 4.1 HistData: control independiente, nunca fusionado
+
+- **Zona horaria:** HistData no está en EST fija, como dice su documentación, sino en hora de Nueva York con horario de verano.
+  - En verano coincide con Dukascopy en el 88,9 % de los minutos con esa zona, contra 15,4 % con EST fija.
+  - Hay 11 días de evento, todos en las semanas de cambio de hora de marzo y noviembre, con 1 hora de desfase. Esos días son NO APTA.
+- **Integridad:**
+  - 1.768.891 filas.
+  - 240 duplicados y 4 fuera de orden, todos en los cambios de hora de octubre.
+  - 0 velas OHLC inconsistentes.
+- **Contra Dukascopy, BID con BID en el mismo minuto:**
+  - diferencia de cierre mediana 0,000 USD;
+  - correlación de las variaciones de 1 minuto: mediana 1,000;
+  - el peor p99, de 27 USD, corresponde a los días desfasados.
+- **Aptitud:** 145 ventanas APTA y 14 NO APTA. HistData solo tiene BID, sin spread.
+- **Qué sirve:** HistData confirma, de forma independiente, los precios y el reloj de Dukascopy en las ventanas de evento. No sirve para el spread ni para la ejecución.
+
+### 4.2 Calibración Dukascopy contra FundedNext 2024 (PRELIMINAR: 16 de 44 días)
+
+Fuentes:
+- `cobertura_detallada.py`, sección 8 → `calibracion_fundednext_2024.csv`.
+- `auditar_m1.py` v2, sección 8.
+
+Solo se lee 2024; nada de 2025 en adelante.
+
+| Aspecto | Resultado (16 días: 11 de evento y 5 de control) |
+|---|---|
+| **Reloj** | El desfase hallado coincide con el supuesto del cargador (servidor = NY+6) en **16 de 16** días, incluido el cambio de hora de EE. UU. del 10 de marzo. El paso a NY+7 desde el 2024-07-07 **todavía no está verificado**: no hay días de julio a diciembre en la muestra. |
+| **Precio** | Los cierres coinciden dentro de ±0,15 USD en el 97,9 % de los minutos (mediana; el peor día, 90,2 %). Diferencia mediana 0,069 USD, p99 típico 0,20 y peor p99 0,26. |
+| **Cobertura (07:30–16:00 NY)** | 0 minutos que estén en una sola de las dos fuentes. |
+| **Evento** | El minuto de mayor rango coincide en 11 de 11 eventos, y el signo del impulso 08:30→08:34 o 14:00→14:29, también en 11 de 11. La correlación de 1 minuto tiene mediana 0,998. El rango del minuto del dato en FundedNext es el 0,95 del de Dukascopy (mediana; va de 0,78 a 1,03). |
+| **Spread** | Mediano: Dukascopy 0,33 USD contra FundedNext 0,18. Máximo en los 5 minutos del dato: 0,45 contra 0,22 (CPI/NFP) y 0,51 contra 0,23 (FOMC). |
+
+**Qué conclusiones valen y cuáles no:**
+- **Válido:**
+  - los precios y el reloj de Dukascopy representan bien lo que veía el feed de FundedNext en 2024, minuto a minuto;
+  - el comportamiento en eventos (cuándo y hacia dónde se mueve el precio) es el mismo en las dos fuentes.
+- **Válido con cuidado:**
+  - el spread de Dukascopy es mayor que el que informa FundedNext, así que usarlo es **conservador**;
+  - pero la columna de spread del export de MT5 no se mide igual que ask − bid al cierre de cada minuto, así que la comparación no es uno a uno.
+- **No válido:**
+  - **no se puede afirmar que Dukascopy reproduzca la ejecución de FundedNext:** slippage dentro del minuto, rechazos y recotizaciones. Ninguna de las dos fuentes M1 lo mide, y hace falta el historial de órdenes de la cuenta;
+  - tampoco se puede extrapolar a 2018–22 que el feed de FundedNext se haya parecido a Dukascopy esos años, porque FundedNext solo tiene datos desde 2024.
+- **Limitación del script:** `auditar_m1.py` v2 imprime "NY+-4" en su sección 8. Es un error cosmético de signo en la etiqueta; el desfase UTC que informa es correcto. No se modifica porque el script está registrado. La verificación vale por `cobertura_detallada.py`, que tiene el signo corregido antes de registrarse.
+
+## 5. Matriz de decisión por hipótesis
+
+No se corrió ninguna hipótesis ni se cambió ningún umbral, stop, objetivo o riesgo. **H1–H4 siguen BLOQUEADAS** hasta que JARVIS revise esta matriz.
+
+| | H1 (CPI) | H2 (NFP) | H3 (FOMC) | H4 (compresión previa) |
+|---|---|---|---|---|
+| **Eventos válidos** | 41 VERIFICADOS completos; **28 con señal** | 29 VERIFICADOS completos; **22 con señal** | **39 de 39** completos (no depende del consenso) | (a) unos 43 con señal, todos de 2020–22 · (b) unos 24, todos de 2021–22 |
+| **Descartados** | 14 DISCREPANCIA y 35 FALTANTE de FF (compartidos con H2). Ninguno por datos de precio. | NFP 2021-04-02 (hueco en los datos) | ninguno | CPI 2020-04-10 y NFP 2021-04-02 (huecos), más los excluidos del consenso en la lectura (b) |
+| **Cobertura de la ventana crítica** | 100 % de los VERIFICADOS | 29 de 30 | 100 % | 70 de 71 VERIFICADOS |
+| **Ticks** | 4 de 60 eventos | 5 de 60 | 0 de 39 | 6 de 120 |
+| **Potencia (σ = 1R; α = 0,01)** | MDE 0,60R · 4 % para +0,10R | MDE 0,68R · 3 % para +0,10R | MDE 0,51R · 4 % para +0,10R | El contraste necesita una diferencia de alrededor de 1,0R con N = 40 |
+| **Sesgos posibles** | Muestra concentrada en 2021–22 (régimen de inflación alta). Exclusión no aleatoria en el tiempo. | Igual que H1, y además las sorpresas verificadas son algo mayores (p = 0,055). | Ninguno por consenso. 8 reuniones por año. | Igual que H1/H2. La lectura (a) mezcla eventos verificados y no verificados en la referencia. |
+| **Limitaciones de ejecución** | Sin ticks: regla del stop primero. Slippage dentro del minuto no medido. Spread de Dukascopy mayor que el de FundedNext. | igual | igual, y además el spread del minuto 14:00 es el más alto | igual |
+| **Criterio v1 de subperíodos** | **Imposible:** 5 y 6 operaciones en 2018–19 y 2020, menos de 10, así que cuentan como no positivos | **Imposible:** 2 y 2 | Posible: de 7 a 8 por año | Depende de la lectura; en la (b) no hay 2018–20 |
+| **ESTADO** | **NO TESTEABLE** como prueba de aprobación; solo descriptivo | **NO TESTEABLE** como prueba de aprobación; solo descriptivo | **TESTEABLE CON LIMITACIONES** | **TESTEABLE CON LIMITACIONES**, sujeto a la decisión de JARVIS sobre "válido" (a/b) y sobre bajar 2016–17; en la lectura (b) tendría potencia casi nula |
+
+**Notas:**
+- Los conteos exactos de H4 se recalculan en la versión final, con los descartes de 3.3 aplicados a la referencia de 20 eventos anteriores. Cambian como mucho en 1 o 2 eventos.
+- Los estados NO TESTEABLE de H1 y H2 se deben a la **muestra verificable**, no a los datos de precio: los precios son aptos.
+- No se propone cambiar el criterio. Cualquier cambio iría en una versión nueva del preregistro, con su hash y decidida antes de mirar resultados.
+- **Decisiones pendientes de JARVIS:**
+  1. Lectura (a) o (b) de "válido" para la referencia de H4.
+  2. Si se bajan 2016–17 de Dukascopy, solo como referencia previa.
+  3. Si H1 y H2 se corren solo como análisis descriptivo, o se archivan.
+  4. Si H3 se habilita como única hipótesis principal testeable, con las limitaciones declaradas.
+- **Distinción clave:** todo esto es avance de infraestructura y de aptitud de datos. **No es evidencia de ventaja estadística.**
+

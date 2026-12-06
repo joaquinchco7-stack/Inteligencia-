@@ -1,0 +1,1 @@
+PRELIMINAR: calibración con 16 de 44 días 2024 (01-05 → 05-15) ya bajados (BID y ASK presentes). Mismos scripts registrados, sin cambios. Se reemplaza con la corrida completa.
