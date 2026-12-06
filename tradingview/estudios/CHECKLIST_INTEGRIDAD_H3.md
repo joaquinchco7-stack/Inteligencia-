@@ -1,6 +1,6 @@
-# Checklist de integridad previo a correr H3 (borrador)
+# Checklist de integridad previo a correr H3
 
-Estado: **H3 NO AUTORIZADA TODAVÍA.** Este checklist tiene que quedar completo y aprobado por JARVIS antes de calcular cualquier señal.
+Estado: **H3 NO AUTORIZADA TODAVÍA.** Puntos 1–16 en OK. Falta solo el 17: autorización escrita de JARVIS. No se calculó ninguna señal de H3.
 
 | # | Verificación | Evidencia | Estado |
 |---|---|---|---|
@@ -11,13 +11,13 @@ Estado: **H3 NO AUTORIZADA TODAVÍA.** Este checklist tiene que quedar completo 
 | 5 | Datos M1 de Dukascopy completos en la ventana 13:59–15:55, BID y ASK, en 39 de 39 reuniones | `auditoria_m1/cobertura_d6_m1/` (cobertura_detallada.py `ee340a31…`) | OK |
 | 6 | Sin ticks en H3 (0 de 39): regla del stop primero cuando stop y objetivo caen en el mismo minuto | aclaración 3 (D.4); auditar_m1 v2: 39 APTA CON MARCA | OK (limitación declarada) |
 | 7 | Hora de NY por fecha (zoneinfo, con horario de verano), sin desfase fijo | scripts D6 | OK |
-| 8 | Calibración FundedNext 2024 completa: 44 días, informe definitivo | sección 4 del informe D6 | **PENDIENTE** (preliminar con 16/44) |
-| 9 | Si la calibración completa cambia la aptitud, impacto documentado | — | PENDIENTE (depende del 8) |
+| 8 | Calibración FundedNext 2024 completa: 44 días, informe definitivo | sección 4.2 del informe D6; `auditoria_m1/cobertura_d6_m1/calibracion_44dias/` | OK (44/44; reloj 44/44 incl. NY+7) |
+| 9 | Si la calibración completa cambia la aptitud, impacto documentado | sección 4.2 "Impacto respecto del preliminar" | OK: coincidencia ±0,15 baja a 73 % por un desplazamiento de nivel casi constante (jul–dic); no cambia la aptitud; H3 se mide dentro de un solo feed |
 | 10 | Costos de la v1: spread real del minuto de entrada (ask − bid), comisión de 0,06 USD y slippage de estrés de +0,10R en el stop, todos informados por separado | aclaración 3 (D.5) | OK (definido) |
 | 11 | Riesgo del 1 % y sin cambios en entradas, stops, objetivos ni horarios | v1 y aclaración 3 (D.6) | OK |
 | 12 | Corrección múltiple: familia de 5 hipótesis. Si solo corre H3, se usa p < 0,01, informado como **Bonferroni conservador** y no como Holm completo | confirmación de JARVIS | OK |
 | 13 | Se informan todos los eventos (también los negativos y los que no tienen operación) | aclaración 3 (D.7) | OK (definido) |
 | 14 | Potencia recalculada con el N efectivo y el σ observado. Un resultado nulo no descarta efectos menores que el MDE (alrededor de 0,51R) | aclaración 3 (D.8–9) | OK (definido) |
-| 15 | Script de H3 escrito y registrado con hash **antes** de correrlo, con salida de todos los eventos | — | **PENDIENTE** |
-| 16 | Holdout 2025+ sin tocar: el script filtra 2018–2022 y falla si encuentra datos de 2025 o posteriores | — | PENDIENTE (en el script del 15) |
+| 15 | Script de H3 escrito y registrado con hash **antes** de correrlo, con salida de todos los eventos | `auditoria_h3/correr_h3.py` sha256 `5a120bd3…`; `REGISTRO_PREREGISTROS.txt` | OK (solo probado con precios sintéticos) |
+| 16 | Holdout 2025+ sin tocar: el script filtra 2018–2022 y falla si encuentra datos de 2025 o posteriores | `correr_h3.py`, función `leer` (probado: corta con una fecha 2025) | OK |
 | 17 | Autorización escrita de JARVIS para ejecutar | — | **PENDIENTE** |

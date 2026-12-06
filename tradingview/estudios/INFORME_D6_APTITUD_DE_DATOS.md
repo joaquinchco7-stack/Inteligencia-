@@ -1,8 +1,8 @@
 # Informe D6 — aptitud de datos (Mission 001, JARVIS ronda 5)
 
-Estado: **BORRADOR COMPLETO.**
+Estado: **DEFINITIVO** (pendiente de revisión de JARVIS).
 - Secciones 1, 2 y 3: cerradas.
-- Sección 4: **preliminar.** La calibración FundedNext 2024 usa 16 de 44 días (2024-01-05 → 2024-05-15) porque el resto se sigue bajando. Se reemplaza con la corrida completa sin cambiar los criterios.
+- Sección 4: **definitiva** (calibración FundedNext 2024 completa, 44 de 44 días).
 - Sección 5: matriz por hipótesis.
 H1–H4 siguen **BLOQUEADAS**: no se calculó ninguna señal de precio, entrada ni resultado.
 
@@ -256,32 +256,35 @@ Solo hay ventana crítica con ticks completos en 4 eventos de H1, 5 de H2 y 6 de
 - **Aptitud:** 145 ventanas APTA y 14 NO APTA. HistData solo tiene BID, sin spread.
 - **Qué sirve:** HistData confirma, de forma independiente, los precios y el reloj de Dukascopy en las ventanas de evento. No sirve para el spread ni para la ejecución.
 
-### 4.2 Calibración Dukascopy contra FundedNext 2024 (PRELIMINAR: 16 de 44 días)
+### 4.2 Calibración Dukascopy contra FundedNext 2024 (DEFINITIVA: 44 de 44 días)
 
-Fuentes:
-- `cobertura_detallada.py`, sección 8 → `calibracion_fundednext_2024.csv`.
-- `auditar_m1.py` v2, sección 8.
+Fuentes (scripts registrados, sin cambios): `cobertura_detallada.py` sección 8 y `auditar_m1.py` v2 sección 8 → `auditoria_m1/cobertura_d6_m1/calibracion_44dias/`. Solo se lee 2024; nada de 2025 en adelante. Las secciones 1–7 de la cobertura dieron idénticas a la corrida anterior: la calibración no cambia la aptitud de 2018–22.
 
-Solo se lee 2024; nada de 2025 en adelante.
-
-| Aspecto | Resultado (16 días: 11 de evento y 5 de control) |
+| Aspecto | Resultado (44 días: 31 de evento y 13 de control) |
 |---|---|
-| **Reloj** | El desfase hallado coincide con el supuesto del cargador (servidor = NY+6) en **16 de 16** días, incluido el cambio de hora de EE. UU. del 10 de marzo. El paso a NY+7 desde el 2024-07-07 **todavía no está verificado**: no hay días de julio a diciembre en la muestra. |
-| **Precio** | Los cierres coinciden dentro de ±0,15 USD en el 97,9 % de los minutos (mediana; el peor día, 90,2 %). Diferencia mediana 0,069 USD, p99 típico 0,20 y peor p99 0,26. |
-| **Cobertura (07:30–16:00 NY)** | 0 minutos que estén en una sola de las dos fuentes. |
-| **Evento** | El minuto de mayor rango coincide en 11 de 11 eventos, y el signo del impulso 08:30→08:34 o 14:00→14:29, también en 11 de 11. La correlación de 1 minuto tiene mediana 0,998. El rango del minuto del dato en FundedNext es el 0,95 del de Dukascopy (mediana; va de 0,78 a 1,03). |
-| **Spread** | Mediano: Dukascopy 0,33 USD contra FundedNext 0,18. Máximo en los 5 minutos del dato: 0,45 contra 0,22 (CPI/NFP) y 0,51 contra 0,23 (FOMC). |
+| **Reloj** | El desfase hallado coincide con el supuesto del cargador en **44 de 44** días: NY+6 hasta el 2024-07-05 y **NY+7 desde el 2024-07-09 (ahora verificado)**, incluidos los cambios de hora de marzo y noviembre. |
+| **Precio (criterio registrado ±0,15)** | Coincidencia mediana **73,2 %**, peor día 33,1 % (2024-12-11). Ene–jun: 90–99 %. Jul–dic: 33–75 %. Diferencia absoluta mediana 0,110 USD; p99 típico 0,235; peor p99 1,57. |
+| **Diagnóstico del deterioro (descriptivo, no registrado)** | Es un **desplazamiento de nivel casi constante**, no un problema de reloj ni de forma: el cierre de FundedNext está entre el BID y el MID de Dukascopy, +0,05 USD sobre el BID en ene–jun y +0,12 a +0,16 en jul–dic. Restando el desplazamiento de cada día, **93–99,8 %** de los minutos coinciden dentro de ±0,15. |
+| **Cobertura (07:30–16:00 NY)** | 110 minutos solo en Dukascopy, todos el 2024-07-03 (víspera del 4 de julio: FundedNext cierra antes). 0 minutos solo en FundedNext. |
+| **Evento** | CPI/NFP (24 días): minuto de mayor rango igual 24/24; signo del impulso igual 24/24; correlación de 1 min mediana 0,998; rango del minuto del dato FN/Duka 0,93 (0,67–1,04). FOMC (8 días): 8/8, 8/8, 0,997 y 0,98 (0,76–1,03). |
+| **Spread** | Mediano: Dukascopy 0,38 USD contra FundedNext 0,15. Máximo en los 5 minutos del dato: 0,53 contra 0,20 (CPI/NFP) y 0,60 contra 0,21 (FOMC). |
+
+**Impacto respecto del preliminar (16 días):**
+- El preliminar decía 97,9 % de coincidencia; el definitivo, 73,2 %. La diferencia viene del segundo semestre de 2024, que el preliminar no cubría.
+- **No cambia ninguna conclusión de aptitud:** reloj verificado (ahora también NY+7), mismo comportamiento en eventos (minuto, signo, correlación) y spread de Dukascopy mayor (conservador).
+- **Limitación nueva:** los **niveles absolutos** de precio no son transferibles entre feeds (desplazamiento de hasta ~0,16 USD). H3 se mide entera dentro de Dukascopy (entrada, stop, objetivo y R en el mismo feed), así que un desplazamiento constante no altera sus R; pero no se puede afirmar que un nivel de Dukascopy sea el nivel exacto que vería FundedNext.
+- No se modificó ningún criterio ni protocolo para mejorar la coincidencia (aclaración 3, E). El diagnóstico de desplazamiento es descriptivo y queda aparte.
 
 **Qué conclusiones valen y cuáles no:**
 - **Válido:**
-  - los precios y el reloj de Dukascopy representan bien lo que veía el feed de FundedNext en 2024, minuto a minuto;
-  - el comportamiento en eventos (cuándo y hacia dónde se mueve el precio) es el mismo en las dos fuentes.
+  - el reloj de Dukascopy y el comportamiento de precio en eventos (cuándo, hacia dónde y cuánto se mueve) representan bien el feed de FundedNext en 2024;
+  - las variaciones minuto a minuto coinciden (correlación ≈ 0,998).
 - **Válido con cuidado:**
-  - el spread de Dukascopy es mayor que el que informa FundedNext, así que usarlo es **conservador**;
-  - pero la columna de spread del export de MT5 no se mide igual que ask − bid al cierre de cada minuto, así que la comparación no es uno a uno.
+  - el spread de Dukascopy es mayor que el que informa FundedNext, así que usarlo es **conservador**; la columna de spread de MT5 no se mide igual que ask − bid, así que la comparación no es uno a uno;
+  - el nivel absoluto difiere en un desplazamiento casi constante (FundedNext entre BID y MID de Dukascopy).
 - **No válido:**
   - **no se puede afirmar que Dukascopy reproduzca la ejecución de FundedNext:** slippage dentro del minuto, rechazos y recotizaciones. Ninguna de las dos fuentes M1 lo mide, y hace falta el historial de órdenes de la cuenta;
-  - tampoco se puede extrapolar a 2018–22 que el feed de FundedNext se haya parecido a Dukascopy esos años, porque FundedNext solo tiene datos desde 2024.
+  - no se puede extrapolar a 2018–22 que el feed de FundedNext se haya parecido a Dukascopy esos años, porque FundedNext solo tiene datos desde 2024.
 - **Limitación del script:** `auditar_m1.py` v2 imprime "NY+-4" en su sección 8. Es un error cosmético de signo en la etiqueta; el desfase UTC que informa es correcto. No se modifica porque el script está registrado. La verificación vale por `cobertura_detallada.py`, que tiene el signo corregido antes de registrarse.
 
 ## 5. Matriz de decisión por hipótesis
@@ -305,10 +308,7 @@ No se corrió ninguna hipótesis ni se cambió ningún umbral, stop, objetivo o 
 - **Hallazgo nuevo — H4 tampoco puede aprobar el criterio v1:** con menos de 10 operaciones en 2018–19 y en 2020, por la aclaración 2 ambos cuentan como no positivos, así que no puede ser positiva en 2 de 3 subperíodos, sea cual sea su resultado. Bajar 2016–17 solo agregó referencias; no puede agregar eventos evaluados (aclaración 3, B).
 - Los estados NO TESTEABLE de H1 y H2 se deben a la **muestra verificable**, no a los datos de precio: los precios son aptos.
 - No se propone cambiar el criterio. Cualquier cambio iría en una versión nueva del preregistro, con su hash y decidida antes de mirar resultados.
-- **Decisiones pendientes de JARVIS:**
-  1. Lectura (a) o (b) de "válido" para la referencia de H4.
-  2. Si se bajan 2016–17 de Dukascopy, solo como referencia previa.
-  3. Si H1 y H2 se corren solo como análisis descriptivo, o se archivan.
-  4. Si H3 se habilita como única hipótesis principal testeable, con las limitaciones declaradas.
+- **Decisiones de JARVIS (ronda 5) ya aplicadas** en la aclaración 3 (sha256 `9e2b8b0f…`): referencia de H4 sin exigir consenso; 2016–17 solo como referencia; H1/H2 archivadas como no confirmatorias; H3 hipótesis principal con limitaciones.
+- **Pendiente de JARVIS:** confirmar el estado de H4 (NO TESTEABLE como prueba de aprobación por subperíodos) y autorizar por escrito la ejecución de H3 (`CHECKLIST_INTEGRIDAD_H3.md`).
 - **Distinción clave:** todo esto es avance de infraestructura y de aptitud de datos. **No es evidencia de ventaja estadística.**
 

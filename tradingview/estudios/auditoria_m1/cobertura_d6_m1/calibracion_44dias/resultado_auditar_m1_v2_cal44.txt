@@ -1,0 +1,248 @@
+AUDITORÍA DE DATOS M1 XAUUSD · 159 ventanas de evento (120 CPI/NFP + 39 FOMC) · generado 2026-12-06 07:54 UTC
+
+1) ZONA HORARIA DE HISTDATA — % de minutos de los días de evento cuyo cierre coincide con Dukascopy BID (±0,10 USD):
+   EST fija UTC−5 (documentada)       verano: n=101187 coincide  15.4% (mediana 1.127) · invierno: n= 57445 coincide  98.9% (mediana 0.000)
+   Nueva York con horario de verano   verano: n=109623 coincide  88.9% (mediana 0.000) · invierno: n= 57445 coincide  98.9% (mediana 0.000)
+   UTC                                verano: n=120626 coincide   2.2% (mediana 2.827) · invierno: n= 64028 coincide   2.1% (mediana 2.940)
+   → zona adoptada para HistData: Nueva York con horario de verano
+   días de evento donde HistData calza mejor con otro desfase que NY: [('2019-03-12', 1, np.float64(100.0)), ('2019-03-20', 1, np.float64(100.0)), ('2019-10-30', 1, np.float64(100.0)), ('2019-11-01', 1, np.float64(100.0)), ('2020-03-11', 1, np.float64(100.0)), ('2021-03-17', 1, np.float64(100.0)), ('2021-11-03', 1, np.float64(100.0)), ('2021-11-05', 1, np.float64(100.0)), ('2022-03-16', 1, np.float64(100.0)), ('2022-11-02', 1, np.float64(100.0)), ('2022-11-04', 1, np.float64(100.0))]
+
+2) INTEGRIDAD DE LOS ARCHIVOS ORIGINALES
+   Dukascopy (días de evento): {'BID_registros': 226080, 'BID_minutos_sin_operaciones': 18669, 'ASK_registros': 226080, 'ASK_minutos_sin_operaciones': 18669}
+   Dukascopy días sin archivo: 0 []
+   HistData: 1,768,891 filas · duplicados 240 · fuera de orden 4 ['2019-10-27 19:59→19:00', '2020-10-25 19:59→19:00', '2021-10-31 19:59→19:00', '2022-10-30 19:59→19:00'] · OHLC inconsistente 0
+
+3) APTITUD POR VENTANA (Dukascopy = fuente principal)
+   CPI   APTA: 3 · APTA CON MARCA: 56 · NO APTA: 1
+   NFP   APTA: 3 · APTA CON MARCA: 56 · NO APTA: 1
+   FOMC  APTA: 0 · APTA CON MARCA: 39 · NO APTA: 0
+   por año:
+     2018: APTA 6 · CON MARCA 26 · NO APTA 0
+     2019: APTA 0 · CON MARCA 32 · NO APTA 0
+     2020: APTA 0 · CON MARCA 30 · NO APTA 1
+     2021: APTA 0 · CON MARCA 31 · NO APTA 1
+     2022: APTA 0 · CON MARCA 32 · NO APTA 0
+     NFP  2018-01-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-01-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-01-31 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-02-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-03-21 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-04-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-05-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-05-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-06-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-06-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-07-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-07-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-08-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-08-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-08-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-09-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-09-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-09-26 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-10-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-10-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-11-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-11-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-11-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2018-12-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2018-12-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2018-12-19 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-01-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-01-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-01-30 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-02-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-02-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-03-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-03-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-03-20 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-04-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-04-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-05-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-05-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-05-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-06-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-06-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-06-19 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-07-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-07-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-07-31 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-08-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-08-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-09-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-09-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-09-18 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-10-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-10-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-10-30 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-11-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-11-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2019-12-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2019-12-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2019-12-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-01-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-01-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-01-29 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-02-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-02-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-03-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-03-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-04-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-04-10 → NO APTA: 70 min faltantes en tramo crítico
+     FOMC 2020-04-29 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-05-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-05-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-06-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-06-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-06-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-07-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-07-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-07-29 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-08-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-08-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-09-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-09-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-09-16 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-10-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-10-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-11-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-11-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-11-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2020-12-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2020-12-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2020-12-16 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-01-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-01-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-01-27 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-02-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-02-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-03-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-03-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-03-17 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-04-02 → NO APTA: 70 min faltantes en tramo crítico
+     CPI  2021-04-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-04-28 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-05-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-05-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-06-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-06-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-06-16 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-07-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-07-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-07-28 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-08-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-08-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-09-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-09-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-09-22 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-10-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-10-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-11-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-11-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-11-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2021-12-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2021-12-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2021-12-15 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-01-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-01-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-01-26 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-02-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-02-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-03-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-03-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-03-16 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-04-01 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-04-12 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-05-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-05-06 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-05-11 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-06-03 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-06-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-06-15 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-07-08 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-07-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-07-27 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-08-05 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-08-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-09-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-09-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-09-21 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-10-07 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-10-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-11-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-11-04 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-11-10 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     NFP  2022-12-02 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     CPI  2022-12-13 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+     FOMC 2022-12-14 → APTA CON MARCA: sin ticks completos: regla conservadora stop-primero
+
+4) SPREADS DUKASCOPY (ask − bid al cierre de cada minuto, USD), mediana de las ventanas por año:
+   2018: mediano 0.231 · p95 típico 0.260 · máx. en los 5 min del dato: mediana 0.267, peor 0.384
+   2019: mediano 0.298 · p95 típico 0.341 · máx. en los 5 min del dato: mediana 0.379, peor 0.560
+   2020: mediano 0.397 · p95 típico nan · máx. en los 5 min del dato: mediana 0.529, peor 1.764
+   2021: mediano 0.367 · p95 típico nan · máx. en los 5 min del dato: mediana 0.494, peor 1.009
+   2022: mediano 0.365 · p95 típico 0.429 · máx. en los 5 min del dato: mediana 0.497, peor 1.104
+
+5) TIMESTAMPS: minuto de mayor rango alrededor del dato (0 = el minuto 08:30 o 14:00 exacto):
+   Dukascopy  -10 min: 2, -1 min: 2, +0 min: 117, +1 min: 13, +2 min: 5, +3 min: 8, +4 min: 1, +6 min: 1, +7 min: 1, +9 min: 3, +10 min: 1, +11 min: 1, +13 min: 1, +14 min: 1
+   HistData   -10 min: 3, -8 min: 2, -6 min: 1, -3 min: 1, -1 min: 2, +0 min: 108, +1 min: 12, +2 min: 6, +3 min: 9, +4 min: 1, +7 min: 2, +9 min: 4, +10 min: 1, +11 min: 1, +13 min: 2, +14 min: 1
+
+6) TICKS Y SALTOS en el minuto del dato (Dukascopy):
+   ventanas con ticks: 6 · salto máx. entre ticks consecutivos (bid): mediana 3.18 USD, p90 4.29, máx 4.62
+   spread máx. por tick en el minuto del dato: mediana 1.07, p90 1.26, máx 1.31
+   hueco máx. sin ticks en el tramo crítico: mediana 18.6 s, máx 29.0 s
+   máximos y mínimos de los ticks = M1 BID: 100.0% de los minutos (mediana por ventana), peor ventana 100.0%
+   ticks en orden temporal: 6 de 6
+
+7) DUKASCOPY vs HISTDATA (sin fusionar; BID contra BID, mismo minuto):
+   diferencia de cierre: mediana 0.000 USD · p99 típico 0.000 · peor p99 27.441
+   correlación de variaciones de 1 min: mediana 1.0000 · peor -0.1211
+   HistData por ventana: {'APTA (solo BID, sin spread)': 145, 'NO APTA': 14}
+
+8) CALIBRACIÓN CONTRA FUNDEDNEXT 2024 (no es validación histórica; 2025+ no se toca):
+   2024-01-05: servidor = UTC+1 (= NY+-4) · coincide  98.2% · dif. cierre mediana 0.045 · spread mediano Dukascopy 0.327 vs FundedNext 0.160
+   2024-01-11: servidor = UTC+1 (= NY+-4) · coincide  97.8% · dif. cierre mediana 0.045 · spread mediano Dukascopy 0.320 vs FundedNext 0.160
+   2024-01-31: servidor = UTC+1 (= NY+-4) · coincide  96.6% · dif. cierre mediana 0.065 · spread mediano Dukascopy 0.340 vs FundedNext 0.150
+   2024-02-02: servidor = UTC+1 (= NY+-4) · coincide  98.5% · dif. cierre mediana 0.055 · spread mediano Dukascopy 0.318 vs FundedNext 0.170
+   2024-02-13: servidor = UTC+1 (= NY+-4) · coincide  98.2% · dif. cierre mediana 0.045 · spread mediano Dukascopy 0.310 vs FundedNext 0.140
+   2024-03-05: servidor = UTC+1 (= NY+-4) · coincide  98.8% · dif. cierre mediana 0.055 · spread mediano Dukascopy 0.330 vs FundedNext 0.210
+   2024-03-08: servidor = UTC+1 (= NY+-4) · coincide  98.2% · dif. cierre mediana 0.055 · spread mediano Dukascopy 0.327 vs FundedNext 0.210
+   2024-03-12: servidor = UTC+2 (= NY+-2) · coincide  98.4% · dif. cierre mediana 0.045 · spread mediano Dukascopy 0.320 vs FundedNext 0.200
+   2024-03-13: servidor = UTC+2 (= NY+-2) · coincide  98.1% · dif. cierre mediana 0.055 · spread mediano Dukascopy 0.330 vs FundedNext 0.190
+   2024-03-14: servidor = UTC+2 (= NY+-2) · coincide  98.8% · dif. cierre mediana 0.045 · spread mediano Dukascopy 0.320 vs FundedNext 0.180
+   2024-03-20: servidor = UTC+2 (= NY+-2) · coincide  98.3% · dif. cierre mediana 0.055 · spread mediano Dukascopy 0.320 vs FundedNext 0.170
+   2024-03-27: servidor = UTC+2 (= NY+-2) · coincide  96.7% · dif. cierre mediana 0.075 · spread mediano Dukascopy 0.340 vs FundedNext 0.170
+   2024-03-28: servidor = UTC+2 (= NY+-2) · coincide  97.6% · dif. cierre mediana 0.065 · spread mediano Dukascopy 0.350 vs FundedNext 0.210
+   2024-04-02: servidor = UTC+2 (= NY+-2) · coincide  98.3% · dif. cierre mediana 0.062 · spread mediano Dukascopy 0.350 vs FundedNext 0.220
+   2024-04-05: servidor = UTC+2 (= NY+-2) · coincide  96.9% · dif. cierre mediana 0.065 · spread mediano Dukascopy 0.360 vs FundedNext 0.230
+   2024-04-10: servidor = UTC+2 (= NY+-2) · coincide  95.9% · dif. cierre mediana 0.065 · spread mediano Dukascopy 0.350 vs FundedNext 0.210
+   2024-05-01: servidor = UTC+2 (= NY+-2) · coincide  91.3% · dif. cierre mediana 0.085 · spread mediano Dukascopy 0.390 vs FundedNext 0.180
+   2024-05-03: servidor = UTC+2 (= NY+-2) · coincide  92.8% · dif. cierre mediana 0.085 · spread mediano Dukascopy 0.390 vs FundedNext 0.190
+   2024-05-15: servidor = UTC+2 (= NY+-2) · coincide  90.2% · dif. cierre mediana 0.085 · spread mediano Dukascopy 0.387 vs FundedNext 0.200
+   2024-06-07: servidor = UTC+2 (= NY+-2) · coincide  89.8% · dif. cierre mediana 0.085 · spread mediano Dukascopy 0.400 vs FundedNext 0.190
+   2024-06-12: servidor = UTC+2 (= NY+-2) · coincide  91.7% · dif. cierre mediana 0.089 · spread mediano Dukascopy 0.407 vs FundedNext 0.200
+   2024-07-03: servidor = UTC+2 (= NY+-2) · coincide  66.9% · dif. cierre mediana 0.132 · spread mediano Dukascopy 0.384 vs FundedNext 0.140
+   2024-07-05: servidor = UTC+2 (= NY+-2) · coincide  65.9% · dif. cierre mediana 0.135 · spread mediano Dukascopy 0.380 vs FundedNext 0.140
+   2024-07-09: servidor = UTC+3 (= NY+-1) · coincide  69.2% · dif. cierre mediana 0.132 · spread mediano Dukascopy 0.387 vs FundedNext 0.140
+   2024-07-11: servidor = UTC+3 (= NY+-1) · coincide  64.6% · dif. cierre mediana 0.135 · spread mediano Dukascopy 0.387 vs FundedNext 0.140
+   2024-07-31: servidor = UTC+3 (= NY+-1) · coincide  46.3% · dif. cierre mediana 0.155 · spread mediano Dukascopy 0.397 vs FundedNext 0.140
+   2024-08-02: servidor = UTC+3 (= NY+-1) · coincide  56.7% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.399 vs FundedNext 0.140
+   2024-08-14: servidor = UTC+3 (= NY+-1) · coincide  56.4% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.397 vs FundedNext 0.140
+   2024-09-06: servidor = UTC+3 (= NY+-1) · coincide  54.6% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.390 vs FundedNext 0.130
+   2024-09-11: servidor = UTC+3 (= NY+-1) · coincide  54.3% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.400 vs FundedNext 0.130
+   2024-09-18: servidor = UTC+3 (= NY+-1) · coincide  53.6% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.390 vs FundedNext 0.130
+   2024-10-04: servidor = UTC+3 (= NY+-1) · coincide  48.8% · dif. cierre mediana 0.152 · spread mediano Dukascopy 0.407 vs FundedNext 0.130
+   2024-10-10: servidor = UTC+3 (= NY+-1) · coincide  51.1% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.401 vs FundedNext 0.140
+   2024-10-23: servidor = UTC+3 (= NY+-1) · coincide  63.6% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.397 vs FundedNext 0.140
+   2024-10-29: servidor = UTC+3 (= NY+-1) · coincide  69.5% · dif. cierre mediana 0.132 · spread mediano Dukascopy 0.390 vs FundedNext 0.140
+   2024-10-30: servidor = UTC+3 (= NY+-1) · coincide  67.3% · dif. cierre mediana 0.135 · spread mediano Dukascopy 0.390 vs FundedNext 0.140
+   2024-11-01: servidor = UTC+3 (= NY+-1) · coincide  71.3% · dif. cierre mediana 0.125 · spread mediano Dukascopy 0.390 vs FundedNext 0.140
+   2024-11-05: servidor = UTC+2 (= NY+-3) · coincide  75.0% · dif. cierre mediana 0.125 · spread mediano Dukascopy 0.390 vs FundedNext 0.160
+   2024-11-06: servidor = UTC+2 (= NY+-3) · coincide  66.6% · dif. cierre mediana 0.125 · spread mediano Dukascopy 0.400 vs FundedNext 0.170
+   2024-11-07: servidor = UTC+2 (= NY+-3) · coincide  68.3% · dif. cierre mediana 0.135 · spread mediano Dukascopy 0.400 vs FundedNext 0.150
+   2024-11-13: servidor = UTC+2 (= NY+-3) · coincide  68.2% · dif. cierre mediana 0.135 · spread mediano Dukascopy 0.391 vs FundedNext 0.150
+   2024-12-06: servidor = UTC+2 (= NY+-3) · coincide  55.1% · dif. cierre mediana 0.145 · spread mediano Dukascopy 0.417 vs FundedNext 0.180
+   2024-12-11: servidor = UTC+2 (= NY+-3) · coincide  33.1% · dif. cierre mediana 0.186 · spread mediano Dukascopy 0.582 vs FundedNext 0.200
+   2024-12-18: servidor = UTC+2 (= NY+-3) · coincide  42.0% · dif. cierre mediana 0.165 · spread mediano Dukascopy 0.450 vs FundedNext 0.200
+
+FIN
