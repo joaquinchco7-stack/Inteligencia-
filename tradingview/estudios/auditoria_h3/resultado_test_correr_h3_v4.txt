@@ -1,0 +1,48 @@
+  OK  compra: lado largo, entrada a ASK 99,30
+  OK  compra: stop 98,50 y R 0,80
+  OK  compra: sale por objetivo a 100,10
+  OK  compra: ejecutable = (100,10−99,30)/0,80 = +1,000R
+  OK  compra: spread = (0,15+0,15)/0,80 = 0,375R
+  OK  compra: bruto MID = 1,375R
+  OK  compra: comisión = 0,06×1250 oz / 1000 USD = 0,075R
+  OK  compra: neto A = B = 0,925R (sin stop no hay estrés)
+  OK  venta: lado corto, entrada a BID 101,00, R 0,50
+  OK  venta: stop por ASK, lleno al nivel 101,50
+  OK  venta: ejecutable −1,000R
+  OK  venta: spread 0,30/0,50 = 0,600R; bruto MID −0,400R
+  OK  venta: comisión 0,12R
+  OK  venta: neto A −1,12 · B −1,22 · C1 −1,214 · C2 −1,496
+  OK  hueco: lleno a 98,30 (no a 98,50)
+  OK  hueco: r_hueco = 0,20/0,80 = 0,25R
+  OK  hueco: ejecutable = (98,30−99,30)/0,80 = −1,25R
+  OK  ambos en el minuto: stop primero
+  OK  tiempo: sale 15:55 a BID 99,50; ejecutable (99,50−99,30)/0,8 = 0,25R
+  OK  impulso 0 → NO TRADE
+  OK  venta con entrada por encima del stop → NO TRADE (stop inválido)
+  OK  minuto ASK faltante → NO EVALUABLE
+  OK  minuto de relleno → NO EVALUABLE
+  OK  sin doble conteo: neto A = P&L en USD de la cuenta / riesgo, en 2000 operaciones aleatorias (lados ['corto', 'largo'], salidas ['objetivo', 'stop', 'tiempo'])
+  OK  NO TRADE = 0R: N 5 y media 3/5 = 0,6 (no 1,0)
+  OK  subperíodo: media por reunión 0,6 y 3 operaciones (< 10 → no positivo)
+  OK  NO EVALUABLE en la muestra → se detiene
+  OK  integridad: tres variantes completas (con un NO TRADE) → continúa
+  OK  integridad: NO EVALUABLE en la principal → se detiene
+  OK  integridad: NO EVALUABLE solo en entrada 14:45 → se detiene
+  OK  integridad: NO EVALUABLE solo en objetivo 0,5R → se detiene
+  OK  integridad: un NO TRADE no se confunde con NO EVALUABLE
+  OK  main: verificar_integridad antes de cualquier print() y de cualquier open(...OUT...)
+  OK  v4 = v3 en ep, control_holdout, leer, comision_r, operar, p_perm, dsr, val, estadistica, informe
+  OK  v4 = v3 en todas las constantes (saldo, riesgo, comisión, escenarios, permutaciones, semilla, α, DSR, período)
+  OK  main sintético completo: termina bien, escribe los 3 CSV y los hashes
+  OK  main sintético: estadística con N 39 (principal) y N 35 (sensibilidad)
+  OK  main sintético: subperíodos informan reuniones y operaciones por separado
+  OK  main sintético: hash combinado de 78 archivos
+  OK  main sintético: archivo faltante → se detiene, stdout vacío, ningún archivo escrito
+  OK  main sintético: minuto faltante solo en la ventana principal → se detiene sin imprimir ni escribir
+  OK  comisión en R independiente del saldo
+  OK  holdout: corta con 2017-12-31
+  OK  holdout: corta con 2023-01-02
+  OK  holdout: corta con 2025-01-02
+  OK  holdout: leer() corta antes de abrir un archivo de 2025
+
+46 pruebas OK

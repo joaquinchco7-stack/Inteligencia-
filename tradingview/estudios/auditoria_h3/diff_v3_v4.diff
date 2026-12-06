@@ -1,0 +1,56 @@
+--- correr_h3_v3.py	2026-12-06 13:37:13.466718715 +0000
++++ correr_h3_v4.py	2026-12-06 13:45:29.773160754 +0000
+@@ -1,7 +1,15 @@
+-"""H3 — FOMC: reversión del primer impulso durante la conferencia. Ejecución CONFIRMATORIA, VERSIÓN 3 DEL SCRIPT.
++"""H3 — FOMC: reversión del primer impulso durante la conferencia. Ejecución CONFIRMATORIA, VERSIÓN 4 DEL SCRIPT.
+ Fuentes: v1 `PREREGISTRO_H1_H5.md` (sha256 343eeb10…), aclaraciones 1 (A), 2 (subperíodos), 3 (D) y 4 (costos), y
+-decisiones de JARVIS rondas 6 y 7 (autorización formal). Las versiones 1 (`correr_h3.py`, sha256 5a120bd3…) y 2
+-(`correr_h3_v2.py`, sha256 4e4183be…) quedan archivadas e intactas; la v2 NUNCA se ejecutó con datos reales.
++decisiones de JARVIS rondas 6, 7 y 8. Las versiones 1 (`correr_h3.py`, 5a120bd3…), 2 (`correr_h3_v2.py`, 4e4183be…) y
++3 (`correr_h3_v3.py`, f5117566…) quedan archivadas e intactas; NINGUNA se ejecutó con datos reales.
++
++QUÉ CAMBIA RESPECTO DE LA v3 (autorización limitada de JARVIS, ronda 8; antes de correr). ÚNICO CAMBIO: en la v3 el corte
++por NO EVALUABLE ocurría dentro de estadistica(), después de que informe() imprimiera la descomposición de costos y las
++salidas del análisis principal, y con los CSV ya escritos. La v4 agrega verificar_integridad(), que revisa las TRES
++variantes evaluadas (principal, entrada 14:45, objetivo 0,5R; la sensibilidad N = 35 es un subconjunto de la principal)
++inmediatamente después de evaluarlas, y detiene el proceso ANTES de escribir cualquier archivo o imprimir cualquier
++resultado. Señales, entradas, stops, objetivos, salidas, ejecución BID/ASK, costos, eventos, estadística, escenarios y
++parámetros: idénticos a la v3. NO TRADE sigue siendo solo impulso 0 o stop inválido; un dato incompleto nunca es 0R.
+ 
+ QUÉ CAMBIA RESPECTO DE LA v2 DEL SCRIPT (antes de correr; motivo: la autorización de JARVIS, punto 2, no coincidía con la v2):
+   - Las reuniones sin operación por condiciones predefinidas (impulso 0 o stop inválido) se registran como NO TRADE y
+@@ -82,7 +90,7 @@
+     SEP, 2020, jueves.
+ HOLDOUT: falla si alguna fecha está fuera de 2018-01-01…2022-12-31 (nunca abre un archivo de otro año).
+ 
+-Uso: python3 -I correr_h3_v3.py DUKA_MIN FOMC_CSV CARPETA_SALIDA"""
++Uso: python3 -I correr_h3_v4.py DUKA_MIN FOMC_CSV CARPETA_SALIDA"""
+ import sys, os, csv, lzma, struct, math, hashlib, datetime as dt
+ from statistics import NormalDist
+ from zoneinfo import ZoneInfo
+@@ -170,6 +178,11 @@
+     sr0 = math.sqrt(var_sr) * ((1 - gam) * Z(1 - 1 / n_pruebas) + gam * Z(1 - 1 / (n_pruebas * math.e)))
+     return NormalDist().cdf((sr - sr0) / math.sqrt(var_sr))
+ 
++def verificar_integridad(filas):
++    """filas: dict variante → lista de reuniones evaluadas. Si alguna es NO EVALUABLE, se detiene sin producir nada."""
++    noev = [(k, f["fecha"], f["motivo"]) for k, L in filas.items() for f in L if f["estado"] == "NO EVALUABLE"]
++    if noev: raise SystemExit(f"INTEGRIDAD: reuniones NO EVALUABLES {noev}. Se detiene sin escribir ni imprimir resultados.")
++
+ def val(f, col): return f[col] if f["estado"] == "OPERACIÓN" else 0.0          # NO TRADE aporta 0R
+ 
+ def estadistica(filas, col, rng):
+@@ -225,11 +238,12 @@
+               "R_usd", "nominal_salida", "salida", "hora_salida", "tipo_salida", "spread_entrada_usd", "spread_salida_usd", "onzas_1pct",
+               "comision_usd", "r_bruto_mid", "r_spread", "r_hueco", "r_ejecutable", "r_comision"] + \
+              [f"r_estres_{k}" for k in ESTRES] + [f"r_neto_{k}" for k in ESTRES]
++    verificar_integridad(filas)                                   # ANTES de cualquier escritura o impresión
+     for k, L in filas.items():
+         with open(os.path.join(OUT, f"h3_eventos_{k}.csv"), "w", newline="") as fh:
+             w = csv.DictWriter(fh, fieldnames=campos, restval=""); w.writeheader()
+             w.writerows([{c: (round(v, 5) if isinstance(v, float) else v) for c, v in f.items()} for f in L])
+-    print(f"H3 FOMC (script v3) · generado {dt.datetime.now(UTC):%Y-%m-%d %H:%M} UTC · Dukascopy M1 BID/ASK · 2018–2022 · holdout 2025+ sin tocar")
++    print(f"H3 FOMC (script v4) · generado {dt.datetime.now(UTC):%Y-%m-%d %H:%M} UTC · Dukascopy M1 BID/ASK · 2018–2022 · holdout 2025+ sin tocar")
+     print(f"Veredicto con el escenario {ESC_VEREDICTO} (fijado antes de correr). A, C1 y C2: informativos.")
+     informe("PRINCIPAL (N = 39, regla literal v1)", filas["principal"], rng)
+     informe("SENSIBILIDAD N = 35 (con conferencia) — no reemplaza al principal", [f for f in filas["principal"] if f["conferencia"] == "si"], rng, veredicto=False)
