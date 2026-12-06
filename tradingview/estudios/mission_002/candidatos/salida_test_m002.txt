@@ -1,0 +1,13 @@
+  OK  z sumado alfa 0,01 una cola + potencia 0,8 = 3,168
+  OK  MDE d con N = 100 = 0,3168
+  OK  MDE con 0 días independientes = infinito
+  OK  Kish: 2 pares idénticos → M; independientes → 2M
+  OK  dias_para_d invierte mde_d
+  OK  dias_para_rho invierte mde_rho (k = 1)
+  OK  efecto Krohn post fix: d = 5,5/√5000
+  OK  ningún candidato tiene días históricos independientes
+  OK  sin acceso a precios ni red
+  OK  una sola apertura de archivo (la escritura de la salida)
+  OK  determinista
+
+11 pruebas OK
