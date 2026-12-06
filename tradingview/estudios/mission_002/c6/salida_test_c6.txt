@@ -1,0 +1,170 @@
+  OK  offset invierno EE. UU. = UTC+2
+  OK  offset verano EE. UU. = UTC+3
+  OK  servidor → UTC exacto en 1371 instantes de 2027 (salvo la hora ambigua de domingo, mercado cerrado)
+  OK  solo lectura: el código no llama a order_send, order_check, order_calc, positions_get, orders_get, history_deals, history_orders, mt5.login, password
+  OK  símbolos fijos: solo EURUSD, GBPUSD y XAUUSD
+  OK  pendientes: 3 días completos (4, 5 y 6 de enero) × 3 símbolos; nunca el día en curso
+  OK  pendientes: nada antes de T0
+  OK  pendientes: se corta en T_FIN = T0 + 91 días
+  OK  --hasta respeta el tope
+  OK  T0 en el futuro → se detiene sin conectar
+C6 captura · 6 archivos-día nuevos · reloj {'EURUSD': 'OK', 'GBPUSD': 'OK', 'XAUUSD': 'OK'}
+  EURUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  GBPUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  XAUUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  EURUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  GBPUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  XAUUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  OK  captura: 2 días × 3 símbolos
+  OK  manifiesto: el sha256 de cada archivo coincide con el archivo
+  OK  manifiesto: registra la corrida, la verificación de reloj y la foto de symbol_info
+  OK  crudo sin pérdida: mismas filas y valores exactos que devolvió el terminal (incluida la ventana de ±4 h)
+  OK  ventana pedida = [D − 4 h, D + 1 día + 4 h] en UTC (1.ª llamada = la del script)
+  OK  calidad: el día UTC tiene 86400/37 ≈ 2335 ticks y 1440 minutos con tick
+  OK  salida: no imprime ni guarda estadísticas de spread (solo calidad)
+C6 captura · 0 archivos-día nuevos · reloj {'EURUSD': 'tick viejo (mercado cerrado o sin cotización): no concluye', 'GBPUSD': 'tick viejo (mercado cerrado o sin cotización): no concluye', 'XAUUSD': 'tick viejo (mercado cerrado o sin cotización): no concluye'}
+  OK  segunda corrida el mismo día: 0 archivos nuevos y los existentes intactos
+  OK  escribir sobre un archivo existente → se detiene
+  OK  gzip determinista (mismos bytes en cada escritura)
+  OK  reloj del servidor distinto del supuesto (+1 h) → se detiene
+  OK  …y no escribió ningún archivo crudo
+  OK  tick viejo (mercado cerrado) → 'no concluye', sin detener
+C6 captura · 3 archivos-día nuevos · reloj {'EURUSD': 'OK', 'GBPUSD': 'OK', 'XAUUSD': 'OK'}
+  EURUSD 2027-01-04: ticks día 2287 · minutos con tick 1410 · cruzados 1 · hueco máx 1813.049 s
+  GBPUSD 2027-01-04: ticks día 2287 · minutos con tick 1410 · cruzados 1 · hueco máx 1813.049 s
+  XAUUSD 2027-01-04: ticks día 2287 · minutos con tick 1410 · cruzados 1 · hueco máx 1813.049 s
+  OK  cotización cruzada (ask < bid): contada (1) y conservada en el crudo
+  OK  hueco de 30 min: detectado (hueco máx ≥ 1800 s) y sin interpolar (minutos con tick = 1440 − 30)
+{
+ "ejecutado_utc": "2027-01-06T09:00:00+00:00",
+ "terminal": {
+  "build": 4000,
+  "connected": true,
+  "company": "Prueba",
+  "trade_allowed": false,
+  "tradeapi_disabled": true
+ },
+ "cuenta": {
+  "server": "Srv-Prueba",
+  "currency": "USD",
+  "trade_mode": 0,
+  "margin_mode": 2
+ },
+ "reloj": {
+  "EURUSD": "OK",
+  "GBPUSD": "OK",
+  "XAUUSD": "OK"
+ },
+ "simbolos": {
+  "EURUSD": {
+   "symbol_info": {
+    "name": "EURUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "spread_float": true,
+    "trade_contract_size": 100000,
+    "trade_mode": 4,
+    "trade_calc_mode": 0,
+    "swap_mode": 1,
+    "swap_long": -6.1,
+    "swap_short": 1.2,
+    "swap_rollover3days": 3,
+    "currency_base": "EUR",
+    "currency_profit": "USD",
+    "volume_min": 0.01,
+    "volume_step": 0.01
+   },
+   "ticks_ultimos_10min": 405,
+   "campos_tick": [
+    "time",
+    "bid",
+    "ask",
+    "last",
+    "volume",
+    "time_msc",
+    "flags",
+    "volume_real"
+   ],
+   "tiene_bid_y_ask": true,
+   "error": null
+  },
+  "GBPUSD": {
+   "symbol_info": {
+    "name": "GBPUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "spread_float": true,
+    "trade_contract_size": 100000,
+    "trade_mode": 4,
+    "trade_calc_mode": 0,
+    "swap_mode": 1,
+    "swap_long": -6.1,
+    "swap_short": 1.2,
+    "swap_rollover3days": 3,
+    "currency_base": "GBP",
+    "currency_profit": "USD",
+    "volume_min": 0.01,
+    "volume_step": 0.01
+   },
+   "ticks_ultimos_10min": 405,
+   "campos_tick": [
+    "time",
+    "bid",
+    "ask",
+    "last",
+    "volume",
+    "time_msc",
+    "flags",
+    "volume_real"
+   ],
+   "tiene_bid_y_ask": true,
+   "error": null
+  },
+  "XAUUSD": {
+   "symbol_info": {
+    "name": "XAUUSD",
+    "digits": 2,
+    "point": 0.01,
+    "spread_float": true,
+    "trade_contract_size": 100,
+    "trade_mode": 4,
+    "trade_calc_mode": 0,
+    "swap_mode": 1,
+    "swap_long": -6.1,
+    "swap_short": 1.2,
+    "swap_rollover3days": 3,
+    "currency_base": "XAU",
+    "currency_profit": "USD",
+    "volume_min": 0.01,
+    "volume_step": 0.01
+   },
+   "ticks_ultimos_10min": 405,
+   "campos_tick": [
+    "time",
+    "bid",
+    "ask",
+    "last",
+    "volume",
+    "time_msc",
+    "flags",
+    "volume_real"
+   ],
+   "tiene_bid_y_ask": true,
+   "error": null
+  }
+ }
+}
+  OK  factibilidad: sin login, nombre ni saldo de la cuenta
+  OK  factibilidad: sin precios (ni bid ni ask), solo conteos y campos
+  OK  factibilidad: informa BID y ASK separados y ticks de los últimos 10 min para los 3 símbolos
+C6 captura · 6 archivos-día nuevos · reloj {'EURUSD': 'OK', 'GBPUSD': 'OK', 'XAUUSD': 'OK'}
+  EURUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  GBPUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  XAUUSD 2027-01-04: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  EURUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  GBPUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  XAUUSD 2027-01-05: ticks día 2335 · minutos con tick 1440 · cruzados 0 · hueco máx 37.001 s
+  OK  verificador: carpeta recién capturada → 0 problemas, 6 días-símbolo
+  OK  verificador: detecta el archivo alterado y el archivo fuera del manifiesto
+
+30 pruebas OK
