@@ -1,0 +1,25 @@
+MDE TEÓRICO C4 — sin datos de precios
+Prueba primaria única, una cola, alfa 0,01, potencia 80 %.
+
+Efecto literatura: McConnell y Xu 1987-2005 (t = 3,78, 228 meses): d = 0.250
+Efecto literatura: McConnell y Xu mediados 1996-2005 (t = 2,00, ~114 meses): d = 0.187
+
+muestra                                                                                 k  rho   N_ef  MDE d  razón MDE/efecto (min–max entre fuentes, por contracción)
+independiente: 2014-01..2015-12 (Dash for Cash termina en 2013-12; 2016+ prohibido)     1 0.00   24.0  0.647  x1.00: 2.58–3.45  x0.74: 3.49–4.67  x0.42: 6.15–8.22
+independiente: 2014-01..2015-12 (Dash for Cash termina en 2013-12; 2016+ prohibido)     3 0.70   30.0  0.578  x1.00: 2.31–3.09  x0.74: 3.12–4.17  x0.42: 5.50–7.35
+independiente: 2014-01..2015-12 (Dash for Cash termina en 2013-12; 2016+ prohibido)     3 0.85   26.7  0.613  x1.00: 2.45–3.28  x0.74: 3.31–4.43  x0.42: 5.83–7.80
+solo replicación: 1987-01..2015-12 (casi todo ya publicado)                             1 0.00  348.0  0.170  x1.00: 0.68–0.91  x0.74: 0.92–1.23  x0.42: 1.62–2.16
+solo replicación: 1987-01..2015-12 (casi todo ya publicado)                             3 0.70  435.0  0.152  x1.00: 0.61–0.81  x0.74: 0.82–1.10  x0.42: 1.44–1.93
+solo replicación: 1987-01..2015-12 (casi todo ya publicado)                             3 0.85  386.7  0.161  x1.00: 0.64–0.86  x0.74: 0.87–1.16  x0.42: 1.53–2.05
+
+Con 3 variantes de ventana (TOM −1..+3; T−3..T+3; T..T+3) y Bonferroni (alfa 0,01/3):
+  independiente: 2014-01..2015-12 (Dash for Cash termina en 2013-12; 2016+ prohibido): MDE d = 0.726
+  solo replicación: 1987-01..2015-12 (casi todo ya publicado): MDE d = 0.191
+
+Meses prospectivos necesarios para MDE = efecto (k = 1):
+  McConnell y Xu 1987-2005 (t = 3,78, 228 meses), sin contraer: 160 meses ≈ 13.3 años
+  McConnell y Xu 1987-2005 (t = 3,78, 228 meses), −26 % (McLean y Pontiff 2016): 292 meses ≈ 24.4 años
+  McConnell y Xu 1987-2005 (t = 3,78, 228 meses), −58 % (McLean y Pontiff 2016): 908 meses ≈ 75.7 años
+  McConnell y Xu mediados 1996-2005 (t = 2,00, ~114 meses), sin contraer: 286 meses ≈ 23.8 años
+  McConnell y Xu mediados 1996-2005 (t = 2,00, ~114 meses), −26 % (McLean y Pontiff 2016): 522 meses ≈ 43.5 años
+  McConnell y Xu mediados 1996-2005 (t = 2,00, ~114 meses), −58 % (McLean y Pontiff 2016): 1621 meses ≈ 135.1 años

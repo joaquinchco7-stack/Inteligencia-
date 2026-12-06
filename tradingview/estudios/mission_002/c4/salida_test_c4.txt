@@ -1,0 +1,8 @@
+  OK  MDE d con N = 100, alfa 0,01, potencia 0,8 = 0,3168
+  OK  Kish: k = 3 independientes → 3M; idénticos → M
+  OK  n_necesario invierte mde_d
+  OK  efectos de la literatura: d = t/√N
+  OK  sin acceso a precios ni red
+  OK  determinista
+
+6 pruebas OK
