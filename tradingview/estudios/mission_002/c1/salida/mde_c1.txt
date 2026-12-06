@@ -1,0 +1,30 @@
+MDE TEÓRICO C1 — sin datos de precios
+
+Efecto de la literatura: R² = 0.03 → |rho| = 0.173; beta = -0.0142 (Melvin y Prins 2013 WP, ec. 4).
+Prueba: una cola, alfa = 0.01, potencia = 80%; MDE en correlación por transformación de Fisher.
+N_ef = 2·meses / (1 + rho_pares)  (2 pares correlacionados; supuesto, no estimado).
+
+Meses por bloque: B0_previo_literatura = 11, B1_muestra_literatura = 117, B2_post_publicacion_pre_reforma = 13, B3_post_reforma = 11
+
+muestra                                      meses rho_pares   N_ef MDE |rho|  MDE/efecto x1.00  MDE/efecto x0.74  MDE/efecto x0.42
+independiente de la literatura (B0+B2+B3)       35      0.50   46.7     0.446              2.57              3.48              6.13
+independiente de la literatura (B0+B2+B3)       35      0.70   41.2     0.472              2.73              3.68              6.49
+independiente de la literatura (B0+B2+B3)       35      0.80   38.9     0.484              2.80              3.78              6.66
+solo replicación (B1)                          117      0.50  156.0     0.251              1.45              1.96              3.45
+solo replicación (B1)                          117      0.70  137.6     0.266              1.54              2.08              3.66
+solo replicación (B1)                          117      0.80  130.0     0.274              1.58              2.14              3.77
+todo 2003-05..2015-12                          152      0.50  202.7     0.221              1.27              1.72              3.03
+todo 2003-05..2015-12                          152      0.70  178.8     0.234              1.35              1.83              3.22
+todo 2003-05..2015-12                          152      0.80  168.9     0.241              1.39              1.88              3.31
+post-reforma sola (B3)                          11      0.50   14.7     0.729              4.21              5.69             10.03
+post-reforma sola (B3)                          11      0.70   12.9     0.764              4.41              5.96             10.50
+post-reforma sola (B3)                          11      0.80   12.2     0.779              4.50              6.08             10.71
+
+Contracción del efecto: x1.00 = efecto publicado sin contraer; x0.74 = −26 % (McLean y Pontiff 2016, fuera de muestra); x0.42 = −58 % (McLean y Pontiff 2016, post-publicación)
+
+Regla de JARVIS: si MDE > 2 × efecto esperado de la literatura → NO TESTEABLE.
+
+independiente de la literatura (B0+B2+B3): MDE/efecto publicado entre 2.57 y 2.80 → NO TESTEABLE
+solo replicación (B1): MDE/efecto publicado entre 1.45 y 1.58 → TESTEABLE solo con el efecto publicado sin contraer
+todo 2003-05..2015-12: MDE/efecto publicado entre 1.27 y 1.39 → TESTEABLE solo con el efecto publicado sin contraer
+post-reforma sola (B3): MDE/efecto publicado entre 4.21 y 4.50 → NO TESTEABLE
