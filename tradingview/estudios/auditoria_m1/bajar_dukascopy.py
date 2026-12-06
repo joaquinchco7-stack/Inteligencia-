@@ -7,6 +7,7 @@ En la URL de Dukascopy el mes va de 00 a 11.
 Guarda cada archivo tal cual (LZMA) y un registro CSV con url, bytes, sha256, código HTTP y hora de descarga.
 Con 12 conexiones el servidor empezó a responder 503 y a cortar conexiones; con 2+4 conexiones respondió 429 (límite de solicitudes).
 Por defecto 1 conexión, pausa de 1 s (variable PAUSA), y ante 429/503 espera 60 s × intento (hasta 8 intentos).
+Variable LADOS (por defecto "BID,ASK"): lados a bajar en los modos min y dias.
 Uso: python3 bajar_dukascopy.py {min|dias|ticks} CARPETA [lista]"""
 import sys, os, time, hashlib, datetime as dt, subprocess, csv
 from concurrent.futures import ThreadPoolExecutor
@@ -37,7 +38,7 @@ def tareas(modo, out, lista=None):
         else:
             fechas = [dt.date.fromisoformat(x.strip()) for x in open(lista) if x.strip()]
         for d in fechas:
-            for lado in ("BID", "ASK"):
+            for lado in os.environ.get("LADOS", "BID,ASK").split(","):   # LADOS=BID: solo BID (referencia 2016–17 de H4)
                 yield f"{B}/{d.year}/{d.month-1:02d}/{d.day:02d}/{lado}_candles_min_1.bi5", f"{out}/{lado}_{d:%Y%m%d}.bi5"
     else:
         for ln in open(lista):
