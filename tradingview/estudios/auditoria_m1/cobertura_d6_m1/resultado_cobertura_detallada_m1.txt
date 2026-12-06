@@ -1,0 +1,172 @@
+COBERTURA DETALLADA DUKASCOPY · generado 2026-12-06 02:46 UTC · 159 eventos
+
+1) ARCHIVOS M1 POR AÑO (eventos con BID / con ASK / total)
+   2018: BID 32 · ASK 32 · total 32
+   2019: BID 32 · ASK 32 · total 32
+   2020: BID 31 · ASK 31 · total 31
+   2021: BID 32 · ASK 32 · total 32
+   2022: BID 32 · ASK 32 · total 32
+
+2) ESTADO POR HIPÓTESIS Y AÑO (COMPLETO / INCOMPLETO / DESCARTADO)
+   H1 todos       COMPLETO  59 · INCOMPLETO   0 · DESCARTADO   1 de  60 | usables por año 2018: 12/12 · 2019: 12/12 · 2020: 11/12 · 2021: 12/12 · 2022: 12/12
+   H1 VERIFICADOS COMPLETO  41 · INCOMPLETO   0 · DESCARTADO   0 de  41 | usables por año 2018: 8/8 · 2019: 3/3 · 2020: 7/7 · 2021: 11/11 · 2022: 12/12
+   H2 todos       COMPLETO  59 · INCOMPLETO   0 · DESCARTADO   1 de  60 | usables por año 2018: 12/12 · 2019: 12/12 · 2020: 12/12 · 2021: 11/12 · 2022: 12/12
+   H2 VERIFICADOS COMPLETO  29 · INCOMPLETO   0 · DESCARTADO   1 de  30 | usables por año 2018: 5/5 · 2019: 1/1 · 2020: 3/3 · 2021: 9/10 · 2022: 11/11
+   H4 todos       COMPLETO 118 · INCOMPLETO   0 · DESCARTADO   2 de 120 | usables por año 2018: 24/24 · 2019: 24/24 · 2020: 23/24 · 2021: 23/24 · 2022: 24/24
+   H4 VERIFICADOS COMPLETO  70 · INCOMPLETO   0 · DESCARTADO   1 de  71 | usables por año 2018: 13/13 · 2019: 4/4 · 2020: 10/10 · 2021: 20/21 · 2022: 23/23
+   H3 todos       COMPLETO  39 · INCOMPLETO   0 · DESCARTADO   0 de  39 | usables por año 2018: 8/8 · 2019: 8/8 · 2020: 7/7 · 2021: 8/8 · 2022: 8/8
+
+3) FALTANTES ENTRE 08:29 Y 08:35 ET (CPI/NFP; B = falta BID, A = falta ASK)
+   CPI 2020-04-10 (FALTANTE): 08:29BA 08:30BA 08:31BA 08:32BA 08:33BA 08:34BA 08:35BA
+   NFP 2021-04-02 (VERIFICADO): 08:29BA 08:30BA 08:31BA 08:32BA 08:33BA 08:34BA 08:35BA
+
+4) EVENTOS DESCARTADOS O INCOMPLETOS (motivo)
+   H1  CPI  2020-04-10 [FALTANTE] → DESCARTADO: 7 faltantes en el núcleo: 08:29 08:30 08:31 08:32 08:33 08:34 08:35
+   H4  CPI  2020-04-10 [FALTANTE] → DESCARTADO: 66 faltantes en el núcleo: 07:30 07:31 07:32 07:33 07:34 07:35 07:36 07:37
+   H2  NFP  2021-04-02 [VERIFICADO] → DESCARTADO: 7 faltantes en el núcleo: 08:29 08:30 08:31 08:32 08:33 08:34 08:35
+   H4  NFP  2021-04-02 [VERIFICADO] → DESCARTADO: 66 faltantes en el núcleo: 07:30 07:31 07:32 07:33 07:34 07:35 07:36 07:37
+
+5) FALTANTES BID vs ASK (suma sobre ventanas; ausente = sin registro, relleno = volumen 0 y precio plano)
+   H1: BID ausentes 0 · rellenos 121 | ASK ausentes 0 · rellenos 121
+   H2: BID ausentes 0 · rellenos 121 | ASK ausentes 0 · rellenos 121
+   H4: BID ausentes 0 · rellenos 360 | ASK ausentes 0 · rellenos 360
+   H3: BID ausentes 0 · rellenos 0 | ASK ausentes 0 · rellenos 0
+
+6) COBERTURA POR MINUTO (eventos con dato real / eventos), minutos clave
+   CPI/NFP   -1 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +0 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +1 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +2 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +3 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +4 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +5 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +6 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +7 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +8 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP   +9 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +10 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +11 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +12 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +13 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +14 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +15 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +16 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +17 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +18 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +19 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +20 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +21 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +22 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +23 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +24 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +25 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +26 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +27 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +28 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +29 min: BID 118/120 · ASK 118/120 · ticks 9/120
+   CPI/NFP  +30 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +31 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +32 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +33 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +34 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +35 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +36 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +37 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +38 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +39 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +40 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +41 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +42 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +43 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +44 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +45 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +46 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +47 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +48 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +49 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +50 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +51 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +52 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +53 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +54 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +55 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +56 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +57 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +58 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +59 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +60 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +61 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +62 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +63 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +64 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +65 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +66 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +67 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +68 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +69 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +70 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +71 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +72 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +73 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +74 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +75 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +76 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +77 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +78 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +79 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +80 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +81 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +82 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +83 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +84 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +85 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +86 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +87 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +88 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +89 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +90 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +91 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +92 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +93 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +94 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +95 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +96 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +97 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +98 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP  +99 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +100 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +101 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +102 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +103 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +104 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +105 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +106 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +107 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +108 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +109 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +110 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +111 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +112 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +113 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +114 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +115 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +116 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +117 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +118 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   CPI/NFP +119 min: BID 118/120 · ASK 118/120 · ticks 0/120
+   FOMC      -1 min: BID 39/39 · ASK 39/39 · ticks 0/39
+   FOMC      +0 min: BID 39/39 · ASK 39/39 · ticks 0/39
+   FOMC      +1 min: BID 39/39 · ASK 39/39 · ticks 0/39
+   FOMC     +29 min: BID 39/39 · ASK 39/39 · ticks 0/39
+   FOMC     +30 min: BID 39/39 · ASK 39/39 · ticks 0/39
+
+7) TICKS (aparte de M1): núcleo con todos sus minutos con ticks / con archivos de ticks / eventos
+   H1: completo 4 · con archivos 4 · eventos 60
+   H2: completo 5 · con archivos 5 · eventos 60
+   H4: completo 6 · con archivos 6 · eventos 120
+   H3: completo 0 · con archivos 0 · eventos 39
+
+8) CALIBRACIÓN DUKASCOPY vs FUNDEDNEXT 2024 (sin fusionar)
+   días de calibración con ambas fuentes: 0 de 0 · sin datos: []
+
+FIN
