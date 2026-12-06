@@ -290,18 +290,19 @@ No se corrió ninguna hipótesis ni se cambió ningún umbral, stop, objetivo o 
 
 | | H1 (CPI) | H2 (NFP) | H3 (FOMC) | H4 (compresión previa) |
 |---|---|---|---|---|
-| **Eventos válidos** | 41 VERIFICADOS completos; **28 con señal** | 29 VERIFICADOS completos; **22 con señal** | **39 de 39** completos (no depende del consenso) | (a) unos 43 con señal, todos de 2020–22 · (b) unos 24, todos de 2021–22 |
-| **Descartados** | 14 DISCREPANCIA y 35 FALTANTE de FF (compartidos con H2). Ninguno por datos de precio. | NFP 2021-04-02 (hueco en los datos) | ninguno | CPI 2020-04-10 y NFP 2021-04-02 (huecos), más los excluidos del consenso en la lectura (b) |
+| **Eventos válidos** | 41 VERIFICADOS completos; **28 con señal** | 29 VERIFICADOS completos; **22 con señal** | **39 de 39** completos (no depende del consenso) | **50 EVALUABLES** (CPI 28, NFP 22) según aclaración 3 · por año 5 / 2 / 8 / 16 / 19 · ver `auditoria_m1/n_efectivo_h4/` |
+| **Descartados** | 14 DISCREPANCIA y 35 FALTANTE de FF (compartidos con H2). Ninguno por datos de precio. | NFP 2021-04-02 (hueco en los datos) | ninguno | 69 NO CANDIDATO (consenso no VERIFICADO o sorpresa bajo el umbral) · 1 NO EVALUABLE (NFP 2021-04-02, hueco) · referencia 2016–17: CPI 2017-04-14 inválida (Viernes Santo, 60 min de relleno), se saltea |
 | **Cobertura de la ventana crítica** | 100 % de los VERIFICADOS | 29 de 30 | 100 % | 70 de 71 VERIFICADOS |
 | **Ticks** | 4 de 60 eventos | 5 de 60 | 0 de 39 | 6 de 120 |
-| **Potencia (σ = 1R; α = 0,01)** | MDE 0,60R · 4 % para +0,10R | MDE 0,68R · 3 % para +0,10R | MDE 0,51R · 4 % para +0,10R | El contraste necesita una diferencia de alrededor de 1,0R con N = 40 |
+| **Potencia (σ = 1R; α = 0,01)** | MDE 0,60R · 4 % para +0,10R | MDE 0,68R · 3 % para +0,10R | MDE 0,51R · 4 % para +0,10R | Opera solo el grupo con compresión (≈ la mitad de 50, unos 25): MDE ≈ 0,63R; contraste con/sin compresión ≈ 0,90R |
 | **Sesgos posibles** | Muestra concentrada en 2021–22 (régimen de inflación alta). Exclusión no aleatoria en el tiempo. | Igual que H1, y además las sorpresas verificadas son algo mayores (p = 0,055). | Ninguno por consenso. 8 reuniones por año. | Igual que H1/H2. La lectura (a) mezcla eventos verificados y no verificados en la referencia. |
 | **Limitaciones de ejecución** | Sin ticks: regla del stop primero. Slippage dentro del minuto no medido. Spread de Dukascopy mayor que el de FundedNext. | igual | igual, y además el spread del minuto 14:00 es el más alto | igual |
-| **Criterio v1 de subperíodos** | **Imposible:** 5 y 6 operaciones en 2018–19 y 2020, menos de 10, así que cuentan como no positivos | **Imposible:** 2 y 2 | Posible: de 7 a 8 por año | Depende de la lectura; en la (b) no hay 2018–20 |
-| **ESTADO** | **NO TESTEABLE** como prueba de aprobación; solo descriptivo | **NO TESTEABLE** como prueba de aprobación; solo descriptivo | **TESTEABLE CON LIMITACIONES** | **TESTEABLE CON LIMITACIONES**, sujeto a la decisión de JARVIS sobre "válido" (a/b) y sobre bajar 2016–17; en la lectura (b) tendría potencia casi nula |
+| **Criterio v1 de subperíodos** | **Imposible:** 5 y 6 operaciones en 2018–19 y 2020, menos de 10, así que cuentan como no positivos | **Imposible:** 2 y 2 | Posible: de 7 a 8 por año | **Imposible:** como mucho 7 y 8 operaciones en 2018–19 y 2020 (menos aún tras el filtro de compresión) |
+| **ESTADO** | **ARCHIVADA COMO NO CONFIRMATORIA** (aclaración 3, C) | **ARCHIVADA COMO NO CONFIRMATORIA** (aclaración 3, C) | **TESTEABLE CON LIMITACIONES** | **NO TESTEABLE como prueba de aprobación** (mismo motivo que H1/H2; pendiente de confirmación de JARVIS). Datos aptos. |
 
 **Notas:**
-- Los conteos exactos de H4 se recalculan en la versión final, con los descartes de 3.3 aplicados a la referencia de 20 eventos anteriores. Cambian como mucho en 1 o 2 eventos.
+- **N efectivo de H4 (definitivo, `n_efectivo_h4.py` sha256 `4d236c88…`):** 50 EVALUABLES; subperíodos 2018–19 = 7, 2020 = 8, 2021–22 = 35. Cada evaluable tiene 20 referencias válidas listadas con fecha, fuente, archivo, sha256 y calidad (1000 filas, 34 salteadas). No se calculó ningún rango ni compresión.
+- **Hallazgo nuevo — H4 tampoco puede aprobar el criterio v1:** con menos de 10 operaciones en 2018–19 y en 2020, por la aclaración 2 ambos cuentan como no positivos, así que no puede ser positiva en 2 de 3 subperíodos, sea cual sea su resultado. Bajar 2016–17 solo agregó referencias; no puede agregar eventos evaluados (aclaración 3, B).
 - Los estados NO TESTEABLE de H1 y H2 se deben a la **muestra verificable**, no a los datos de precio: los precios son aptos.
 - No se propone cambiar el criterio. Cualquier cambio iría en una versión nueva del preregistro, con su hash y decidida antes de mirar resultados.
 - **Decisiones pendientes de JARVIS:**

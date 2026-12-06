@@ -1,0 +1,22 @@
+N EFECTIVO DE H4 (aclaración 3) · generado 2026-12-06 07:29 UTC · sin rangos ni resultados
+
+1) REFERENCIAS 2016–17 (solo BID): 48 eventos · válidas 47 · archivo falta 0 · con minutos faltantes/relleno 1
+   no válida: CPI 2017-04-14 archivo ok · reales 0 · ausentes 0 · relleno 60
+   referencias 2018–22 válidas: 118 de 120; no válidas: [('CPI', '2020-04-10', 0), ('NFP', '2021-04-02', 0)]
+
+2) EVENTOS 2018–22 POR ESTADO
+   CPI: {'NO CANDIDATO': 32, 'EVALUABLE': 28}
+   NFP: {'NO CANDIDATO': 37, 'EVALUABLE': 22, 'NO EVALUABLE': 1}
+
+3) N EFECTIVO (EVALUABLE) POR TIPO Y AÑO
+   CPI: 28 · por año {2018: 4, 2019: 1, 2020: 6, 2021: 7, 2022: 10}
+   NFP: 22 · por año {2018: 1, 2019: 1, 2020: 2, 2021: 9, 2022: 9}
+   TOTAL: 50 · por subperíodo 2018–19 7 · 2020 8 · 2021–22 35
+   (los grupos con/sin compresión NO se calculan aquí: requieren los rangos, que se calculan solo al correr H4 autorizada)
+
+4) NO EVALUABLES (candidatos con consenso y sorpresa válidos que quedan afuera)
+   NFP 2021-04-02: cobertura H4 DESCARTADO; 07:30–08:29 BID sin 60 min reales (0)
+
+5) Referencias por evento evaluable: ver h4_referencias_usadas.csv (1000 filas usadas, 34 salteadas)
+
+FIN
